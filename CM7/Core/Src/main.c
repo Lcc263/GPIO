@@ -224,8 +224,8 @@ Error_Handler();
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
-    //HAL_GPIO_WritePin(GPIOA,GPIO_PIN_3,GPIO_PIN_RESET);
-    //HAL_Delay(1000);
+    HAL_GPIO_WritePin(GPIOA,GPIO_PIN_3,GPIO_PIN_RESET);
+    HAL_Delay(1000);
     //HAL_GPIO_WritePin(GPIOB,GPIO_PIN_1,GPIO_PIN_RESET);
     //HAL_Delay(1000);
    // HAL_UART_Transmit_DMA(&huart1,(uint8_t *)"hello dma\r\n",11);
