@@ -1,0 +1,2075 @@
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"stm32h7xx_hal_gpio.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c"
+  20              		.section	.text.HAL_GPIO_Init,"ax",%progbits
+  21              		.align	1
+  22              		.global	HAL_GPIO_Init
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	HAL_GPIO_Init:
+  28              	.LFB132:
+   1:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+   2:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   ******************************************************************************
+   3:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @file    stm32h7xx_hal_gpio.c
+   4:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @author  MCD Application Team
+   5:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief   GPIO HAL module driver.
+   6:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *          This file provides firmware functions to manage the following
+   7:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *          functionalities of the General Purpose Input/Output (GPIO) peripheral:
+   8:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *           + Initialization and de-initialization functions
+   9:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *           + IO operation functions
+  10:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *
+  11:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   ******************************************************************************
+  12:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @attention
+  13:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *
+  14:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * Copyright (c) 2017 STMicroelectronics.
+  15:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * All rights reserved.
+  16:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *
+  17:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  18:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * in the root directory of this software component.
+  19:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  20:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *
+  21:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   ******************************************************************************
+  22:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   @verbatim
+  23:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   ==============================================================================
+  24:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****                     ##### GPIO Peripheral features #####
+  25:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   ==============================================================================
+  26:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   [..]
+  27:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (+) Each port bit of the general-purpose I/O (GPIO) ports can be individually
+  28:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         configured by software in several modes:
+  29:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) Input mode
+  30:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) Analog mode
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 2
+
+
+  31:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) Output mode
+  32:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) Alternate function mode
+  33:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) External interrupt/event lines
+  34:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  35:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (+) During and just after reset, the alternate functions and external interrupt
+  36:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         lines are not active and the I/O ports are configured in input floating mode.
+  37:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  38:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (+) All GPIO pins have weak internal pull-up and pull-down resistors, which can be
+  39:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         activated or not.
+  40:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  41:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (+) In Output or Alternate mode, each IO can be configured on open-drain or push-pull
+  42:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         type and the IO speed can be selected depending on the VDD value.
+  43:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  44:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (+) The microcontroller IO pins are connected to onboard peripherals/modules through a
+  45:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         multiplexer that allows only one peripheral alternate function (AF) connected
+  46:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****        to an IO pin at a time. In this way, there can be no conflict between peripherals
+  47:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****        sharing the same IO pin.
+  48:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  49:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (+) All ports have external interrupt/event capability. To use external interrupt
+  50:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         lines, the port must be configured in input mode. All available GPIO pins are
+  51:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         connected to the 16 external interrupt/event lines from EXTI0 to EXTI15.
+  52:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  53:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   The external interrupt/event controller consists of up to 23 edge detectors
+  54:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (16 lines are connected to GPIO) for generating event/interrupt requests (each
+  55:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         input line can be independently configured to select the type (interrupt or event)
+  56:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         and the corresponding trigger event (rising or falling or both). Each line can
+  57:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         also be masked independently.
+  58:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  59:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****                      ##### How to use this driver #####
+  60:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   ==============================================================================
+  61:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   [..]
+  62:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (#) Enable the GPIO AHB clock using the following function: __HAL_RCC_GPIOx_CLK_ENABLE().
+  63:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  64:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (#) Configure the GPIO pin(s) using HAL_GPIO_Init().
+  65:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) Configure the IO mode using "Mode" member from GPIO_InitTypeDef structure
+  66:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) Activate Pull-up, Pull-down resistor using "Pull" member from GPIO_InitTypeDef
+  67:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****              structure.
+  68:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) In case of Output or alternate function mode selection: the speed is
+  69:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****              configured through "Speed" member from GPIO_InitTypeDef structure.
+  70:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) In alternate mode is selection, the alternate function connected to the IO
+  71:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****              is configured through "Alternate" member from GPIO_InitTypeDef structure.
+  72:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) Analog mode is required when a pin is to be used as ADC channel
+  73:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****              or DAC output.
+  74:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (++) In case of external interrupt/event selection the "Mode" member from
+  75:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****              GPIO_InitTypeDef structure select the type (interrupt or event) and
+  76:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****              the corresponding trigger event (rising or falling or both).
+  77:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  78:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (#) In case of external interrupt/event mode selection, configure NVIC IRQ priority
+  79:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         mapped to the EXTI line using HAL_NVIC_SetPriority() and enable it using
+  80:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         HAL_NVIC_EnableIRQ().
+  81:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  82:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (#) To get the level of a pin configured in input mode use HAL_GPIO_ReadPin().
+  83:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  84:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (#) To set/reset the level of a pin configured in output mode use
+  85:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         HAL_GPIO_WritePin()/HAL_GPIO_TogglePin().
+  86:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  87:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****    (#) To lock pin configuration until next reset use HAL_GPIO_LockPin().
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 3
+
+
+  88:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  89:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  90:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (#) During and just after reset, the alternate functions are not
+  91:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         active and the GPIO pins are configured in input floating mode (except JTAG
+  92:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         pins).
+  93:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  94:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (#) The LSE oscillator pins OSC32_IN and OSC32_OUT can be used as general purpose
+  95:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         (PC14 and PC15, respectively) when the LSE oscillator is off. The LSE has
+  96:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         priority over the GPIO function.
+  97:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+  98:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     (#) The HSE oscillator pins OSC_IN/OSC_OUT can be used as
+  99:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         general purpose PH0 and PH1, respectively, when the HSE oscillator is off.
+ 100:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         The HSE has priority over the GPIO function.
+ 101:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 102:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   @endverbatim
+ 103:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   ******************************************************************************
+ 104:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 105:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 106:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /* Includes ------------------------------------------------------------------*/
+ 107:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #include "stm32h7xx_hal.h"
+ 108:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 109:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /** @addtogroup STM32H7xx_HAL_Driver
+ 110:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @{
+ 111:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 112:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 113:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /** @defgroup GPIO  GPIO
+ 114:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief GPIO HAL module driver
+ 115:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @{
+ 116:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 117:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 118:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #ifdef HAL_GPIO_MODULE_ENABLED
+ 119:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 120:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /* Private typedef -----------------------------------------------------------*/
+ 121:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /* Private defines ------------------------------------------------------------*/
+ 122:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /** @addtogroup GPIO_Private_Constants GPIO Private Constants
+ 123:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @{
+ 124:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 125:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 126:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #if defined(DUAL_CORE)
+ 127:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #define EXTI_CPU1             (0x01000000U)
+ 128:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #define EXTI_CPU2             (0x02000000U)
+ 129:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #endif /*DUAL_CORE*/
+ 130:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #define GPIO_NUMBER           (16U)
+ 131:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 132:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @}
+ 133:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 134:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /* Private macro -------------------------------------------------------------*/
+ 135:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /* Private variables ---------------------------------------------------------*/
+ 136:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /* Private function prototypes -----------------------------------------------*/
+ 137:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /* Private functions ---------------------------------------------------------*/
+ 138:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /* Exported functions --------------------------------------------------------*/
+ 139:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /** @defgroup GPIO_Exported_Functions GPIO Exported Functions
+ 140:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @{
+ 141:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 142:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 143:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /** @defgroup GPIO_Exported_Functions_Group1 Initialization and de-initialization functions
+ 144:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****  *  @brief    Initialization and Configuration functions
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 4
+
+
+ 145:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****  *
+ 146:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** @verbatim
+ 147:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****  ===============================================================================
+ 148:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****               ##### Initialization and de-initialization functions #####
+ 149:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****  ===============================================================================
+ 150:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   [..]
+ 151:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     This section provides functions allowing to initialize and de-initialize the GPIOs
+ 152:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     to be ready for use.
+ 153:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 154:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** @endverbatim
+ 155:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @{
+ 156:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 157:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 158:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 159:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief  Initializes the GPIOx peripheral according to the specified parameters in the GPIO_Init
+ 160:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIOx: where x can be (A..K) to select the GPIO peripheral.
+ 161:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIO_Init: pointer to a GPIO_InitTypeDef structure that contains
+ 162:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *         the configuration information for the specified GPIO peripheral.
+ 163:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @retval None
+ 164:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 165:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** void HAL_GPIO_Init(GPIO_TypeDef  *GPIOx, GPIO_InitTypeDef *GPIO_Init)
+ 166:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** {
+  29              		.loc 1 166 1
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 32
+  32              		@ frame_needed = 1, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+  34 0000 80B4     		push	{r7}
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 4
+  37              		.cfi_offset 7, -4
+  38 0002 89B0     		sub	sp, sp, #36
+  39              	.LCFI1:
+  40              		.cfi_def_cfa_offset 40
+  41 0004 00AF     		add	r7, sp, #0
+  42              	.LCFI2:
+  43              		.cfi_def_cfa_register 7
+  44 0006 7860     		str	r0, [r7, #4]
+  45 0008 3960     		str	r1, [r7]
+ 167:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   uint32_t position = 0x00U;
+  46              		.loc 1 167 12
+  47 000a 0023     		movs	r3, #0
+  48 000c FB61     		str	r3, [r7, #28]
+ 168:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   uint32_t iocurrent;
+ 169:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   uint32_t temp;
+ 170:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   EXTI_Core_TypeDef *EXTI_CurrentCPU;
+ 171:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 172:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #if defined(DUAL_CORE) && defined(CORE_CM4)
+ 173:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   EXTI_CurrentCPU = EXTI_D2; /* EXTI for CM4 CPU */
+  49              		.loc 1 173 19
+  50 000e 894B     		ldr	r3, .L33
+  51 0010 7B61     		str	r3, [r7, #20]
+ 174:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #else
+ 175:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   EXTI_CurrentCPU = EXTI_D1; /* EXTI for CM7 CPU */
+ 176:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #endif
+ 177:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 178:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Check the parameters */
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 5
+
+
+ 179:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_ALL_INSTANCE(GPIOx));
+ 180:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_PIN(GPIO_Init->Pin));
+ 181:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_MODE(GPIO_Init->Mode));
+ 182:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 183:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Configure the port pins */
+ 184:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   while (((GPIO_Init->Pin) >> position) != 0x00U)
+  52              		.loc 1 184 9
+  53 0012 94E1     		b	.L2
+  54              	.L32:
+ 185:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 186:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     /* Get current io position */
+ 187:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     iocurrent = (GPIO_Init->Pin) & (1UL << position);
+  55              		.loc 1 187 27
+  56 0014 3B68     		ldr	r3, [r7]
+  57 0016 1A68     		ldr	r2, [r3]
+  58              		.loc 1 187 41
+  59 0018 0121     		movs	r1, #1
+  60 001a FB69     		ldr	r3, [r7, #28]
+  61 001c 01FA03F3 		lsl	r3, r1, r3
+  62              		.loc 1 187 15
+  63 0020 1340     		ands	r3, r3, r2
+  64 0022 3B61     		str	r3, [r7, #16]
+ 188:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 189:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     if (iocurrent != 0x00U)
+  65              		.loc 1 189 8
+  66 0024 3B69     		ldr	r3, [r7, #16]
+  67 0026 002B     		cmp	r3, #0
+  68 0028 00F08681 		beq	.L3
+ 190:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     {
+ 191:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /*--------------------- GPIO Mode Configuration ------------------------*/
+ 192:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* In case of Output or Alternate function mode selection */
+ 193:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       if (((GPIO_Init->Mode & GPIO_MODE) == MODE_OUTPUT) || ((GPIO_Init->Mode & GPIO_MODE) == MODE_
+  69              		.loc 1 193 22
+  70 002c 3B68     		ldr	r3, [r7]
+  71 002e 5B68     		ldr	r3, [r3, #4]
+  72              		.loc 1 193 29
+  73 0030 03F00303 		and	r3, r3, #3
+  74              		.loc 1 193 10
+  75 0034 012B     		cmp	r3, #1
+  76 0036 05D0     		beq	.L4
+  77              		.loc 1 193 72 discriminator 1
+  78 0038 3B68     		ldr	r3, [r7]
+  79 003a 5B68     		ldr	r3, [r3, #4]
+  80              		.loc 1 193 79 discriminator 1
+  81 003c 03F00303 		and	r3, r3, #3
+  82              		.loc 1 193 58 discriminator 1
+  83 0040 022B     		cmp	r3, #2
+  84 0042 30D1     		bne	.L5
+  85              	.L4:
+ 194:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       {
+ 195:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Check the Speed parameter */
+ 196:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         assert_param(IS_GPIO_SPEED(GPIO_Init->Speed));
+ 197:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 198:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Configure the IO Speed */
+ 199:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp = GPIOx->OSPEEDR;
+  86              		.loc 1 199 14
+  87 0044 7B68     		ldr	r3, [r7, #4]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 6
+
+
+  88 0046 9B68     		ldr	r3, [r3, #8]
+  89 0048 BB61     		str	r3, [r7, #24]
+ 200:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp &= ~(GPIO_OSPEEDR_OSPEED0 << (position * 2U));
+  90              		.loc 1 200 53
+  91 004a FB69     		ldr	r3, [r7, #28]
+  92 004c 5B00     		lsls	r3, r3, #1
+  93              		.loc 1 200 40
+  94 004e 0322     		movs	r2, #3
+  95 0050 02FA03F3 		lsl	r3, r2, r3
+  96              		.loc 1 200 17
+  97 0054 DB43     		mvns	r3, r3
+  98              		.loc 1 200 14
+  99 0056 BA69     		ldr	r2, [r7, #24]
+ 100 0058 1340     		ands	r3, r3, r2
+ 101 005a BB61     		str	r3, [r7, #24]
+ 201:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp |= (GPIO_Init->Speed << (position * 2U));
+ 102              		.loc 1 201 27
+ 103 005c 3B68     		ldr	r3, [r7]
+ 104 005e DA68     		ldr	r2, [r3, #12]
+ 105              		.loc 1 201 48
+ 106 0060 FB69     		ldr	r3, [r7, #28]
+ 107 0062 5B00     		lsls	r3, r3, #1
+ 108              		.loc 1 201 35
+ 109 0064 02FA03F3 		lsl	r3, r2, r3
+ 110              		.loc 1 201 14
+ 111 0068 BA69     		ldr	r2, [r7, #24]
+ 112 006a 1343     		orrs	r3, r3, r2
+ 113 006c BB61     		str	r3, [r7, #24]
+ 202:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         GPIOx->OSPEEDR = temp;
+ 114              		.loc 1 202 24
+ 115 006e 7B68     		ldr	r3, [r7, #4]
+ 116 0070 BA69     		ldr	r2, [r7, #24]
+ 117 0072 9A60     		str	r2, [r3, #8]
+ 203:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 204:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Configure the IO Output Type */
+ 205:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp = GPIOx->OTYPER;
+ 118              		.loc 1 205 14
+ 119 0074 7B68     		ldr	r3, [r7, #4]
+ 120 0076 5B68     		ldr	r3, [r3, #4]
+ 121 0078 BB61     		str	r3, [r7, #24]
+ 206:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp &= ~(GPIO_OTYPER_OT0 << position) ;
+ 122              		.loc 1 206 35
+ 123 007a 0122     		movs	r2, #1
+ 124 007c FB69     		ldr	r3, [r7, #28]
+ 125 007e 02FA03F3 		lsl	r3, r2, r3
+ 126              		.loc 1 206 17
+ 127 0082 DB43     		mvns	r3, r3
+ 128              		.loc 1 206 14
+ 129 0084 BA69     		ldr	r2, [r7, #24]
+ 130 0086 1340     		ands	r3, r3, r2
+ 131 0088 BB61     		str	r3, [r7, #24]
+ 207:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp |= (((GPIO_Init->Mode & OUTPUT_TYPE) >> OUTPUT_TYPE_Pos) << position);
+ 132              		.loc 1 207 29
+ 133 008a 3B68     		ldr	r3, [r7]
+ 134 008c 5B68     		ldr	r3, [r3, #4]
+ 135              		.loc 1 207 51
+ 136 008e 1B09     		lsrs	r3, r3, #4
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 7
+
+
+ 137 0090 03F00102 		and	r2, r3, #1
+ 138              		.loc 1 207 71
+ 139 0094 FB69     		ldr	r3, [r7, #28]
+ 140 0096 02FA03F3 		lsl	r3, r2, r3
+ 141              		.loc 1 207 14
+ 142 009a BA69     		ldr	r2, [r7, #24]
+ 143 009c 1343     		orrs	r3, r3, r2
+ 144 009e BB61     		str	r3, [r7, #24]
+ 208:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         GPIOx->OTYPER = temp;
+ 145              		.loc 1 208 23
+ 146 00a0 7B68     		ldr	r3, [r7, #4]
+ 147 00a2 BA69     		ldr	r2, [r7, #24]
+ 148 00a4 5A60     		str	r2, [r3, #4]
+ 149              	.L5:
+ 209:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       }
+ 210:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 211:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       if ((GPIO_Init->Mode & GPIO_MODE) != MODE_ANALOG)
+ 150              		.loc 1 211 21
+ 151 00a6 3B68     		ldr	r3, [r7]
+ 152 00a8 5B68     		ldr	r3, [r3, #4]
+ 153              		.loc 1 211 28
+ 154 00aa 03F00303 		and	r3, r3, #3
+ 155              		.loc 1 211 10
+ 156 00ae 032B     		cmp	r3, #3
+ 157 00b0 17D0     		beq	.L6
+ 212:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       {
+ 213:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****        /* Check the Pull parameter */
+ 214:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****        assert_param(IS_GPIO_PULL(GPIO_Init->Pull));
+ 215:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 216:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* Activate the Pull-up or Pull down resistor for the current IO */
+ 217:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       temp = GPIOx->PUPDR;
+ 158              		.loc 1 217 12
+ 159 00b2 7B68     		ldr	r3, [r7, #4]
+ 160 00b4 DB68     		ldr	r3, [r3, #12]
+ 161 00b6 BB61     		str	r3, [r7, #24]
+ 218:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       temp &= ~(GPIO_PUPDR_PUPD0 << (position * 2U));
+ 162              		.loc 1 218 47
+ 163 00b8 FB69     		ldr	r3, [r7, #28]
+ 164 00ba 5B00     		lsls	r3, r3, #1
+ 165              		.loc 1 218 34
+ 166 00bc 0322     		movs	r2, #3
+ 167 00be 02FA03F3 		lsl	r3, r2, r3
+ 168              		.loc 1 218 15
+ 169 00c2 DB43     		mvns	r3, r3
+ 170              		.loc 1 218 12
+ 171 00c4 BA69     		ldr	r2, [r7, #24]
+ 172 00c6 1340     		ands	r3, r3, r2
+ 173 00c8 BB61     		str	r3, [r7, #24]
+ 219:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       temp |= ((GPIO_Init->Pull) << (position * 2U));
+ 174              		.loc 1 219 26
+ 175 00ca 3B68     		ldr	r3, [r7]
+ 176 00cc 9A68     		ldr	r2, [r3, #8]
+ 177              		.loc 1 219 47
+ 178 00ce FB69     		ldr	r3, [r7, #28]
+ 179 00d0 5B00     		lsls	r3, r3, #1
+ 180              		.loc 1 219 34
+ 181 00d2 02FA03F3 		lsl	r3, r2, r3
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 8
+
+
+ 182              		.loc 1 219 12
+ 183 00d6 BA69     		ldr	r2, [r7, #24]
+ 184 00d8 1343     		orrs	r3, r3, r2
+ 185 00da BB61     		str	r3, [r7, #24]
+ 220:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       GPIOx->PUPDR = temp;
+ 186              		.loc 1 220 20
+ 187 00dc 7B68     		ldr	r3, [r7, #4]
+ 188 00de BA69     		ldr	r2, [r7, #24]
+ 189 00e0 DA60     		str	r2, [r3, #12]
+ 190              	.L6:
+ 221:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       }
+ 222:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 223:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* In case of Alternate function mode selection */
+ 224:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       if ((GPIO_Init->Mode & GPIO_MODE) == MODE_AF)
+ 191              		.loc 1 224 21
+ 192 00e2 3B68     		ldr	r3, [r7]
+ 193 00e4 5B68     		ldr	r3, [r3, #4]
+ 194              		.loc 1 224 28
+ 195 00e6 03F00303 		and	r3, r3, #3
+ 196              		.loc 1 224 10
+ 197 00ea 022B     		cmp	r3, #2
+ 198 00ec 23D1     		bne	.L7
+ 225:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       {
+ 226:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Check the Alternate function parameters */
+ 227:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         assert_param(IS_GPIO_AF_INSTANCE(GPIOx));
+ 228:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         assert_param(IS_GPIO_AF(GPIO_Init->Alternate));
+ 229:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 230:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Configure Alternate function mapped with the current IO */
+ 231:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp = GPIOx->AFR[position >> 3U];
+ 199              		.loc 1 231 36
+ 200 00ee FB69     		ldr	r3, [r7, #28]
+ 201 00f0 DA08     		lsrs	r2, r3, #3
+ 202              		.loc 1 231 14
+ 203 00f2 7B68     		ldr	r3, [r7, #4]
+ 204 00f4 0832     		adds	r2, r2, #8
+ 205 00f6 53F82230 		ldr	r3, [r3, r2, lsl #2]
+ 206 00fa BB61     		str	r3, [r7, #24]
+ 232:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp &= ~(0xFU << ((position & 0x07U) * 4U));
+ 207              		.loc 1 232 38
+ 208 00fc FB69     		ldr	r3, [r7, #28]
+ 209 00fe 03F00703 		and	r3, r3, #7
+ 210              		.loc 1 232 47
+ 211 0102 9B00     		lsls	r3, r3, #2
+ 212              		.loc 1 232 24
+ 213 0104 0F22     		movs	r2, #15
+ 214 0106 02FA03F3 		lsl	r3, r2, r3
+ 215              		.loc 1 232 17
+ 216 010a DB43     		mvns	r3, r3
+ 217              		.loc 1 232 14
+ 218 010c BA69     		ldr	r2, [r7, #24]
+ 219 010e 1340     		ands	r3, r3, r2
+ 220 0110 BB61     		str	r3, [r7, #24]
+ 233:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp |= ((GPIO_Init->Alternate) << ((position & 0x07U) * 4U));
+ 221              		.loc 1 233 28
+ 222 0112 3B68     		ldr	r3, [r7]
+ 223 0114 1A69     		ldr	r2, [r3, #16]
+ 224              		.loc 1 233 55
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 9
+
+
+ 225 0116 FB69     		ldr	r3, [r7, #28]
+ 226 0118 03F00703 		and	r3, r3, #7
+ 227              		.loc 1 233 64
+ 228 011c 9B00     		lsls	r3, r3, #2
+ 229              		.loc 1 233 41
+ 230 011e 02FA03F3 		lsl	r3, r2, r3
+ 231              		.loc 1 233 14
+ 232 0122 BA69     		ldr	r2, [r7, #24]
+ 233 0124 1343     		orrs	r3, r3, r2
+ 234 0126 BB61     		str	r3, [r7, #24]
+ 234:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         GPIOx->AFR[position >> 3U] = temp;
+ 235              		.loc 1 234 29
+ 236 0128 FB69     		ldr	r3, [r7, #28]
+ 237 012a DA08     		lsrs	r2, r3, #3
+ 238              		.loc 1 234 36
+ 239 012c 7B68     		ldr	r3, [r7, #4]
+ 240 012e 0832     		adds	r2, r2, #8
+ 241 0130 B969     		ldr	r1, [r7, #24]
+ 242 0132 43F82210 		str	r1, [r3, r2, lsl #2]
+ 243              	.L7:
+ 235:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       }
+ 236:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 237:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* Configure IO Direction mode (Input, Output, Alternate or Analog) */
+ 238:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       temp = GPIOx->MODER;
+ 244              		.loc 1 238 12
+ 245 0136 7B68     		ldr	r3, [r7, #4]
+ 246 0138 1B68     		ldr	r3, [r3]
+ 247 013a BB61     		str	r3, [r7, #24]
+ 239:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       temp &= ~(GPIO_MODER_MODE0 << (position * 2U));
+ 248              		.loc 1 239 47
+ 249 013c FB69     		ldr	r3, [r7, #28]
+ 250 013e 5B00     		lsls	r3, r3, #1
+ 251              		.loc 1 239 34
+ 252 0140 0322     		movs	r2, #3
+ 253 0142 02FA03F3 		lsl	r3, r2, r3
+ 254              		.loc 1 239 15
+ 255 0146 DB43     		mvns	r3, r3
+ 256              		.loc 1 239 12
+ 257 0148 BA69     		ldr	r2, [r7, #24]
+ 258 014a 1340     		ands	r3, r3, r2
+ 259 014c BB61     		str	r3, [r7, #24]
+ 240:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       temp |= ((GPIO_Init->Mode & GPIO_MODE) << (position * 2U));
+ 260              		.loc 1 240 26
+ 261 014e 3B68     		ldr	r3, [r7]
+ 262 0150 5B68     		ldr	r3, [r3, #4]
+ 263              		.loc 1 240 33
+ 264 0152 03F00302 		and	r2, r3, #3
+ 265              		.loc 1 240 59
+ 266 0156 FB69     		ldr	r3, [r7, #28]
+ 267 0158 5B00     		lsls	r3, r3, #1
+ 268              		.loc 1 240 46
+ 269 015a 02FA03F3 		lsl	r3, r2, r3
+ 270              		.loc 1 240 12
+ 271 015e BA69     		ldr	r2, [r7, #24]
+ 272 0160 1343     		orrs	r3, r3, r2
+ 273 0162 BB61     		str	r3, [r7, #24]
+ 241:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       GPIOx->MODER = temp;
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 10
+
+
+ 274              		.loc 1 241 20
+ 275 0164 7B68     		ldr	r3, [r7, #4]
+ 276 0166 BA69     		ldr	r2, [r7, #24]
+ 277 0168 1A60     		str	r2, [r3]
+ 242:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 243:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /*--------------------- EXTI Mode Configuration ------------------------*/
+ 244:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* Configure the External Interrupt or event for the current IO */
+ 245:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       if ((GPIO_Init->Mode & EXTI_MODE) != 0x00U)
+ 278              		.loc 1 245 21
+ 279 016a 3B68     		ldr	r3, [r7]
+ 280 016c 5B68     		ldr	r3, [r3, #4]
+ 281              		.loc 1 245 28
+ 282 016e 03F44033 		and	r3, r3, #196608
+ 283              		.loc 1 245 10
+ 284 0172 002B     		cmp	r3, #0
+ 285 0174 00F0E080 		beq	.L3
+ 286              	.LBB2:
+ 246:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       {
+ 247:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Enable SYSCFG Clock */
+ 248:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         __HAL_RCC_SYSCFG_CLK_ENABLE();
+ 287              		.loc 1 248 9
+ 288 0178 2F4B     		ldr	r3, .L33+4
+ 289 017a D3F8F430 		ldr	r3, [r3, #244]
+ 290 017e 2E4A     		ldr	r2, .L33+4
+ 291 0180 43F00203 		orr	r3, r3, #2
+ 292 0184 C2F8F430 		str	r3, [r2, #244]
+ 293 0188 2B4B     		ldr	r3, .L33+4
+ 294 018a D3F8F430 		ldr	r3, [r3, #244]
+ 295 018e 03F00203 		and	r3, r3, #2
+ 296 0192 FB60     		str	r3, [r7, #12]
+ 297 0194 FB68     		ldr	r3, [r7, #12]
+ 298              	.LBE2:
+ 249:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 250:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp = SYSCFG->EXTICR[position >> 2U];
+ 299              		.loc 1 250 22
+ 300 0196 294A     		ldr	r2, .L33+8
+ 301              		.loc 1 250 40
+ 302 0198 FB69     		ldr	r3, [r7, #28]
+ 303 019a 9B08     		lsrs	r3, r3, #2
+ 304              		.loc 1 250 14
+ 305 019c 0233     		adds	r3, r3, #2
+ 306 019e 52F82330 		ldr	r3, [r2, r3, lsl #2]
+ 307 01a2 BB61     		str	r3, [r7, #24]
+ 251:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp &= ~(0x0FUL << (4U * (position & 0x03U)));
+ 308              		.loc 1 251 45
+ 309 01a4 FB69     		ldr	r3, [r7, #28]
+ 310 01a6 03F00303 		and	r3, r3, #3
+ 311              		.loc 1 251 33
+ 312 01aa 9B00     		lsls	r3, r3, #2
+ 313              		.loc 1 251 26
+ 314 01ac 0F22     		movs	r2, #15
+ 315 01ae 02FA03F3 		lsl	r3, r2, r3
+ 316              		.loc 1 251 17
+ 317 01b2 DB43     		mvns	r3, r3
+ 318              		.loc 1 251 14
+ 319 01b4 BA69     		ldr	r2, [r7, #24]
+ 320 01b6 1340     		ands	r3, r3, r2
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 11
+
+
+ 321 01b8 BB61     		str	r3, [r7, #24]
+ 252:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp |= (GPIO_GET_INDEX(GPIOx) << (4U * (position & 0x03U)));
+ 322              		.loc 1 252 18
+ 323 01ba 7B68     		ldr	r3, [r7, #4]
+ 324 01bc 204A     		ldr	r2, .L33+12
+ 325 01be 9342     		cmp	r3, r2
+ 326 01c0 52D0     		beq	.L8
+ 327              		.loc 1 252 18 is_stmt 0 discriminator 1
+ 328 01c2 7B68     		ldr	r3, [r7, #4]
+ 329 01c4 1F4A     		ldr	r2, .L33+16
+ 330 01c6 9342     		cmp	r3, r2
+ 331 01c8 31D0     		beq	.L9
+ 332              		.loc 1 252 18 discriminator 3
+ 333 01ca 7B68     		ldr	r3, [r7, #4]
+ 334 01cc 1E4A     		ldr	r2, .L33+20
+ 335 01ce 9342     		cmp	r3, r2
+ 336 01d0 2BD0     		beq	.L10
+ 337              		.loc 1 252 18 discriminator 5
+ 338 01d2 7B68     		ldr	r3, [r7, #4]
+ 339 01d4 1D4A     		ldr	r2, .L33+24
+ 340 01d6 9342     		cmp	r3, r2
+ 341 01d8 25D0     		beq	.L11
+ 342              		.loc 1 252 18 discriminator 7
+ 343 01da 7B68     		ldr	r3, [r7, #4]
+ 344 01dc 1C4A     		ldr	r2, .L33+28
+ 345 01de 9342     		cmp	r3, r2
+ 346 01e0 1FD0     		beq	.L12
+ 347              		.loc 1 252 18 discriminator 9
+ 348 01e2 7B68     		ldr	r3, [r7, #4]
+ 349 01e4 1B4A     		ldr	r2, .L33+32
+ 350 01e6 9342     		cmp	r3, r2
+ 351 01e8 19D0     		beq	.L13
+ 352              		.loc 1 252 18 discriminator 11
+ 353 01ea 7B68     		ldr	r3, [r7, #4]
+ 354 01ec 1A4A     		ldr	r2, .L33+36
+ 355 01ee 9342     		cmp	r3, r2
+ 356 01f0 13D0     		beq	.L14
+ 357              		.loc 1 252 18 discriminator 13
+ 358 01f2 7B68     		ldr	r3, [r7, #4]
+ 359 01f4 194A     		ldr	r2, .L33+40
+ 360 01f6 9342     		cmp	r3, r2
+ 361 01f8 0DD0     		beq	.L15
+ 362              		.loc 1 252 18 discriminator 15
+ 363 01fa 7B68     		ldr	r3, [r7, #4]
+ 364 01fc 184A     		ldr	r2, .L33+44
+ 365 01fe 9342     		cmp	r3, r2
+ 366 0200 07D0     		beq	.L16
+ 367              		.loc 1 252 18 discriminator 17
+ 368 0202 7B68     		ldr	r3, [r7, #4]
+ 369 0204 174A     		ldr	r2, .L33+48
+ 370 0206 9342     		cmp	r3, r2
+ 371 0208 01D1     		bne	.L17
+ 372              		.loc 1 252 18 discriminator 19
+ 373 020a 0923     		movs	r3, #9
+ 374 020c 2DE0     		b	.L27
+ 375              	.L17:
+ 376              		.loc 1 252 18 discriminator 20
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 12
+
+
+ 377 020e 0A23     		movs	r3, #10
+ 378 0210 2BE0     		b	.L27
+ 379              	.L16:
+ 380              		.loc 1 252 18 discriminator 18
+ 381 0212 0823     		movs	r3, #8
+ 382 0214 29E0     		b	.L27
+ 383              	.L15:
+ 384              		.loc 1 252 18 discriminator 16
+ 385 0216 0723     		movs	r3, #7
+ 386 0218 27E0     		b	.L27
+ 387              	.L14:
+ 388              		.loc 1 252 18 discriminator 14
+ 389 021a 0623     		movs	r3, #6
+ 390 021c 25E0     		b	.L27
+ 391              	.L13:
+ 392              		.loc 1 252 18 discriminator 12
+ 393 021e 0523     		movs	r3, #5
+ 394 0220 23E0     		b	.L27
+ 395              	.L12:
+ 396              		.loc 1 252 18 discriminator 10
+ 397 0222 0423     		movs	r3, #4
+ 398 0224 21E0     		b	.L27
+ 399              	.L11:
+ 400              		.loc 1 252 18 discriminator 8
+ 401 0226 0323     		movs	r3, #3
+ 402 0228 1FE0     		b	.L27
+ 403              	.L10:
+ 404              		.loc 1 252 18 discriminator 6
+ 405 022a 0223     		movs	r3, #2
+ 406 022c 1DE0     		b	.L27
+ 407              	.L9:
+ 408              		.loc 1 252 18 discriminator 4
+ 409 022e 0123     		movs	r3, #1
+ 410 0230 1BE0     		b	.L27
+ 411              	.L34:
+ 412 0232 00BF     		.align	2
+ 413              	.L33:
+ 414 0234 C0000058 		.word	1476395200
+ 415 0238 00440258 		.word	1476543488
+ 416 023c 00040058 		.word	1476396032
+ 417 0240 00000258 		.word	1476526080
+ 418 0244 00040258 		.word	1476527104
+ 419 0248 00080258 		.word	1476528128
+ 420 024c 000C0258 		.word	1476529152
+ 421 0250 00100258 		.word	1476530176
+ 422 0254 00140258 		.word	1476531200
+ 423 0258 00180258 		.word	1476532224
+ 424 025c 001C0258 		.word	1476533248
+ 425 0260 00200258 		.word	1476534272
+ 426 0264 00240258 		.word	1476535296
+ 427              	.L8:
+ 428              		.loc 1 252 18 discriminator 2
+ 429 0268 0023     		movs	r3, #0
+ 430              	.L27:
+ 431              		.loc 1 252 59 is_stmt 1 discriminator 40
+ 432 026a FA69     		ldr	r2, [r7, #28]
+ 433 026c 02F00302 		and	r2, r2, #3
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 13
+
+
+ 434              		.loc 1 252 47 discriminator 40
+ 435 0270 9200     		lsls	r2, r2, #2
+ 436              		.loc 1 252 40 discriminator 40
+ 437 0272 9340     		lsls	r3, r3, r2
+ 438              		.loc 1 252 14 discriminator 40
+ 439 0274 BA69     		ldr	r2, [r7, #24]
+ 440 0276 1343     		orrs	r3, r3, r2
+ 441 0278 BB61     		str	r3, [r7, #24]
+ 253:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         SYSCFG->EXTICR[position >> 2U] = temp;
+ 442              		.loc 1 253 15
+ 443 027a 3849     		ldr	r1, .L35
+ 444              		.loc 1 253 33
+ 445 027c FB69     		ldr	r3, [r7, #28]
+ 446 027e 9B08     		lsrs	r3, r3, #2
+ 447              		.loc 1 253 40
+ 448 0280 0233     		adds	r3, r3, #2
+ 449 0282 BA69     		ldr	r2, [r7, #24]
+ 450 0284 41F82320 		str	r2, [r1, r3, lsl #2]
+ 254:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 255:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Clear Rising Falling edge configuration */
+ 256:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp = EXTI->RTSR1;
+ 451              		.loc 1 256 20
+ 452 0288 4FF0B043 		mov	r3, #1476395008
+ 453              		.loc 1 256 14
+ 454 028c 1B68     		ldr	r3, [r3]
+ 455 028e BB61     		str	r3, [r7, #24]
+ 257:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp &= ~(iocurrent);
+ 456              		.loc 1 257 17
+ 457 0290 3B69     		ldr	r3, [r7, #16]
+ 458 0292 DB43     		mvns	r3, r3
+ 459              		.loc 1 257 14
+ 460 0294 BA69     		ldr	r2, [r7, #24]
+ 461 0296 1340     		ands	r3, r3, r2
+ 462 0298 BB61     		str	r3, [r7, #24]
+ 258:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         if ((GPIO_Init->Mode & TRIGGER_RISING) != 0x00U)
+ 463              		.loc 1 258 23
+ 464 029a 3B68     		ldr	r3, [r7]
+ 465 029c 5B68     		ldr	r3, [r3, #4]
+ 466              		.loc 1 258 30
+ 467 029e 03F48013 		and	r3, r3, #1048576
+ 468              		.loc 1 258 12
+ 469 02a2 002B     		cmp	r3, #0
+ 470 02a4 03D0     		beq	.L28
+ 259:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         {
+ 260:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****           temp |= iocurrent;
+ 471              		.loc 1 260 16
+ 472 02a6 BA69     		ldr	r2, [r7, #24]
+ 473 02a8 3B69     		ldr	r3, [r7, #16]
+ 474 02aa 1343     		orrs	r3, r3, r2
+ 475 02ac BB61     		str	r3, [r7, #24]
+ 476              	.L28:
+ 261:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         }
+ 262:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         EXTI->RTSR1 = temp;
+ 477              		.loc 1 262 13
+ 478 02ae 4FF0B042 		mov	r2, #1476395008
+ 479              		.loc 1 262 21
+ 480 02b2 BB69     		ldr	r3, [r7, #24]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 14
+
+
+ 481 02b4 1360     		str	r3, [r2]
+ 263:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 264:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp = EXTI->FTSR1;
+ 482              		.loc 1 264 20
+ 483 02b6 4FF0B043 		mov	r3, #1476395008
+ 484              		.loc 1 264 14
+ 485 02ba 5B68     		ldr	r3, [r3, #4]
+ 486 02bc BB61     		str	r3, [r7, #24]
+ 265:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp &= ~(iocurrent);
+ 487              		.loc 1 265 17
+ 488 02be 3B69     		ldr	r3, [r7, #16]
+ 489 02c0 DB43     		mvns	r3, r3
+ 490              		.loc 1 265 14
+ 491 02c2 BA69     		ldr	r2, [r7, #24]
+ 492 02c4 1340     		ands	r3, r3, r2
+ 493 02c6 BB61     		str	r3, [r7, #24]
+ 266:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         if ((GPIO_Init->Mode & TRIGGER_FALLING) != 0x00U)
+ 494              		.loc 1 266 23
+ 495 02c8 3B68     		ldr	r3, [r7]
+ 496 02ca 5B68     		ldr	r3, [r3, #4]
+ 497              		.loc 1 266 30
+ 498 02cc 03F40013 		and	r3, r3, #2097152
+ 499              		.loc 1 266 12
+ 500 02d0 002B     		cmp	r3, #0
+ 501 02d2 03D0     		beq	.L29
+ 267:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         {
+ 268:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****           temp |= iocurrent;
+ 502              		.loc 1 268 16
+ 503 02d4 BA69     		ldr	r2, [r7, #24]
+ 504 02d6 3B69     		ldr	r3, [r7, #16]
+ 505 02d8 1343     		orrs	r3, r3, r2
+ 506 02da BB61     		str	r3, [r7, #24]
+ 507              	.L29:
+ 269:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         }
+ 270:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         EXTI->FTSR1 = temp;
+ 508              		.loc 1 270 13
+ 509 02dc 4FF0B042 		mov	r2, #1476395008
+ 510              		.loc 1 270 21
+ 511 02e0 BB69     		ldr	r3, [r7, #24]
+ 512 02e2 5360     		str	r3, [r2, #4]
+ 271:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 272:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp = EXTI_CurrentCPU->EMR1;
+ 513              		.loc 1 272 14
+ 514 02e4 7B69     		ldr	r3, [r7, #20]
+ 515 02e6 5B68     		ldr	r3, [r3, #4]
+ 516 02e8 BB61     		str	r3, [r7, #24]
+ 273:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp &= ~(iocurrent);
+ 517              		.loc 1 273 17
+ 518 02ea 3B69     		ldr	r3, [r7, #16]
+ 519 02ec DB43     		mvns	r3, r3
+ 520              		.loc 1 273 14
+ 521 02ee BA69     		ldr	r2, [r7, #24]
+ 522 02f0 1340     		ands	r3, r3, r2
+ 523 02f2 BB61     		str	r3, [r7, #24]
+ 274:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         if ((GPIO_Init->Mode & EXTI_EVT) != 0x00U)
+ 524              		.loc 1 274 23
+ 525 02f4 3B68     		ldr	r3, [r7]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 15
+
+
+ 526 02f6 5B68     		ldr	r3, [r3, #4]
+ 527              		.loc 1 274 30
+ 528 02f8 03F40033 		and	r3, r3, #131072
+ 529              		.loc 1 274 12
+ 530 02fc 002B     		cmp	r3, #0
+ 531 02fe 03D0     		beq	.L30
+ 275:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         {
+ 276:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****           temp |= iocurrent;
+ 532              		.loc 1 276 16
+ 533 0300 BA69     		ldr	r2, [r7, #24]
+ 534 0302 3B69     		ldr	r3, [r7, #16]
+ 535 0304 1343     		orrs	r3, r3, r2
+ 536 0306 BB61     		str	r3, [r7, #24]
+ 537              	.L30:
+ 277:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         }
+ 278:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         EXTI_CurrentCPU->EMR1 = temp;
+ 538              		.loc 1 278 31
+ 539 0308 7B69     		ldr	r3, [r7, #20]
+ 540 030a BA69     		ldr	r2, [r7, #24]
+ 541 030c 5A60     		str	r2, [r3, #4]
+ 279:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 280:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Clear EXTI line configuration */
+ 281:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp = EXTI_CurrentCPU->IMR1;
+ 542              		.loc 1 281 14
+ 543 030e 7B69     		ldr	r3, [r7, #20]
+ 544 0310 1B68     		ldr	r3, [r3]
+ 545 0312 BB61     		str	r3, [r7, #24]
+ 282:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         temp &= ~(iocurrent);
+ 546              		.loc 1 282 17
+ 547 0314 3B69     		ldr	r3, [r7, #16]
+ 548 0316 DB43     		mvns	r3, r3
+ 549              		.loc 1 282 14
+ 550 0318 BA69     		ldr	r2, [r7, #24]
+ 551 031a 1340     		ands	r3, r3, r2
+ 552 031c BB61     		str	r3, [r7, #24]
+ 283:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         if ((GPIO_Init->Mode & EXTI_IT) != 0x00U)
+ 553              		.loc 1 283 23
+ 554 031e 3B68     		ldr	r3, [r7]
+ 555 0320 5B68     		ldr	r3, [r3, #4]
+ 556              		.loc 1 283 30
+ 557 0322 03F48033 		and	r3, r3, #65536
+ 558              		.loc 1 283 12
+ 559 0326 002B     		cmp	r3, #0
+ 560 0328 03D0     		beq	.L31
+ 284:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         {
+ 285:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****           temp |= iocurrent;
+ 561              		.loc 1 285 16
+ 562 032a BA69     		ldr	r2, [r7, #24]
+ 563 032c 3B69     		ldr	r3, [r7, #16]
+ 564 032e 1343     		orrs	r3, r3, r2
+ 565 0330 BB61     		str	r3, [r7, #24]
+ 566              	.L31:
+ 286:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         }
+ 287:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         EXTI_CurrentCPU->IMR1 = temp;
+ 567              		.loc 1 287 31
+ 568 0332 7B69     		ldr	r3, [r7, #20]
+ 569 0334 BA69     		ldr	r2, [r7, #24]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 16
+
+
+ 570 0336 1A60     		str	r2, [r3]
+ 571              	.L3:
+ 288:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       }
+ 289:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     }
+ 290:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 291:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     position++;
+ 572              		.loc 1 291 13
+ 573 0338 FB69     		ldr	r3, [r7, #28]
+ 574 033a 0133     		adds	r3, r3, #1
+ 575 033c FB61     		str	r3, [r7, #28]
+ 576              	.L2:
+ 184:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 577              		.loc 1 184 21
+ 578 033e 3B68     		ldr	r3, [r7]
+ 579 0340 1A68     		ldr	r2, [r3]
+ 184:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 580              		.loc 1 184 28
+ 581 0342 FB69     		ldr	r3, [r7, #28]
+ 582 0344 22FA03F3 		lsr	r3, r2, r3
+ 184:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 583              		.loc 1 184 41
+ 584 0348 002B     		cmp	r3, #0
+ 585 034a 7FF463AE 		bne	.L32
+ 292:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 293:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** }
+ 586              		.loc 1 293 1
+ 587 034e 00BF     		nop
+ 588 0350 00BF     		nop
+ 589 0352 2437     		adds	r7, r7, #36
+ 590              	.LCFI3:
+ 591              		.cfi_def_cfa_offset 4
+ 592 0354 BD46     		mov	sp, r7
+ 593              	.LCFI4:
+ 594              		.cfi_def_cfa_register 13
+ 595              		@ sp needed
+ 596 0356 5DF8047B 		ldr	r7, [sp], #4
+ 597              	.LCFI5:
+ 598              		.cfi_restore 7
+ 599              		.cfi_def_cfa_offset 0
+ 600 035a 7047     		bx	lr
+ 601              	.L36:
+ 602              		.align	2
+ 603              	.L35:
+ 604 035c 00040058 		.word	1476396032
+ 605              		.cfi_endproc
+ 606              	.LFE132:
+ 608              		.section	.text.HAL_GPIO_DeInit,"ax",%progbits
+ 609              		.align	1
+ 610              		.global	HAL_GPIO_DeInit
+ 611              		.syntax unified
+ 612              		.thumb
+ 613              		.thumb_func
+ 615              	HAL_GPIO_DeInit:
+ 616              	.LFB133:
+ 294:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 295:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 296:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief  De-initializes the GPIOx peripheral registers to their default reset values.
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 17
+
+
+ 297:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIOx: where x can be (A..K) to select the GPIO peripheral.
+ 298:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIO_Pin: specifies the port bit to be written.
+ 299:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *          This parameter can be one of GPIO_PIN_x where x can be (0..15).
+ 300:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @retval None
+ 301:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 302:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** void HAL_GPIO_DeInit(GPIO_TypeDef  *GPIOx, uint32_t GPIO_Pin)
+ 303:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** {
+ 617              		.loc 1 303 1
+ 618              		.cfi_startproc
+ 619              		@ args = 0, pretend = 0, frame = 24
+ 620              		@ frame_needed = 1, uses_anonymous_args = 0
+ 621              		@ link register save eliminated.
+ 622 0000 80B4     		push	{r7}
+ 623              	.LCFI6:
+ 624              		.cfi_def_cfa_offset 4
+ 625              		.cfi_offset 7, -4
+ 626 0002 87B0     		sub	sp, sp, #28
+ 627              	.LCFI7:
+ 628              		.cfi_def_cfa_offset 32
+ 629 0004 00AF     		add	r7, sp, #0
+ 630              	.LCFI8:
+ 631              		.cfi_def_cfa_register 7
+ 632 0006 7860     		str	r0, [r7, #4]
+ 633 0008 3960     		str	r1, [r7]
+ 304:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   uint32_t position = 0x00U;
+ 634              		.loc 1 304 12
+ 635 000a 0023     		movs	r3, #0
+ 636 000c 7B61     		str	r3, [r7, #20]
+ 305:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   uint32_t iocurrent;
+ 306:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   uint32_t tmp;
+ 307:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   EXTI_Core_TypeDef *EXTI_CurrentCPU;
+ 308:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 309:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #if defined(DUAL_CORE) && defined(CORE_CM4)
+ 310:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   EXTI_CurrentCPU = EXTI_D2; /* EXTI for CM4 CPU */
+ 637              		.loc 1 310 19
+ 638 000e 754B     		ldr	r3, .L62
+ 639 0010 3B61     		str	r3, [r7, #16]
+ 311:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #else
+ 312:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   EXTI_CurrentCPU = EXTI_D1; /* EXTI for CM7 CPU */
+ 313:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #endif
+ 314:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 315:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Check the parameters */
+ 316:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_ALL_INSTANCE(GPIOx));
+ 317:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_PIN(GPIO_Pin));
+ 318:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 319:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Configure the port pins */
+ 320:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   while ((GPIO_Pin >> position) != 0x00U)
+ 640              		.loc 1 320 9
+ 641 0012 D9E0     		b	.L38
+ 642              	.L61:
+ 321:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 322:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     /* Get current io position */
+ 323:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     iocurrent = GPIO_Pin & (1UL << position) ;
+ 643              		.loc 1 323 33
+ 644 0014 0122     		movs	r2, #1
+ 645 0016 7B69     		ldr	r3, [r7, #20]
+ 646 0018 02FA03F3 		lsl	r3, r2, r3
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 18
+
+
+ 647              		.loc 1 323 15
+ 648 001c 3A68     		ldr	r2, [r7]
+ 649 001e 1340     		ands	r3, r3, r2
+ 650 0020 FB60     		str	r3, [r7, #12]
+ 324:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 325:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     if (iocurrent != 0x00U)
+ 651              		.loc 1 325 8
+ 652 0022 FB68     		ldr	r3, [r7, #12]
+ 653 0024 002B     		cmp	r3, #0
+ 654 0026 00F0CC80 		beq	.L39
+ 326:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     {
+ 327:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /*------------------------- EXTI Mode Configuration --------------------*/
+ 328:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* Clear the External Interrupt or Event for the current IO */
+ 329:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       tmp = SYSCFG->EXTICR[position >> 2U];
+ 655              		.loc 1 329 19
+ 656 002a 6F4A     		ldr	r2, .L62+4
+ 657              		.loc 1 329 37
+ 658 002c 7B69     		ldr	r3, [r7, #20]
+ 659 002e 9B08     		lsrs	r3, r3, #2
+ 660              		.loc 1 329 11
+ 661 0030 0233     		adds	r3, r3, #2
+ 662 0032 52F82330 		ldr	r3, [r2, r3, lsl #2]
+ 663 0036 BB60     		str	r3, [r7, #8]
+ 330:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       tmp &= (0x0FUL << (4U * (position & 0x03U)));
+ 664              		.loc 1 330 41
+ 665 0038 7B69     		ldr	r3, [r7, #20]
+ 666 003a 03F00303 		and	r3, r3, #3
+ 667              		.loc 1 330 29
+ 668 003e 9B00     		lsls	r3, r3, #2
+ 669              		.loc 1 330 22
+ 670 0040 0F22     		movs	r2, #15
+ 671 0042 02FA03F3 		lsl	r3, r2, r3
+ 672              		.loc 1 330 11
+ 673 0046 BA68     		ldr	r2, [r7, #8]
+ 674 0048 1340     		ands	r3, r3, r2
+ 675 004a BB60     		str	r3, [r7, #8]
+ 331:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       if (tmp == (GPIO_GET_INDEX(GPIOx) << (4U * (position & 0x03U))))
+ 676              		.loc 1 331 19
+ 677 004c 7B68     		ldr	r3, [r7, #4]
+ 678 004e 674A     		ldr	r2, .L62+8
+ 679 0050 9342     		cmp	r3, r2
+ 680 0052 37D0     		beq	.L40
+ 681              		.loc 1 331 19 is_stmt 0 discriminator 1
+ 682 0054 7B68     		ldr	r3, [r7, #4]
+ 683 0056 664A     		ldr	r2, .L62+12
+ 684 0058 9342     		cmp	r3, r2
+ 685 005a 31D0     		beq	.L41
+ 686              		.loc 1 331 19 discriminator 3
+ 687 005c 7B68     		ldr	r3, [r7, #4]
+ 688 005e 654A     		ldr	r2, .L62+16
+ 689 0060 9342     		cmp	r3, r2
+ 690 0062 2BD0     		beq	.L42
+ 691              		.loc 1 331 19 discriminator 5
+ 692 0064 7B68     		ldr	r3, [r7, #4]
+ 693 0066 644A     		ldr	r2, .L62+20
+ 694 0068 9342     		cmp	r3, r2
+ 695 006a 25D0     		beq	.L43
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 19
+
+
+ 696              		.loc 1 331 19 discriminator 7
+ 697 006c 7B68     		ldr	r3, [r7, #4]
+ 698 006e 634A     		ldr	r2, .L62+24
+ 699 0070 9342     		cmp	r3, r2
+ 700 0072 1FD0     		beq	.L44
+ 701              		.loc 1 331 19 discriminator 9
+ 702 0074 7B68     		ldr	r3, [r7, #4]
+ 703 0076 624A     		ldr	r2, .L62+28
+ 704 0078 9342     		cmp	r3, r2
+ 705 007a 19D0     		beq	.L45
+ 706              		.loc 1 331 19 discriminator 11
+ 707 007c 7B68     		ldr	r3, [r7, #4]
+ 708 007e 614A     		ldr	r2, .L62+32
+ 709 0080 9342     		cmp	r3, r2
+ 710 0082 13D0     		beq	.L46
+ 711              		.loc 1 331 19 discriminator 13
+ 712 0084 7B68     		ldr	r3, [r7, #4]
+ 713 0086 604A     		ldr	r2, .L62+36
+ 714 0088 9342     		cmp	r3, r2
+ 715 008a 0DD0     		beq	.L47
+ 716              		.loc 1 331 19 discriminator 15
+ 717 008c 7B68     		ldr	r3, [r7, #4]
+ 718 008e 5F4A     		ldr	r2, .L62+40
+ 719 0090 9342     		cmp	r3, r2
+ 720 0092 07D0     		beq	.L48
+ 721              		.loc 1 331 19 discriminator 17
+ 722 0094 7B68     		ldr	r3, [r7, #4]
+ 723 0096 5E4A     		ldr	r2, .L62+44
+ 724 0098 9342     		cmp	r3, r2
+ 725 009a 01D1     		bne	.L49
+ 726              		.loc 1 331 19 discriminator 19
+ 727 009c 0923     		movs	r3, #9
+ 728 009e 12E0     		b	.L59
+ 729              	.L49:
+ 730              		.loc 1 331 19 discriminator 20
+ 731 00a0 0A23     		movs	r3, #10
+ 732 00a2 10E0     		b	.L59
+ 733              	.L48:
+ 734              		.loc 1 331 19 discriminator 18
+ 735 00a4 0823     		movs	r3, #8
+ 736 00a6 0EE0     		b	.L59
+ 737              	.L47:
+ 738              		.loc 1 331 19 discriminator 16
+ 739 00a8 0723     		movs	r3, #7
+ 740 00aa 0CE0     		b	.L59
+ 741              	.L46:
+ 742              		.loc 1 331 19 discriminator 14
+ 743 00ac 0623     		movs	r3, #6
+ 744 00ae 0AE0     		b	.L59
+ 745              	.L45:
+ 746              		.loc 1 331 19 discriminator 12
+ 747 00b0 0523     		movs	r3, #5
+ 748 00b2 08E0     		b	.L59
+ 749              	.L44:
+ 750              		.loc 1 331 19 discriminator 10
+ 751 00b4 0423     		movs	r3, #4
+ 752 00b6 06E0     		b	.L59
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 20
+
+
+ 753              	.L43:
+ 754              		.loc 1 331 19 discriminator 8
+ 755 00b8 0323     		movs	r3, #3
+ 756 00ba 04E0     		b	.L59
+ 757              	.L42:
+ 758              		.loc 1 331 19 discriminator 6
+ 759 00bc 0223     		movs	r3, #2
+ 760 00be 02E0     		b	.L59
+ 761              	.L41:
+ 762              		.loc 1 331 19 discriminator 4
+ 763 00c0 0123     		movs	r3, #1
+ 764 00c2 00E0     		b	.L59
+ 765              	.L40:
+ 766              		.loc 1 331 19 discriminator 2
+ 767 00c4 0023     		movs	r3, #0
+ 768              	.L59:
+ 769              		.loc 1 331 60 is_stmt 1 discriminator 40
+ 770 00c6 7A69     		ldr	r2, [r7, #20]
+ 771 00c8 02F00302 		and	r2, r2, #3
+ 772              		.loc 1 331 48 discriminator 40
+ 773 00cc 9200     		lsls	r2, r2, #2
+ 774              		.loc 1 331 41 discriminator 40
+ 775 00ce 9340     		lsls	r3, r3, r2
+ 776              		.loc 1 331 10 discriminator 40
+ 777 00d0 BA68     		ldr	r2, [r7, #8]
+ 778 00d2 9A42     		cmp	r2, r3
+ 779 00d4 36D1     		bne	.L60
+ 332:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       {
+ 333:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Clear EXTI line configuration for Current CPU */
+ 334:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         EXTI_CurrentCPU->IMR1 &= ~(iocurrent);
+ 780              		.loc 1 334 24
+ 781 00d6 3B69     		ldr	r3, [r7, #16]
+ 782 00d8 1A68     		ldr	r2, [r3]
+ 783              		.loc 1 334 34
+ 784 00da FB68     		ldr	r3, [r7, #12]
+ 785 00dc DB43     		mvns	r3, r3
+ 786              		.loc 1 334 31
+ 787 00de 1A40     		ands	r2, r2, r3
+ 788 00e0 3B69     		ldr	r3, [r7, #16]
+ 789 00e2 1A60     		str	r2, [r3]
+ 335:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         EXTI_CurrentCPU->EMR1 &= ~(iocurrent);
+ 790              		.loc 1 335 24
+ 791 00e4 3B69     		ldr	r3, [r7, #16]
+ 792 00e6 5A68     		ldr	r2, [r3, #4]
+ 793              		.loc 1 335 34
+ 794 00e8 FB68     		ldr	r3, [r7, #12]
+ 795 00ea DB43     		mvns	r3, r3
+ 796              		.loc 1 335 31
+ 797 00ec 1A40     		ands	r2, r2, r3
+ 798 00ee 3B69     		ldr	r3, [r7, #16]
+ 799 00f0 5A60     		str	r2, [r3, #4]
+ 336:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 337:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         /* Clear Rising Falling edge configuration */
+ 338:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         EXTI->FTSR1 &= ~(iocurrent);
+ 800              		.loc 1 338 13
+ 801 00f2 4FF0B043 		mov	r3, #1476395008
+ 802 00f6 5A68     		ldr	r2, [r3, #4]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 21
+
+
+ 803              		.loc 1 338 24
+ 804 00f8 FB68     		ldr	r3, [r7, #12]
+ 805 00fa DB43     		mvns	r3, r3
+ 806              		.loc 1 338 13
+ 807 00fc 4FF0B041 		mov	r1, #1476395008
+ 808              		.loc 1 338 21
+ 809 0100 1340     		ands	r3, r3, r2
+ 810 0102 4B60     		str	r3, [r1, #4]
+ 339:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         EXTI->RTSR1 &= ~(iocurrent);
+ 811              		.loc 1 339 13
+ 812 0104 4FF0B043 		mov	r3, #1476395008
+ 813 0108 1A68     		ldr	r2, [r3]
+ 814              		.loc 1 339 24
+ 815 010a FB68     		ldr	r3, [r7, #12]
+ 816 010c DB43     		mvns	r3, r3
+ 817              		.loc 1 339 13
+ 818 010e 4FF0B041 		mov	r1, #1476395008
+ 819              		.loc 1 339 21
+ 820 0112 1340     		ands	r3, r3, r2
+ 821 0114 0B60     		str	r3, [r1]
+ 340:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 341:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         tmp = 0x0FUL << (4U * (position & 0x03U));
+ 822              		.loc 1 341 41
+ 823 0116 7B69     		ldr	r3, [r7, #20]
+ 824 0118 03F00303 		and	r3, r3, #3
+ 825              		.loc 1 341 29
+ 826 011c 9B00     		lsls	r3, r3, #2
+ 827              		.loc 1 341 13
+ 828 011e 0F22     		movs	r2, #15
+ 829 0120 02FA03F3 		lsl	r3, r2, r3
+ 830 0124 BB60     		str	r3, [r7, #8]
+ 342:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****         SYSCFG->EXTICR[position >> 2U] &= ~tmp;
+ 831              		.loc 1 342 15
+ 832 0126 304A     		ldr	r2, .L62+4
+ 833              		.loc 1 342 23
+ 834 0128 7B69     		ldr	r3, [r7, #20]
+ 835 012a 9B08     		lsrs	r3, r3, #2
+ 836 012c 0233     		adds	r3, r3, #2
+ 837 012e 52F82310 		ldr	r1, [r2, r3, lsl #2]
+ 838              		.loc 1 342 43
+ 839 0132 BB68     		ldr	r3, [r7, #8]
+ 840 0134 DA43     		mvns	r2, r3
+ 841              		.loc 1 342 15
+ 842 0136 2C48     		ldr	r0, .L62+4
+ 843              		.loc 1 342 23
+ 844 0138 7B69     		ldr	r3, [r7, #20]
+ 845 013a 9B08     		lsrs	r3, r3, #2
+ 846              		.loc 1 342 40
+ 847 013c 0A40     		ands	r2, r2, r1
+ 848 013e 0233     		adds	r3, r3, #2
+ 849 0140 40F82320 		str	r2, [r0, r3, lsl #2]
+ 850              	.L60:
+ 343:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       }
+ 344:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 345:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /*------------------------- GPIO Mode Configuration --------------------*/
+ 346:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* Configure IO in Analog Mode */
+ 347:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       GPIOx->MODER |= (GPIO_MODER_MODE0 << (position * 2U));
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 22
+
+
+ 851              		.loc 1 347 12
+ 852 0144 7B68     		ldr	r3, [r7, #4]
+ 853 0146 1A68     		ldr	r2, [r3]
+ 854              		.loc 1 347 54
+ 855 0148 7B69     		ldr	r3, [r7, #20]
+ 856 014a 5B00     		lsls	r3, r3, #1
+ 857              		.loc 1 347 41
+ 858 014c 0321     		movs	r1, #3
+ 859 014e 01FA03F3 		lsl	r3, r1, r3
+ 860              		.loc 1 347 20
+ 861 0152 1A43     		orrs	r2, r2, r3
+ 862 0154 7B68     		ldr	r3, [r7, #4]
+ 863 0156 1A60     		str	r2, [r3]
+ 348:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 349:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* Configure the default Alternate Function in current IO */
+ 350:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       GPIOx->AFR[position >> 3U] &= ~(0xFU << ((position & 0x07U) * 4U)) ;
+ 864              		.loc 1 350 17
+ 865 0158 7B69     		ldr	r3, [r7, #20]
+ 866 015a DA08     		lsrs	r2, r3, #3
+ 867 015c 7B68     		ldr	r3, [r7, #4]
+ 868 015e 0832     		adds	r2, r2, #8
+ 869 0160 53F82210 		ldr	r1, [r3, r2, lsl #2]
+ 870              		.loc 1 350 58
+ 871 0164 7B69     		ldr	r3, [r7, #20]
+ 872 0166 03F00703 		and	r3, r3, #7
+ 873              		.loc 1 350 67
+ 874 016a 9B00     		lsls	r3, r3, #2
+ 875              		.loc 1 350 44
+ 876 016c 0F22     		movs	r2, #15
+ 877 016e 02FA03F3 		lsl	r3, r2, r3
+ 878              		.loc 1 350 37
+ 879 0172 DB43     		mvns	r3, r3
+ 880              		.loc 1 350 17
+ 881 0174 7A69     		ldr	r2, [r7, #20]
+ 882 0176 D208     		lsrs	r2, r2, #3
+ 883              		.loc 1 350 34
+ 884 0178 1940     		ands	r1, r1, r3
+ 885 017a 7B68     		ldr	r3, [r7, #4]
+ 886 017c 0832     		adds	r2, r2, #8
+ 887 017e 43F82210 		str	r1, [r3, r2, lsl #2]
+ 351:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 352:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* Deactivate the Pull-up and Pull-down resistor for the current IO */
+ 353:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       GPIOx->PUPDR &= ~(GPIO_PUPDR_PUPD0 << (position * 2U));
+ 888              		.loc 1 353 12
+ 889 0182 7B68     		ldr	r3, [r7, #4]
+ 890 0184 DA68     		ldr	r2, [r3, #12]
+ 891              		.loc 1 353 55
+ 892 0186 7B69     		ldr	r3, [r7, #20]
+ 893 0188 5B00     		lsls	r3, r3, #1
+ 894              		.loc 1 353 42
+ 895 018a 0321     		movs	r1, #3
+ 896 018c 01FA03F3 		lsl	r3, r1, r3
+ 897              		.loc 1 353 23
+ 898 0190 DB43     		mvns	r3, r3
+ 899              		.loc 1 353 20
+ 900 0192 1A40     		ands	r2, r2, r3
+ 901 0194 7B68     		ldr	r3, [r7, #4]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 23
+
+
+ 902 0196 DA60     		str	r2, [r3, #12]
+ 354:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 355:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* Configure the default value IO Output Type */
+ 356:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       GPIOx->OTYPER  &= ~(GPIO_OTYPER_OT0 << position) ;
+ 903              		.loc 1 356 12
+ 904 0198 7B68     		ldr	r3, [r7, #4]
+ 905 019a 5A68     		ldr	r2, [r3, #4]
+ 906              		.loc 1 356 43
+ 907 019c 0121     		movs	r1, #1
+ 908 019e 7B69     		ldr	r3, [r7, #20]
+ 909 01a0 01FA03F3 		lsl	r3, r1, r3
+ 910              		.loc 1 356 25
+ 911 01a4 DB43     		mvns	r3, r3
+ 912              		.loc 1 356 22
+ 913 01a6 1A40     		ands	r2, r2, r3
+ 914 01a8 7B68     		ldr	r3, [r7, #4]
+ 915 01aa 5A60     		str	r2, [r3, #4]
+ 357:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 358:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       /* Configure the default value for IO Speed */
+ 359:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****       GPIOx->OSPEEDR &= ~(GPIO_OSPEEDR_OSPEED0 << (position * 2U));
+ 916              		.loc 1 359 12
+ 917 01ac 7B68     		ldr	r3, [r7, #4]
+ 918 01ae 9A68     		ldr	r2, [r3, #8]
+ 919              		.loc 1 359 61
+ 920 01b0 7B69     		ldr	r3, [r7, #20]
+ 921 01b2 5B00     		lsls	r3, r3, #1
+ 922              		.loc 1 359 48
+ 923 01b4 0321     		movs	r1, #3
+ 924 01b6 01FA03F3 		lsl	r3, r1, r3
+ 925              		.loc 1 359 25
+ 926 01ba DB43     		mvns	r3, r3
+ 927              		.loc 1 359 22
+ 928 01bc 1A40     		ands	r2, r2, r3
+ 929 01be 7B68     		ldr	r3, [r7, #4]
+ 930 01c0 9A60     		str	r2, [r3, #8]
+ 931              	.L39:
+ 360:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     }
+ 361:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 362:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     position++;
+ 932              		.loc 1 362 13
+ 933 01c2 7B69     		ldr	r3, [r7, #20]
+ 934 01c4 0133     		adds	r3, r3, #1
+ 935 01c6 7B61     		str	r3, [r7, #20]
+ 936              	.L38:
+ 320:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 937              		.loc 1 320 20
+ 938 01c8 3A68     		ldr	r2, [r7]
+ 939 01ca 7B69     		ldr	r3, [r7, #20]
+ 940 01cc 22FA03F3 		lsr	r3, r2, r3
+ 320:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 941              		.loc 1 320 33
+ 942 01d0 002B     		cmp	r3, #0
+ 943 01d2 7FF41FAF 		bne	.L61
+ 363:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 364:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** }
+ 944              		.loc 1 364 1
+ 945 01d6 00BF     		nop
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 24
+
+
+ 946 01d8 00BF     		nop
+ 947 01da 1C37     		adds	r7, r7, #28
+ 948              	.LCFI9:
+ 949              		.cfi_def_cfa_offset 4
+ 950 01dc BD46     		mov	sp, r7
+ 951              	.LCFI10:
+ 952              		.cfi_def_cfa_register 13
+ 953              		@ sp needed
+ 954 01de 5DF8047B 		ldr	r7, [sp], #4
+ 955              	.LCFI11:
+ 956              		.cfi_restore 7
+ 957              		.cfi_def_cfa_offset 0
+ 958 01e2 7047     		bx	lr
+ 959              	.L63:
+ 960              		.align	2
+ 961              	.L62:
+ 962 01e4 C0000058 		.word	1476395200
+ 963 01e8 00040058 		.word	1476396032
+ 964 01ec 00000258 		.word	1476526080
+ 965 01f0 00040258 		.word	1476527104
+ 966 01f4 00080258 		.word	1476528128
+ 967 01f8 000C0258 		.word	1476529152
+ 968 01fc 00100258 		.word	1476530176
+ 969 0200 00140258 		.word	1476531200
+ 970 0204 00180258 		.word	1476532224
+ 971 0208 001C0258 		.word	1476533248
+ 972 020c 00200258 		.word	1476534272
+ 973 0210 00240258 		.word	1476535296
+ 974              		.cfi_endproc
+ 975              	.LFE133:
+ 977              		.section	.text.HAL_GPIO_ReadPin,"ax",%progbits
+ 978              		.align	1
+ 979              		.global	HAL_GPIO_ReadPin
+ 980              		.syntax unified
+ 981              		.thumb
+ 982              		.thumb_func
+ 984              	HAL_GPIO_ReadPin:
+ 985              	.LFB134:
+ 365:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 366:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 367:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @}
+ 368:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 369:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 370:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /** @defgroup GPIO_Exported_Functions_Group2 IO operation functions
+ 371:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****  *  @brief GPIO Read, Write, Toggle, Lock and EXTI management functions.
+ 372:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****  *
+ 373:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** @verbatim
+ 374:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****  ===============================================================================
+ 375:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****                        ##### IO operation functions #####
+ 376:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****  ===============================================================================
+ 377:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 378:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** @endverbatim
+ 379:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @{
+ 380:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 381:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 382:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 383:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief  Reads the specified input port pin.
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 25
+
+
+ 384:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIOx: where x can be (A..K) to select the GPIO peripheral.
+ 385:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIO_Pin: specifies the port bit to read.
+ 386:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *         This parameter can be GPIO_PIN_x where x can be (0..15).
+ 387:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @retval The input port pin value.
+ 388:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 389:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** GPIO_PinState HAL_GPIO_ReadPin(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin)
+ 390:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** {
+ 986              		.loc 1 390 1
+ 987              		.cfi_startproc
+ 988              		@ args = 0, pretend = 0, frame = 16
+ 989              		@ frame_needed = 1, uses_anonymous_args = 0
+ 990              		@ link register save eliminated.
+ 991 0000 80B4     		push	{r7}
+ 992              	.LCFI12:
+ 993              		.cfi_def_cfa_offset 4
+ 994              		.cfi_offset 7, -4
+ 995 0002 85B0     		sub	sp, sp, #20
+ 996              	.LCFI13:
+ 997              		.cfi_def_cfa_offset 24
+ 998 0004 00AF     		add	r7, sp, #0
+ 999              	.LCFI14:
+ 1000              		.cfi_def_cfa_register 7
+ 1001 0006 7860     		str	r0, [r7, #4]
+ 1002 0008 0B46     		mov	r3, r1
+ 1003 000a 7B80     		strh	r3, [r7, #2]	@ movhi
+ 391:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   GPIO_PinState bitstatus;
+ 392:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 393:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Check the parameters */
+ 394:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_PIN(GPIO_Pin));
+ 395:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 396:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   if ((GPIOx->IDR & GPIO_Pin) != 0x00U)
+ 1004              		.loc 1 396 13
+ 1005 000c 7B68     		ldr	r3, [r7, #4]
+ 1006 000e 1A69     		ldr	r2, [r3, #16]
+ 1007              		.loc 1 396 19
+ 1008 0010 7B88     		ldrh	r3, [r7, #2]
+ 1009 0012 1340     		ands	r3, r3, r2
+ 1010              		.loc 1 396 6
+ 1011 0014 002B     		cmp	r3, #0
+ 1012 0016 02D0     		beq	.L65
+ 397:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 398:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     bitstatus = GPIO_PIN_SET;
+ 1013              		.loc 1 398 15
+ 1014 0018 0123     		movs	r3, #1
+ 1015 001a FB73     		strb	r3, [r7, #15]
+ 1016 001c 01E0     		b	.L66
+ 1017              	.L65:
+ 399:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 400:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   else
+ 401:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 402:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     bitstatus = GPIO_PIN_RESET;
+ 1018              		.loc 1 402 15
+ 1019 001e 0023     		movs	r3, #0
+ 1020 0020 FB73     		strb	r3, [r7, #15]
+ 1021              	.L66:
+ 403:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 404:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   return bitstatus;
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 26
+
+
+ 1022              		.loc 1 404 10
+ 1023 0022 FB7B     		ldrb	r3, [r7, #15]	@ zero_extendqisi2
+ 405:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** }
+ 1024              		.loc 1 405 1
+ 1025 0024 1846     		mov	r0, r3
+ 1026 0026 1437     		adds	r7, r7, #20
+ 1027              	.LCFI15:
+ 1028              		.cfi_def_cfa_offset 4
+ 1029 0028 BD46     		mov	sp, r7
+ 1030              	.LCFI16:
+ 1031              		.cfi_def_cfa_register 13
+ 1032              		@ sp needed
+ 1033 002a 5DF8047B 		ldr	r7, [sp], #4
+ 1034              	.LCFI17:
+ 1035              		.cfi_restore 7
+ 1036              		.cfi_def_cfa_offset 0
+ 1037 002e 7047     		bx	lr
+ 1038              		.cfi_endproc
+ 1039              	.LFE134:
+ 1041              		.section	.text.HAL_GPIO_WritePin,"ax",%progbits
+ 1042              		.align	1
+ 1043              		.global	HAL_GPIO_WritePin
+ 1044              		.syntax unified
+ 1045              		.thumb
+ 1046              		.thumb_func
+ 1048              	HAL_GPIO_WritePin:
+ 1049              	.LFB135:
+ 406:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 407:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 408:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief  Sets or clears the selected data port bit.
+ 409:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *
+ 410:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @note   This function uses GPIOx_BSRR register to allow atomic read/modify
+ 411:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *         accesses. In this way, there is no risk of an IRQ occurring between
+ 412:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *         the read and the modify access.
+ 413:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *
+ 414:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIOx: where x can be (A..K) to select the GPIO peripheral.
+ 415:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIO_Pin: specifies the port bit to be written.
+ 416:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *          This parameter can be one of GPIO_PIN_x where x can be (0..15).
+ 417:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  PinState: specifies the value to be written to the selected bit.
+ 418:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *          This parameter can be one of the GPIO_PinState enum values:
+ 419:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *            @arg GPIO_PIN_RESET: to clear the port pin
+ 420:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *            @arg GPIO_PIN_SET: to set the port pin
+ 421:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @retval None
+ 422:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 423:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** void HAL_GPIO_WritePin(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin, GPIO_PinState PinState)
+ 424:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** {
+ 1050              		.loc 1 424 1
+ 1051              		.cfi_startproc
+ 1052              		@ args = 0, pretend = 0, frame = 8
+ 1053              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1054              		@ link register save eliminated.
+ 1055 0000 80B4     		push	{r7}
+ 1056              	.LCFI18:
+ 1057              		.cfi_def_cfa_offset 4
+ 1058              		.cfi_offset 7, -4
+ 1059 0002 83B0     		sub	sp, sp, #12
+ 1060              	.LCFI19:
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 27
+
+
+ 1061              		.cfi_def_cfa_offset 16
+ 1062 0004 00AF     		add	r7, sp, #0
+ 1063              	.LCFI20:
+ 1064              		.cfi_def_cfa_register 7
+ 1065 0006 7860     		str	r0, [r7, #4]
+ 1066 0008 0B46     		mov	r3, r1
+ 1067 000a 7B80     		strh	r3, [r7, #2]	@ movhi
+ 1068 000c 1346     		mov	r3, r2
+ 1069 000e 7B70     		strb	r3, [r7, #1]
+ 425:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Check the parameters */
+ 426:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_PIN(GPIO_Pin));
+ 427:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_PIN_ACTION(PinState));
+ 428:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 429:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   if (PinState != GPIO_PIN_RESET)
+ 1070              		.loc 1 429 6
+ 1071 0010 7B78     		ldrb	r3, [r7, #1]	@ zero_extendqisi2
+ 1072 0012 002B     		cmp	r3, #0
+ 1073 0014 03D0     		beq	.L69
+ 430:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 431:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     GPIOx->BSRR = GPIO_Pin;
+ 1074              		.loc 1 431 17
+ 1075 0016 7A88     		ldrh	r2, [r7, #2]
+ 1076 0018 7B68     		ldr	r3, [r7, #4]
+ 1077 001a 9A61     		str	r2, [r3, #24]
+ 432:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 433:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   else
+ 434:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 435:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     GPIOx->BSRR = (uint32_t)GPIO_Pin << GPIO_NUMBER;
+ 436:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 437:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** }
+ 1078              		.loc 1 437 1
+ 1079 001c 03E0     		b	.L71
+ 1080              	.L69:
+ 435:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 1081              		.loc 1 435 19
+ 1082 001e 7B88     		ldrh	r3, [r7, #2]
+ 435:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 1083              		.loc 1 435 38
+ 1084 0020 1A04     		lsls	r2, r3, #16
+ 435:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 1085              		.loc 1 435 17
+ 1086 0022 7B68     		ldr	r3, [r7, #4]
+ 1087 0024 9A61     		str	r2, [r3, #24]
+ 1088              	.L71:
+ 1089              		.loc 1 437 1
+ 1090 0026 00BF     		nop
+ 1091 0028 0C37     		adds	r7, r7, #12
+ 1092              	.LCFI21:
+ 1093              		.cfi_def_cfa_offset 4
+ 1094 002a BD46     		mov	sp, r7
+ 1095              	.LCFI22:
+ 1096              		.cfi_def_cfa_register 13
+ 1097              		@ sp needed
+ 1098 002c 5DF8047B 		ldr	r7, [sp], #4
+ 1099              	.LCFI23:
+ 1100              		.cfi_restore 7
+ 1101              		.cfi_def_cfa_offset 0
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 28
+
+
+ 1102 0030 7047     		bx	lr
+ 1103              		.cfi_endproc
+ 1104              	.LFE135:
+ 1106              		.section	.text.HAL_GPIO_TogglePin,"ax",%progbits
+ 1107              		.align	1
+ 1108              		.global	HAL_GPIO_TogglePin
+ 1109              		.syntax unified
+ 1110              		.thumb
+ 1111              		.thumb_func
+ 1113              	HAL_GPIO_TogglePin:
+ 1114              	.LFB136:
+ 438:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 439:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 440:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief  Toggles the specified GPIO pins.
+ 441:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIOx: Where x can be (A..K) to select the GPIO peripheral.
+ 442:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIO_Pin: Specifies the pins to be toggled.
+ 443:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @retval None
+ 444:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 445:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** void HAL_GPIO_TogglePin(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin)
+ 446:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** {
+ 1115              		.loc 1 446 1
+ 1116              		.cfi_startproc
+ 1117              		@ args = 0, pretend = 0, frame = 16
+ 1118              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1119              		@ link register save eliminated.
+ 1120 0000 80B4     		push	{r7}
+ 1121              	.LCFI24:
+ 1122              		.cfi_def_cfa_offset 4
+ 1123              		.cfi_offset 7, -4
+ 1124 0002 85B0     		sub	sp, sp, #20
+ 1125              	.LCFI25:
+ 1126              		.cfi_def_cfa_offset 24
+ 1127 0004 00AF     		add	r7, sp, #0
+ 1128              	.LCFI26:
+ 1129              		.cfi_def_cfa_register 7
+ 1130 0006 7860     		str	r0, [r7, #4]
+ 1131 0008 0B46     		mov	r3, r1
+ 1132 000a 7B80     		strh	r3, [r7, #2]	@ movhi
+ 447:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   uint32_t odr;
+ 448:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 449:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Check the parameters */
+ 450:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_PIN(GPIO_Pin));
+ 451:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 452:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* get current Output Data Register value */
+ 453:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   odr = GPIOx->ODR;
+ 1133              		.loc 1 453 7
+ 1134 000c 7B68     		ldr	r3, [r7, #4]
+ 1135 000e 5B69     		ldr	r3, [r3, #20]
+ 1136 0010 FB60     		str	r3, [r7, #12]
+ 454:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 455:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Set selected pins that were at low level, and reset ones that were high */
+ 456:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   GPIOx->BSRR = ((odr & GPIO_Pin) << GPIO_NUMBER) | (~odr & GPIO_Pin);
+ 1137              		.loc 1 456 23
+ 1138 0012 7A88     		ldrh	r2, [r7, #2]
+ 1139 0014 FB68     		ldr	r3, [r7, #12]
+ 1140 0016 1340     		ands	r3, r3, r2
+ 1141              		.loc 1 456 35
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 29
+
+
+ 1142 0018 1A04     		lsls	r2, r3, #16
+ 1143              		.loc 1 456 54
+ 1144 001a FB68     		ldr	r3, [r7, #12]
+ 1145 001c D943     		mvns	r1, r3
+ 1146              		.loc 1 456 59
+ 1147 001e 7B88     		ldrh	r3, [r7, #2]
+ 1148 0020 0B40     		ands	r3, r3, r1
+ 1149              		.loc 1 456 51
+ 1150 0022 1A43     		orrs	r2, r2, r3
+ 1151              		.loc 1 456 15
+ 1152 0024 7B68     		ldr	r3, [r7, #4]
+ 1153 0026 9A61     		str	r2, [r3, #24]
+ 457:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** }
+ 1154              		.loc 1 457 1
+ 1155 0028 00BF     		nop
+ 1156 002a 1437     		adds	r7, r7, #20
+ 1157              	.LCFI27:
+ 1158              		.cfi_def_cfa_offset 4
+ 1159 002c BD46     		mov	sp, r7
+ 1160              	.LCFI28:
+ 1161              		.cfi_def_cfa_register 13
+ 1162              		@ sp needed
+ 1163 002e 5DF8047B 		ldr	r7, [sp], #4
+ 1164              	.LCFI29:
+ 1165              		.cfi_restore 7
+ 1166              		.cfi_def_cfa_offset 0
+ 1167 0032 7047     		bx	lr
+ 1168              		.cfi_endproc
+ 1169              	.LFE136:
+ 1171              		.section	.text.HAL_GPIO_LockPin,"ax",%progbits
+ 1172              		.align	1
+ 1173              		.global	HAL_GPIO_LockPin
+ 1174              		.syntax unified
+ 1175              		.thumb
+ 1176              		.thumb_func
+ 1178              	HAL_GPIO_LockPin:
+ 1179              	.LFB137:
+ 458:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 459:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 460:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief  Locks GPIO Pins configuration registers.
+ 461:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @note   The locked registers are GPIOx_MODER, GPIOx_OTYPER, GPIOx_OSPEEDR,
+ 462:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *         GPIOx_PUPDR, GPIOx_AFRL and GPIOx_AFRH.
+ 463:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @note   The configuration of the locked GPIO pins can no longer be modified
+ 464:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *         until the next reset.
+ 465:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIOx: where x can be (A..K) to select the GPIO peripheral for STM32H7 family
+ 466:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIO_Pin: specifies the port bit to be locked.
+ 467:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   *         This parameter can be any combination of GPIO_PIN_x where x can be (0..15).
+ 468:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @retval None
+ 469:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 470:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** HAL_StatusTypeDef HAL_GPIO_LockPin(GPIO_TypeDef *GPIOx, uint16_t GPIO_Pin)
+ 471:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** {
+ 1180              		.loc 1 471 1
+ 1181              		.cfi_startproc
+ 1182              		@ args = 0, pretend = 0, frame = 16
+ 1183              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1184              		@ link register save eliminated.
+ 1185 0000 80B4     		push	{r7}
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 30
+
+
+ 1186              	.LCFI30:
+ 1187              		.cfi_def_cfa_offset 4
+ 1188              		.cfi_offset 7, -4
+ 1189 0002 85B0     		sub	sp, sp, #20
+ 1190              	.LCFI31:
+ 1191              		.cfi_def_cfa_offset 24
+ 1192 0004 00AF     		add	r7, sp, #0
+ 1193              	.LCFI32:
+ 1194              		.cfi_def_cfa_register 7
+ 1195 0006 7860     		str	r0, [r7, #4]
+ 1196 0008 0B46     		mov	r3, r1
+ 1197 000a 7B80     		strh	r3, [r7, #2]	@ movhi
+ 472:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   __IO uint32_t tmp = GPIO_LCKR_LCKK;
+ 1198              		.loc 1 472 17
+ 1199 000c 4FF48033 		mov	r3, #65536
+ 1200 0010 FB60     		str	r3, [r7, #12]
+ 473:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 474:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Check the parameters */
+ 475:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_LOCK_INSTANCE(GPIOx));
+ 476:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   assert_param(IS_GPIO_PIN(GPIO_Pin));
+ 477:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 478:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Apply lock key write sequence */
+ 479:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   tmp |= GPIO_Pin;
+ 1201              		.loc 1 479 7
+ 1202 0012 7A88     		ldrh	r2, [r7, #2]
+ 1203 0014 FB68     		ldr	r3, [r7, #12]
+ 1204 0016 1343     		orrs	r3, r3, r2
+ 1205 0018 FB60     		str	r3, [r7, #12]
+ 480:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Set LCKx bit(s): LCKK='1' + LCK[15-0] */
+ 481:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   GPIOx->LCKR = tmp;
+ 1206              		.loc 1 481 15
+ 1207 001a FA68     		ldr	r2, [r7, #12]
+ 1208 001c 7B68     		ldr	r3, [r7, #4]
+ 1209 001e DA61     		str	r2, [r3, #28]
+ 482:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Reset LCKx bit(s): LCKK='0' + LCK[15-0] */
+ 483:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   GPIOx->LCKR = GPIO_Pin;
+ 1210              		.loc 1 483 15
+ 1211 0020 7A88     		ldrh	r2, [r7, #2]
+ 1212 0022 7B68     		ldr	r3, [r7, #4]
+ 1213 0024 DA61     		str	r2, [r3, #28]
+ 484:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Set LCKx bit(s): LCKK='1' + LCK[15-0] */
+ 485:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   GPIOx->LCKR = tmp;
+ 1214              		.loc 1 485 15
+ 1215 0026 FA68     		ldr	r2, [r7, #12]
+ 1216 0028 7B68     		ldr	r3, [r7, #4]
+ 1217 002a DA61     		str	r2, [r3, #28]
+ 486:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Read LCKK register. This read is mandatory to complete key lock sequence*/
+ 487:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   tmp = GPIOx->LCKR;
+ 1218              		.loc 1 487 14
+ 1219 002c 7B68     		ldr	r3, [r7, #4]
+ 1220 002e DB69     		ldr	r3, [r3, #28]
+ 1221              		.loc 1 487 7
+ 1222 0030 FB60     		str	r3, [r7, #12]
+ 488:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 489:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* read again in order to confirm lock is active */
+ 490:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   if ((GPIOx->LCKR & GPIO_LCKR_LCKK) != 0x00U)
+ 1223              		.loc 1 490 13
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 31
+
+
+ 1224 0032 7B68     		ldr	r3, [r7, #4]
+ 1225 0034 DB69     		ldr	r3, [r3, #28]
+ 1226              		.loc 1 490 20
+ 1227 0036 03F48033 		and	r3, r3, #65536
+ 1228              		.loc 1 490 6
+ 1229 003a 002B     		cmp	r3, #0
+ 1230 003c 01D0     		beq	.L74
+ 491:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 492:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     return HAL_OK;
+ 1231              		.loc 1 492 12
+ 1232 003e 0023     		movs	r3, #0
+ 1233 0040 00E0     		b	.L75
+ 1234              	.L74:
+ 493:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 494:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   else
+ 495:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 496:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     return HAL_ERROR;
+ 1235              		.loc 1 496 12
+ 1236 0042 0123     		movs	r3, #1
+ 1237              	.L75:
+ 497:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 498:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** }
+ 1238              		.loc 1 498 1
+ 1239 0044 1846     		mov	r0, r3
+ 1240 0046 1437     		adds	r7, r7, #20
+ 1241              	.LCFI33:
+ 1242              		.cfi_def_cfa_offset 4
+ 1243 0048 BD46     		mov	sp, r7
+ 1244              	.LCFI34:
+ 1245              		.cfi_def_cfa_register 13
+ 1246              		@ sp needed
+ 1247 004a 5DF8047B 		ldr	r7, [sp], #4
+ 1248              	.LCFI35:
+ 1249              		.cfi_restore 7
+ 1250              		.cfi_def_cfa_offset 0
+ 1251 004e 7047     		bx	lr
+ 1252              		.cfi_endproc
+ 1253              	.LFE137:
+ 1255              		.section	.text.HAL_GPIO_EXTI_IRQHandler,"ax",%progbits
+ 1256              		.align	1
+ 1257              		.global	HAL_GPIO_EXTI_IRQHandler
+ 1258              		.syntax unified
+ 1259              		.thumb
+ 1260              		.thumb_func
+ 1262              	HAL_GPIO_EXTI_IRQHandler:
+ 1263              	.LFB138:
+ 499:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 500:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 501:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief  Handle EXTI interrupt request.
+ 502:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIO_Pin: Specifies the port pin connected to corresponding EXTI line.
+ 503:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @retval None
+ 504:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 505:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** void HAL_GPIO_EXTI_IRQHandler(uint16_t GPIO_Pin)
+ 506:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** {
+ 1264              		.loc 1 506 1
+ 1265              		.cfi_startproc
+ 1266              		@ args = 0, pretend = 0, frame = 8
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 32
+
+
+ 1267              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1268 0000 80B5     		push	{r7, lr}
+ 1269              	.LCFI36:
+ 1270              		.cfi_def_cfa_offset 8
+ 1271              		.cfi_offset 7, -8
+ 1272              		.cfi_offset 14, -4
+ 1273 0002 82B0     		sub	sp, sp, #8
+ 1274              	.LCFI37:
+ 1275              		.cfi_def_cfa_offset 16
+ 1276 0004 00AF     		add	r7, sp, #0
+ 1277              	.LCFI38:
+ 1278              		.cfi_def_cfa_register 7
+ 1279 0006 0346     		mov	r3, r0
+ 1280 0008 FB80     		strh	r3, [r7, #6]	@ movhi
+ 507:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #if defined(DUAL_CORE) && defined(CORE_CM4)
+ 508:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   if (__HAL_GPIO_EXTID2_GET_IT(GPIO_Pin) != 0x00U)
+ 1281              		.loc 1 508 7
+ 1282 000a 4FF0B043 		mov	r3, #1476395008
+ 1283 000e D3F8C820 		ldr	r2, [r3, #200]
+ 1284 0012 FB88     		ldrh	r3, [r7, #6]
+ 1285 0014 1340     		ands	r3, r3, r2
+ 1286              		.loc 1 508 6
+ 1287 0016 002B     		cmp	r3, #0
+ 1288 0018 08D0     		beq	.L78
+ 509:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 510:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     __HAL_GPIO_EXTID2_CLEAR_IT(GPIO_Pin);
+ 1289              		.loc 1 510 5
+ 1290 001a 4FF0B042 		mov	r2, #1476395008
+ 1291 001e FB88     		ldrh	r3, [r7, #6]
+ 1292 0020 C2F8C830 		str	r3, [r2, #200]
+ 511:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     HAL_GPIO_EXTI_Callback(GPIO_Pin);
+ 1293              		.loc 1 511 5
+ 1294 0024 FB88     		ldrh	r3, [r7, #6]
+ 1295 0026 1846     		mov	r0, r3
+ 1296 0028 FFF7FEFF 		bl	HAL_GPIO_EXTI_Callback
+ 1297              	.L78:
+ 512:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 513:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #else
+ 514:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* EXTI line interrupt detected */
+ 515:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   if (__HAL_GPIO_EXTI_GET_IT(GPIO_Pin) != 0x00U)
+ 516:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   {
+ 517:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     __HAL_GPIO_EXTI_CLEAR_IT(GPIO_Pin);
+ 518:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****     HAL_GPIO_EXTI_Callback(GPIO_Pin);
+ 519:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   }
+ 520:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** #endif
+ 521:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** }
+ 1298              		.loc 1 521 1
+ 1299 002c 00BF     		nop
+ 1300 002e 0837     		adds	r7, r7, #8
+ 1301              	.LCFI39:
+ 1302              		.cfi_def_cfa_offset 8
+ 1303 0030 BD46     		mov	sp, r7
+ 1304              	.LCFI40:
+ 1305              		.cfi_def_cfa_register 13
+ 1306              		@ sp needed
+ 1307 0032 80BD     		pop	{r7, pc}
+ 1308              		.cfi_endproc
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 33
+
+
+ 1309              	.LFE138:
+ 1311              		.section	.text.HAL_GPIO_EXTI_Callback,"ax",%progbits
+ 1312              		.align	1
+ 1313              		.weak	HAL_GPIO_EXTI_Callback
+ 1314              		.syntax unified
+ 1315              		.thumb
+ 1316              		.thumb_func
+ 1318              	HAL_GPIO_EXTI_Callback:
+ 1319              	.LFB139:
+ 522:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 523:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** /**
+ 524:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @brief  EXTI line detection callback.
+ 525:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @param  GPIO_Pin: Specifies the port pin connected to corresponding EXTI line.
+ 526:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   * @retval None
+ 527:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   */
+ 528:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** __weak void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+ 529:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** {
+ 1320              		.loc 1 529 1
+ 1321              		.cfi_startproc
+ 1322              		@ args = 0, pretend = 0, frame = 8
+ 1323              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1324              		@ link register save eliminated.
+ 1325 0000 80B4     		push	{r7}
+ 1326              	.LCFI41:
+ 1327              		.cfi_def_cfa_offset 4
+ 1328              		.cfi_offset 7, -4
+ 1329 0002 83B0     		sub	sp, sp, #12
+ 1330              	.LCFI42:
+ 1331              		.cfi_def_cfa_offset 16
+ 1332 0004 00AF     		add	r7, sp, #0
+ 1333              	.LCFI43:
+ 1334              		.cfi_def_cfa_register 7
+ 1335 0006 0346     		mov	r3, r0
+ 1336 0008 FB80     		strh	r3, [r7, #6]	@ movhi
+ 530:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* Prevent unused argument(s) compilation warning */
+ 531:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   UNUSED(GPIO_Pin);
+ 532:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** 
+ 533:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****   /* NOTE: This function Should not be modified, when the callback is needed,
+ 534:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****            the HAL_GPIO_EXTI_Callback could be implemented in the user file
+ 535:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c ****    */
+ 536:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_gpio.c **** }
+ 1337              		.loc 1 536 1
+ 1338 000a 00BF     		nop
+ 1339 000c 0C37     		adds	r7, r7, #12
+ 1340              	.LCFI44:
+ 1341              		.cfi_def_cfa_offset 4
+ 1342 000e BD46     		mov	sp, r7
+ 1343              	.LCFI45:
+ 1344              		.cfi_def_cfa_register 13
+ 1345              		@ sp needed
+ 1346 0010 5DF8047B 		ldr	r7, [sp], #4
+ 1347              	.LCFI46:
+ 1348              		.cfi_restore 7
+ 1349              		.cfi_def_cfa_offset 0
+ 1350 0014 7047     		bx	lr
+ 1351              		.cfi_endproc
+ 1352              	.LFE139:
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 34
+
+
+ 1354              		.text
+ 1355              	.Letext0:
+ 1356              		.file 2 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 1357              		.file 3 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 1358              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h757xx.h"
+ 1359              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 1360              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 35
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32h7xx_hal_gpio.c
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:21     .text.HAL_GPIO_Init:00000000 $t
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:27     .text.HAL_GPIO_Init:00000000 HAL_GPIO_Init
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:414    .text.HAL_GPIO_Init:00000234 $d
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:429    .text.HAL_GPIO_Init:00000268 $t
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:604    .text.HAL_GPIO_Init:0000035c $d
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:609    .text.HAL_GPIO_DeInit:00000000 $t
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:615    .text.HAL_GPIO_DeInit:00000000 HAL_GPIO_DeInit
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:962    .text.HAL_GPIO_DeInit:000001e4 $d
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:978    .text.HAL_GPIO_ReadPin:00000000 $t
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:984    .text.HAL_GPIO_ReadPin:00000000 HAL_GPIO_ReadPin
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1042   .text.HAL_GPIO_WritePin:00000000 $t
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1048   .text.HAL_GPIO_WritePin:00000000 HAL_GPIO_WritePin
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1107   .text.HAL_GPIO_TogglePin:00000000 $t
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1113   .text.HAL_GPIO_TogglePin:00000000 HAL_GPIO_TogglePin
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1172   .text.HAL_GPIO_LockPin:00000000 $t
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1178   .text.HAL_GPIO_LockPin:00000000 HAL_GPIO_LockPin
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1256   .text.HAL_GPIO_EXTI_IRQHandler:00000000 $t
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1262   .text.HAL_GPIO_EXTI_IRQHandler:00000000 HAL_GPIO_EXTI_IRQHandler
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1318   .text.HAL_GPIO_EXTI_Callback:00000000 HAL_GPIO_EXTI_Callback
+C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s:1312   .text.HAL_GPIO_EXTI_Callback:00000000 $t
+                           .group:00000000 wm4.0.42d6c0b4fcc2d75e23fa94a039331b7e
+                           .group:00000000 wm4.stm32h7xx_hal_conf.h.22.a9079e8377c2f4658c858b922c3748ae
+                           .group:00000000 wm4.stm32h7xx.h.38.cfe617b26acb02dc97a671f3c665bec5
+                           .group:00000000 wm4.stm32h757xx.h.34.c60ce90f4e1bcf7ea3c5af40ab848ab3
+                           .group:00000000 wm4._newlib_version.h.4.411db44ea2338a62eca2f0777f81481b
+                           .group:00000000 wm4.features.h.33.e0c9f337c65cb9f22ed5f23d082bc78b
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.46e8eccfa2cfeaae11d008bb2823a3ed
+                           .group:00000000 wm4.core_cm4.h.66.e4ff136c4a17abc46741866f64f8e729
+                           .group:00000000 wm4.cmsis_gcc.h.26.78077cef1206e937f7b56043ffca496a
+                           .group:00000000 wm4.core_cm4.h.174.fcddd62df80231752fa39eb9b61dadfe
+                           .group:00000000 wm4.mpu_armv7.h.32.4049752bb5792d4e15357775e9506cfc
+                           .group:00000000 wm4.stm32h757xx.h.2290.d393c3e571c798bfacbb47252145e072
+                           .group:00000000 wm4.stm32h7xx.h.190.aa297ab55c0fe48b15956804ebd132fc
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.31e8d30d8807b21e2dde89557b17e2a6
+                           .group:00000000 wm4.stddef.h.39.0dc9006b34572d4d9cae4c8b422c4971
+                           .group:00000000 wm4.newlib.h.7.591ac1bd65c1f5b34864757667a05252
+                           .group:00000000 wm4.ieeefp.h.77.5ad60f72ea25fc152400b550ac118212
+                           .group:00000000 wm4.config.h.224.10ee1ad185d877c6e334e6581faab44d
+                           .group:00000000 wm4._ansi.h.31.de524f58584151836e90d8620a16f8e8
+                           .group:00000000 wm4.cdefs.h.49.70fc7af612f78ddcace70fdd90b5623b
+                           .group:00000000 wm4._types.h.20.dd0d04dca3800a0d2a6129b87f3adbb2
+                           .group:00000000 wm4.stddef.h.158.6f8e08a347b1cff664332fa350bfceb3
+                           .group:00000000 wm4._types.h.127.3bdfe3ff8ea2d0985b03d9cbe93480e3
+                           .group:00000000 wm4.reent.h.18.25503cdc8b7e55dd0d6ea7b3e5af7a03
+                           .group:00000000 wm4.lock.h.2.1461d1fff82dffe8bfddc23307f6484f
+                           .group:00000000 wm4.reent.h.78.6b87466b04591b1f1cb88c14fdf2ba9e
+                           .group:00000000 wm4.math.h.13.47cfc34cae8a1153323939c4d32cf7c2
+                           .group:00000000 wm4.stm32h7xx_hal_def.h.58.246e70b8ca32075e5a7680656f3dd391
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.160.25a6e79d8d3529de32d4cc1140034920
+                           .group:00000000 wm4.stm32h7xx_hal_rcc_ex.h.20.a7011f7f82ac930e26e036e2e4c50d03
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.8010.e8648894e395dd843acfc757437b65dd
+ARM GAS  C:\Users\asus\AppData\Local\Temp\cclmFjJ2.s 			page 36
+
+
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.21.e8121f84b3c05cf77b8e100e315905ae
+                           .group:00000000 wm4.stm32h7xx_hal_gpio_ex.h.21.114e9a5d213fbf4f1cb6a4f3f8ea8f46
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.285.acc09c5dca6a72353f644d3a0ae42f15
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.21.6c04f2f227799c33115ac8be969a3516
+                           .group:00000000 wm4.stm32h7xx_hal_dma_ex.h.21.0f7af4efcf04485c9e276f591b448508
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.1248.af60d367382babd91f3d3597e45c4d59
+                           .group:00000000 wm4.stm32h7xx_hal_mdma.h.21.52407c2a07d0bd91b3f58af330738a2f
+                           .group:00000000 wm4.stm32h7xx_hal_exti.h.21.66c278d03a90de57cefb92dc860f2b25
+                           .group:00000000 wm4.stm32h7xx_hal_cortex.h.21.7581b7cf3fa2e915c6b6c6f49f83f16e
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.20.9b5956b6e95ad1741eee2ca781eb8bdd
+                           .group:00000000 wm4.stm32h7xx_hal_flash_ex.h.20.227f1354fb7439059ff29eeaa9d512be
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.781.c65c1311f205c00faf723a323c5fcef5
+                           .group:00000000 wm4.stm32h7xx_hal_hsem.h.21.ee2a461f0f67bc70a9be34606a08c7eb
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.21.22c47d9a264b98c72f263f4cc0e5928b
+                           .group:00000000 wm4.stm32h7xx_hal_i2c_ex.h.21.67fe8ef7310447bda4c992ce47f23db7
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.737.fa3908c81294cf0f9894ae336466002c
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.21.a4178ec6ec7b284746a52bbe63989a0d
+                           .group:00000000 wm4.stm32h7xx_hal_pwr_ex.h.21.1f9a66a1dba1c8f8dfccadc5d71e3794
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.735.9e8523f151b62fb8072d11f14ef7e7c9
+                           .group:00000000 wm4.stm32h7xx_hal.h.61.4aaec8c5d5afd61e65c3a77a8c8cd79f
+
+NO UNDEFINED SYMBOLS

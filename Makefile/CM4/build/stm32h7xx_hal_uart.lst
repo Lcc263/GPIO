@@ -1,0 +1,88 @@
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccfspQCR.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"stm32h7xx_hal_uart.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_uart.c"
+  20              	.Letext0:
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccfspQCR.s 			page 2
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32h7xx_hal_uart.c
+                           .group:00000000 wm4.0.42d6c0b4fcc2d75e23fa94a039331b7e
+                           .group:00000000 wm4.stm32h7xx_hal_conf.h.22.a9079e8377c2f4658c858b922c3748ae
+                           .group:00000000 wm4.stm32h7xx.h.38.cfe617b26acb02dc97a671f3c665bec5
+                           .group:00000000 wm4.stm32h757xx.h.34.c60ce90f4e1bcf7ea3c5af40ab848ab3
+                           .group:00000000 wm4._newlib_version.h.4.411db44ea2338a62eca2f0777f81481b
+                           .group:00000000 wm4.features.h.33.e0c9f337c65cb9f22ed5f23d082bc78b
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.46e8eccfa2cfeaae11d008bb2823a3ed
+                           .group:00000000 wm4.core_cm4.h.66.e4ff136c4a17abc46741866f64f8e729
+                           .group:00000000 wm4.cmsis_gcc.h.26.78077cef1206e937f7b56043ffca496a
+                           .group:00000000 wm4.core_cm4.h.174.fcddd62df80231752fa39eb9b61dadfe
+                           .group:00000000 wm4.mpu_armv7.h.32.4049752bb5792d4e15357775e9506cfc
+                           .group:00000000 wm4.stm32h757xx.h.2290.d393c3e571c798bfacbb47252145e072
+                           .group:00000000 wm4.stm32h7xx.h.190.aa297ab55c0fe48b15956804ebd132fc
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.31e8d30d8807b21e2dde89557b17e2a6
+                           .group:00000000 wm4.stddef.h.39.0dc9006b34572d4d9cae4c8b422c4971
+                           .group:00000000 wm4.newlib.h.7.591ac1bd65c1f5b34864757667a05252
+                           .group:00000000 wm4.ieeefp.h.77.5ad60f72ea25fc152400b550ac118212
+                           .group:00000000 wm4.config.h.224.10ee1ad185d877c6e334e6581faab44d
+                           .group:00000000 wm4._ansi.h.31.de524f58584151836e90d8620a16f8e8
+                           .group:00000000 wm4.cdefs.h.49.70fc7af612f78ddcace70fdd90b5623b
+                           .group:00000000 wm4._types.h.20.dd0d04dca3800a0d2a6129b87f3adbb2
+                           .group:00000000 wm4.stddef.h.158.6f8e08a347b1cff664332fa350bfceb3
+                           .group:00000000 wm4._types.h.127.3bdfe3ff8ea2d0985b03d9cbe93480e3
+                           .group:00000000 wm4.reent.h.18.25503cdc8b7e55dd0d6ea7b3e5af7a03
+                           .group:00000000 wm4.lock.h.2.1461d1fff82dffe8bfddc23307f6484f
+                           .group:00000000 wm4.reent.h.78.6b87466b04591b1f1cb88c14fdf2ba9e
+                           .group:00000000 wm4.math.h.13.47cfc34cae8a1153323939c4d32cf7c2
+                           .group:00000000 wm4.stm32h7xx_hal_def.h.58.246e70b8ca32075e5a7680656f3dd391
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.160.25a6e79d8d3529de32d4cc1140034920
+                           .group:00000000 wm4.stm32h7xx_hal_rcc_ex.h.20.a7011f7f82ac930e26e036e2e4c50d03
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.8010.e8648894e395dd843acfc757437b65dd
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.21.e8121f84b3c05cf77b8e100e315905ae
+                           .group:00000000 wm4.stm32h7xx_hal_gpio_ex.h.21.114e9a5d213fbf4f1cb6a4f3f8ea8f46
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.285.acc09c5dca6a72353f644d3a0ae42f15
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.21.6c04f2f227799c33115ac8be969a3516
+                           .group:00000000 wm4.stm32h7xx_hal_dma_ex.h.21.0f7af4efcf04485c9e276f591b448508
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.1248.af60d367382babd91f3d3597e45c4d59
+                           .group:00000000 wm4.stm32h7xx_hal_mdma.h.21.52407c2a07d0bd91b3f58af330738a2f
+                           .group:00000000 wm4.stm32h7xx_hal_exti.h.21.66c278d03a90de57cefb92dc860f2b25
+                           .group:00000000 wm4.stm32h7xx_hal_cortex.h.21.7581b7cf3fa2e915c6b6c6f49f83f16e
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.20.9b5956b6e95ad1741eee2ca781eb8bdd
+                           .group:00000000 wm4.stm32h7xx_hal_flash_ex.h.20.227f1354fb7439059ff29eeaa9d512be
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.781.c65c1311f205c00faf723a323c5fcef5
+                           .group:00000000 wm4.stm32h7xx_hal_hsem.h.21.ee2a461f0f67bc70a9be34606a08c7eb
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.21.22c47d9a264b98c72f263f4cc0e5928b
+                           .group:00000000 wm4.stm32h7xx_hal_i2c_ex.h.21.67fe8ef7310447bda4c992ce47f23db7
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.737.fa3908c81294cf0f9894ae336466002c
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.21.a4178ec6ec7b284746a52bbe63989a0d
+                           .group:00000000 wm4.stm32h7xx_hal_pwr_ex.h.21.1f9a66a1dba1c8f8dfccadc5d71e3794
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.735.9e8523f151b62fb8072d11f14ef7e7c9
+                           .group:00000000 wm4.stm32h7xx_hal.h.61.4aaec8c5d5afd61e65c3a77a8c8cd79f
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccfspQCR.s 			page 3
+
+
+
+NO UNDEFINED SYMBOLS

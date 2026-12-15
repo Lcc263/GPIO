@@ -1,0 +1,2808 @@
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 6
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"stm32h7xx_hal_exti.c"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c"
+  19              		.section	.text.HAL_EXTI_SetConfigLine,"ax",%progbits
+  20              		.align	1
+  21              		.global	HAL_EXTI_SetConfigLine
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	HAL_EXTI_SetConfigLine:
+  27              	.LFB144:
+   1:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+   2:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   ******************************************************************************
+   3:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @file    stm32h7xx_hal_exti.c
+   4:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @author  MCD Application Team
+   5:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief   EXTI HAL module driver.
+   6:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *          This file provides firmware functions to manage the following
+   7:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *          functionalities of the General Purpose Input/Output (EXTI) peripheral:
+   8:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *           + Initialization and de-initialization functions
+   9:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *           + IO operation functions
+  10:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *
+  11:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   ******************************************************************************
+  12:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @attention
+  13:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *
+  14:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * Copyright (c) 2017 STMicroelectronics.
+  15:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * All rights reserved.
+  16:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *
+  17:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  18:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * in the root directory of this software component.
+  19:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  20:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *
+  21:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   ******************************************************************************
+  22:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   @verbatim
+  23:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   ==============================================================================
+  24:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                     ##### EXTI Peripheral features #####
+  25:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   ==============================================================================
+  26:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   [..]
+  27:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (+) Each Exti line can be configured within this driver.
+  28:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  29:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (+) Exti line can be configured in 3 different modes
+  30:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Interrupt (CORE1 or CORE2 in case of dual core line )
+  31:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Event (CORE1 or CORE2 in case of dual core line )
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 2
+
+
+  32:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) a combination of the previous
+  33:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  34:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (+) Configurable Exti lines can be configured with 3 different triggers
+  35:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Rising
+  36:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Falling
+  37:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Both of them
+  38:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  39:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (+) When set in interrupt mode, configurable Exti lines have two diffenrents
+  40:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         interrupt pending registers which allow to distinguish which transition
+  41:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         occurs:
+  42:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Rising edge pending interrupt
+  43:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Falling
+  44:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  45:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (+) Exti lines 0 to 15 are linked to gpio pin number 0 to 15. Gpio port can
+  46:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         be selected through multiplexer.
+  47:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  48:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (+) PendClearSource used to set the D3 Smart Run Domain autoamtic pend clear source.
+  49:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         It is applicable for line with wkaeup target is Any (CPU1 , CPU2 and D3 smart run domain).
+  50:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         Value can be one of the following:
+  51:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++)  EXTI_D3_PENDCLR_SRC_NONE : no pend clear source is selected :
+  52:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               In this case corresponding bit of D2PMRx register is set to 0
+  53:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                 (+++) On a configurable Line : the D3 domain wakeup signal is
+  54:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                       automatically cleared after after the Delay + Rising Edge detect
+  55:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                 (+++) On a direct Line : the D3 domain wakeup signal is
+  56:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                       cleared after the direct event input signal is cleared
+  57:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  58:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++)  EXTI_D3_PENDCLR_SRC_DMACH6 : no pend clear source is selected :
+  59:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               In this case corresponding bit of D2PMRx register is set to 1
+  60:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               and corresponding bits(2) of D3PCRxL/H is set to b00 :
+  61:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                 DMA ch6 event selected as D3 domain pendclear source
+  62:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  63:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++)  EXTI_D3_PENDCLR_SRC_DMACH7 : no pend clear source is selected :
+  64:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               In this case corresponding bit of D2PMRx register is set to 1
+  65:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               and corresponding bits(2) of D3PCRxL/H is set to b01 :
+  66:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                 DMA ch7 event selected as D3 domain pendclear source
+  67:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  68:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++)  EXTI_D3_PENDCLR_SRC_LPTIM4 : no pend clear source is selected :
+  69:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               In this case corresponding bit of D2PMRx register is set to 1
+  70:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               and corresponding bits(2) of D3PCRxL/H is set to b10 :
+  71:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                 LPTIM4 out selected as D3 domain pendclear source
+  72:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  73:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++)  EXTI_D3_PENDCLR_SRC_LPTIM5 : no pend clear source is selected :
+  74:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               In this case corresponding bit of D2PMRx register is set to 1
+  75:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               and corresponding bits(2) of D3PCRxL/H is set to b11 :
+  76:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                 LPTIM5 out selected as D3 domain pendclear source
+  77:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  78:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  79:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                      ##### How to use this driver #####
+  80:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   ==============================================================================
+  81:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   [..]
+  82:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  83:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (#) Configure the EXTI line using HAL_EXTI_SetConfigLine().
+  84:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Choose the interrupt line number by setting "Line" member from
+  85:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****              EXTI_ConfigTypeDef structure.
+  86:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Configure the interrupt and/or event mode using "Mode" member from
+  87:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****              EXTI_ConfigTypeDef structure.
+  88:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) For configurable lines, configure rising and/or falling trigger
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 3
+
+
+  89:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****              "Trigger" member from EXTI_ConfigTypeDef structure.
+  90:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) For Exti lines linked to gpio, choose gpio port using "GPIOSel"
+  91:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****              member from GPIO_InitTypeDef structure.
+  92:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) For Exti lines with wkaeup target is Any (CPU1 , CPU2 and D3 smart run domain),
+  93:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****              choose gpio D3 PendClearSource using PendClearSource
+  94:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****              member from EXTI_PendClear_Source structure.
+  95:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+  96:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (#) Get current Exti configuration of a dedicated line using
+  97:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         HAL_EXTI_GetConfigLine().
+  98:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Provide exiting handle as parameter.
+  99:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Provide pointer on EXTI_ConfigTypeDef structure as second parameter.
+ 100:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 101:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (#) Clear Exti configuration of a dedicated line using HAL_EXTI_ClearConfigLine().
+ 102:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Provide exiting handle as parameter.
+ 103:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 104:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (#) Register callback to treat Exti interrupts using HAL_EXTI_RegisterCallback().
+ 105:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Provide exiting handle as first parameter.
+ 106:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Provide which callback will be registered using one value from
+ 107:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****              EXTI_CallbackIDTypeDef.
+ 108:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         (++) Provide callback function pointer.
+ 109:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 110:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (#) Get interrupt pending bit using HAL_EXTI_GetPending().
+ 111:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 112:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (#) Clear interrupt pending bit using HAL_EXTI_ClearPending().
+ 113:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 114:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     (#) Generate software interrupt using HAL_EXTI_GenerateSWI().
+ 115:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 116:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   @endverbatim
+ 117:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 118:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 119:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /* Includes ------------------------------------------------------------------*/
+ 120:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #include "stm32h7xx_hal.h"
+ 121:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 122:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /** @addtogroup STM32H7xx_HAL_Driver
+ 123:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @{
+ 124:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 125:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 126:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /** @addtogroup EXTI
+ 127:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @{
+ 128:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 129:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 130:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #ifdef HAL_EXTI_MODULE_ENABLED
+ 131:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 132:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /* Private typedef -----------------------------------------------------------*/
+ 133:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /* Private defines ------------------------------------------------------------*/
+ 134:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /** @defgroup EXTI_Private_Constants EXTI Private Constants
+ 135:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @{
+ 136:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 137:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #define EXTI_MODE_OFFSET                    0x04U   /* 0x10: offset between CPU IMR/EMR registers *
+ 138:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #define EXTI_CONFIG_OFFSET                  0x08U   /* 0x20: offset between CPU Rising/Falling conf
+ 139:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 140:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @}
+ 141:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 142:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 143:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /* Private macros ------------------------------------------------------------*/
+ 144:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /* Private variables ---------------------------------------------------------*/
+ 145:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /* Private function prototypes -----------------------------------------------*/
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 4
+
+
+ 146:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /* Exported functions --------------------------------------------------------*/
+ 147:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 148:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /** @addtogroup EXTI_Exported_Functions
+ 149:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @{
+ 150:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 151:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 152:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /** @addtogroup EXTI_Exported_Functions_Group1
+ 153:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****  *  @brief    Configuration functions
+ 154:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****  *
+ 155:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** @verbatim
+ 156:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****  ===============================================================================
+ 157:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****               ##### Configuration functions #####
+ 158:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****  ===============================================================================
+ 159:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 160:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** @endverbatim
+ 161:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @{
+ 162:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 163:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 164:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 165:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief  Set configuration of a dedicated Exti line.
+ 166:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 167:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  pExtiConfig Pointer on EXTI configuration to be set.
+ 168:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @retval HAL Status.
+ 169:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 170:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_SetConfigLine(EXTI_HandleTypeDef *hexti, EXTI_ConfigTypeDef *pExtiConfig
+ 171:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** {
+  28              		.loc 1 171 1
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 32
+  31              		@ frame_needed = 1, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+  33 0000 80B4     		push	{r7}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 4
+  36              		.cfi_offset 7, -4
+  37 0002 89B0     		sub	sp, sp, #36
+  38              	.LCFI1:
+  39              		.cfi_def_cfa_offset 40
+  40 0004 00AF     		add	r7, sp, #0
+  41              	.LCFI2:
+  42              		.cfi_def_cfa_register 7
+  43 0006 7860     		str	r0, [r7, #4]
+  44 0008 3960     		str	r1, [r7]
+ 172:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   __IO uint32_t *regaddr;
+ 173:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t regval;
+ 174:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t linepos;
+ 175:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t maskline;
+ 176:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t offset;
+ 177:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t pcrlinepos;
+ 178:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 179:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check null pointer */
+ 180:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((hexti == NULL) || (pExtiConfig == NULL))
+  45              		.loc 1 180 6
+  46 000a 7B68     		ldr	r3, [r7, #4]
+  47 000c 002B     		cmp	r3, #0
+  48 000e 02D0     		beq	.L2
+  49              		.loc 1 180 23 discriminator 1
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 5
+
+
+  50 0010 3B68     		ldr	r3, [r7]
+  51 0012 002B     		cmp	r3, #0
+  52 0014 01D1     		bne	.L3
+  53              	.L2:
+ 181:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 182:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     return HAL_ERROR;
+  54              		.loc 1 182 12
+  55 0016 0123     		movs	r3, #1
+  56 0018 3FE1     		b	.L4
+  57              	.L3:
+ 183:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 184:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 185:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check the parameters */
+ 186:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(pExtiConfig->Line));
+ 187:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_MODE(pExtiConfig->Mode));
+ 188:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 189:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Assign line number to handle */
+ 190:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   hexti->Line = pExtiConfig->Line;
+  58              		.loc 1 190 28
+  59 001a 3B68     		ldr	r3, [r7]
+  60 001c 1A68     		ldr	r2, [r3]
+  61              		.loc 1 190 15
+  62 001e 7B68     		ldr	r3, [r7, #4]
+  63 0020 1A60     		str	r2, [r3]
+ 191:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 192:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* compute line register offset and line mask */
+ 193:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   offset = ((pExtiConfig->Line & EXTI_REG_MASK) >> EXTI_REG_SHIFT);
+  64              		.loc 1 193 25
+  65 0022 3B68     		ldr	r3, [r7]
+  66 0024 1B68     		ldr	r3, [r3]
+  67              		.loc 1 193 49
+  68 0026 1B0C     		lsrs	r3, r3, #16
+  69              		.loc 1 193 10
+  70 0028 03F00303 		and	r3, r3, #3
+  71 002c 3B61     		str	r3, [r7, #16]
+ 194:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   linepos = (pExtiConfig->Line & EXTI_PIN_MASK);
+  72              		.loc 1 194 25
+  73 002e 3B68     		ldr	r3, [r7]
+  74 0030 1B68     		ldr	r3, [r3]
+  75              		.loc 1 194 11
+  76 0032 03F01F03 		and	r3, r3, #31
+  77 0036 FB60     		str	r3, [r7, #12]
+ 195:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   maskline = (1UL << linepos);
+  78              		.loc 1 195 12
+  79 0038 0122     		movs	r2, #1
+  80 003a FB68     		ldr	r3, [r7, #12]
+  81 003c 02FA03F3 		lsl	r3, r2, r3
+  82 0040 BB60     		str	r3, [r7, #8]
+ 196:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 197:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Configure triggers for configurable lines */
+ 198:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((pExtiConfig->Line & EXTI_CONFIG) != 0x00U)
+  83              		.loc 1 198 19
+  84 0042 3B68     		ldr	r3, [r7]
+  85 0044 1B68     		ldr	r3, [r3]
+  86              		.loc 1 198 26
+  87 0046 03F00073 		and	r3, r3, #33554432
+  88              		.loc 1 198 6
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 6
+
+
+  89 004a 002B     		cmp	r3, #0
+  90 004c 64D0     		beq	.L5
+ 199:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 200:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     assert_param(IS_EXTI_TRIGGER(pExtiConfig->Trigger));
+ 201:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 202:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Configure rising trigger */
+ 203:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->RTSR1 + (EXTI_CONFIG_OFFSET * offset));
+  91              		.loc 1 203 15
+  92 004e 3B69     		ldr	r3, [r7, #16]
+  93 0050 5B01     		lsls	r3, r3, #5
+  94              		.loc 1 203 13
+  95 0052 03F1B043 		add	r3, r3, #1476395008
+  96 0056 FB61     		str	r3, [r7, #28]
+ 204:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval = *regaddr;
+  97              		.loc 1 204 12
+  98 0058 FB69     		ldr	r3, [r7, #28]
+  99 005a 1B68     		ldr	r3, [r3]
+ 100 005c BB61     		str	r3, [r7, #24]
+ 205:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 206:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Mask or set line */
+ 207:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if ((pExtiConfig->Trigger & EXTI_TRIGGER_RISING) != 0x00U)
+ 101              		.loc 1 207 21
+ 102 005e 3B68     		ldr	r3, [r7]
+ 103 0060 9B68     		ldr	r3, [r3, #8]
+ 104              		.loc 1 207 31
+ 105 0062 03F00103 		and	r3, r3, #1
+ 106              		.loc 1 207 8
+ 107 0066 002B     		cmp	r3, #0
+ 108 0068 04D0     		beq	.L6
+ 208:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 209:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval |= maskline;
+ 109              		.loc 1 209 14
+ 110 006a BA69     		ldr	r2, [r7, #24]
+ 111 006c BB68     		ldr	r3, [r7, #8]
+ 112 006e 1343     		orrs	r3, r3, r2
+ 113 0070 BB61     		str	r3, [r7, #24]
+ 114 0072 04E0     		b	.L7
+ 115              	.L6:
+ 210:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 211:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     else
+ 212:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 213:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval &= ~maskline;
+ 116              		.loc 1 213 17
+ 117 0074 BB68     		ldr	r3, [r7, #8]
+ 118 0076 DB43     		mvns	r3, r3
+ 119              		.loc 1 213 14
+ 120 0078 BA69     		ldr	r2, [r7, #24]
+ 121 007a 1340     		ands	r3, r3, r2
+ 122 007c BB61     		str	r3, [r7, #24]
+ 123              	.L7:
+ 214:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 215:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 216:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Store rising trigger mode */
+ 217:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     *regaddr = regval;
+ 124              		.loc 1 217 14
+ 125 007e FB69     		ldr	r3, [r7, #28]
+ 126 0080 BA69     		ldr	r2, [r7, #24]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 7
+
+
+ 127 0082 1A60     		str	r2, [r3]
+ 218:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 219:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Configure falling trigger */
+ 220:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->FTSR1 + (EXTI_CONFIG_OFFSET * offset));
+ 128              		.loc 1 220 15
+ 129 0084 3B69     		ldr	r3, [r7, #16]
+ 130 0086 5A01     		lsls	r2, r3, #5
+ 131              		.loc 1 220 13
+ 132 0088 874B     		ldr	r3, .L22
+ 133 008a 1344     		add	r3, r3, r2
+ 134 008c FB61     		str	r3, [r7, #28]
+ 221:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval = *regaddr;
+ 135              		.loc 1 221 12
+ 136 008e FB69     		ldr	r3, [r7, #28]
+ 137 0090 1B68     		ldr	r3, [r3]
+ 138 0092 BB61     		str	r3, [r7, #24]
+ 222:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 223:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Mask or set line */
+ 224:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if ((pExtiConfig->Trigger & EXTI_TRIGGER_FALLING) != 0x00U)
+ 139              		.loc 1 224 21
+ 140 0094 3B68     		ldr	r3, [r7]
+ 141 0096 9B68     		ldr	r3, [r3, #8]
+ 142              		.loc 1 224 31
+ 143 0098 03F00203 		and	r3, r3, #2
+ 144              		.loc 1 224 8
+ 145 009c 002B     		cmp	r3, #0
+ 146 009e 04D0     		beq	.L8
+ 225:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 226:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval |= maskline;
+ 147              		.loc 1 226 14
+ 148 00a0 BA69     		ldr	r2, [r7, #24]
+ 149 00a2 BB68     		ldr	r3, [r7, #8]
+ 150 00a4 1343     		orrs	r3, r3, r2
+ 151 00a6 BB61     		str	r3, [r7, #24]
+ 152 00a8 04E0     		b	.L9
+ 153              	.L8:
+ 227:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 228:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     else
+ 229:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 230:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval &= ~maskline;
+ 154              		.loc 1 230 17
+ 155 00aa BB68     		ldr	r3, [r7, #8]
+ 156 00ac DB43     		mvns	r3, r3
+ 157              		.loc 1 230 14
+ 158 00ae BA69     		ldr	r2, [r7, #24]
+ 159 00b0 1340     		ands	r3, r3, r2
+ 160 00b2 BB61     		str	r3, [r7, #24]
+ 161              	.L9:
+ 231:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 232:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 233:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Store falling trigger mode */
+ 234:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     *regaddr = regval;
+ 162              		.loc 1 234 14
+ 163 00b4 FB69     		ldr	r3, [r7, #28]
+ 164 00b6 BA69     		ldr	r2, [r7, #24]
+ 165 00b8 1A60     		str	r2, [r3]
+ 235:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 8
+
+
+ 236:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Configure gpio port selection in case of gpio exti line */
+ 237:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if ((pExtiConfig->Line & EXTI_GPIO) == EXTI_GPIO)
+ 166              		.loc 1 237 21
+ 167 00ba 3B68     		ldr	r3, [r7]
+ 168 00bc 1B68     		ldr	r3, [r3]
+ 169              		.loc 1 237 28
+ 170 00be 03F0C063 		and	r3, r3, #100663296
+ 171              		.loc 1 237 8
+ 172 00c2 B3F1C06F 		cmp	r3, #100663296
+ 173 00c6 27D1     		bne	.L5
+ 238:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 239:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       assert_param(IS_EXTI_GPIO_PORT(pExtiConfig->GPIOSel));
+ 240:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       assert_param(IS_EXTI_GPIO_PIN(linepos));
+ 241:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 242:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval = SYSCFG->EXTICR[(linepos >> 2U) & 0x03UL];
+ 174              		.loc 1 242 22
+ 175 00c8 784A     		ldr	r2, .L22+4
+ 176              		.loc 1 242 40
+ 177 00ca FB68     		ldr	r3, [r7, #12]
+ 178 00cc 9B08     		lsrs	r3, r3, #2
+ 179              		.loc 1 242 47
+ 180 00ce 03F00303 		and	r3, r3, #3
+ 181              		.loc 1 242 14
+ 182 00d2 0233     		adds	r3, r3, #2
+ 183 00d4 52F82330 		ldr	r3, [r2, r3, lsl #2]
+ 184 00d8 BB61     		str	r3, [r7, #24]
+ 243:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval &= ~(SYSCFG_EXTICR1_EXTI0 << (SYSCFG_EXTICR1_EXTI1_Pos * (linepos & 0x03U)));
+ 185              		.loc 1 243 80
+ 186 00da FB68     		ldr	r3, [r7, #12]
+ 187 00dc 03F00303 		and	r3, r3, #3
+ 188              		.loc 1 243 69
+ 189 00e0 9B00     		lsls	r3, r3, #2
+ 190              		.loc 1 243 40
+ 191 00e2 0F22     		movs	r2, #15
+ 192 00e4 02FA03F3 		lsl	r3, r2, r3
+ 193              		.loc 1 243 17
+ 194 00e8 DB43     		mvns	r3, r3
+ 195              		.loc 1 243 14
+ 196 00ea BA69     		ldr	r2, [r7, #24]
+ 197 00ec 1340     		ands	r3, r3, r2
+ 198 00ee BB61     		str	r3, [r7, #24]
+ 244:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval |= (pExtiConfig->GPIOSel << (SYSCFG_EXTICR1_EXTI1_Pos * (linepos & 0x03U)));
+ 199              		.loc 1 244 29
+ 200 00f0 3B68     		ldr	r3, [r7]
+ 201 00f2 DA68     		ldr	r2, [r3, #12]
+ 202              		.loc 1 244 79
+ 203 00f4 FB68     		ldr	r3, [r7, #12]
+ 204 00f6 03F00303 		and	r3, r3, #3
+ 205              		.loc 1 244 68
+ 206 00fa 9B00     		lsls	r3, r3, #2
+ 207              		.loc 1 244 39
+ 208 00fc 02FA03F3 		lsl	r3, r2, r3
+ 209              		.loc 1 244 14
+ 210 0100 BA69     		ldr	r2, [r7, #24]
+ 211 0102 1343     		orrs	r3, r3, r2
+ 212 0104 BB61     		str	r3, [r7, #24]
+ 245:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       SYSCFG->EXTICR[(linepos >> 2U) & 0x03UL] = regval;
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 9
+
+
+ 213              		.loc 1 245 13
+ 214 0106 6949     		ldr	r1, .L22+4
+ 215              		.loc 1 245 31
+ 216 0108 FB68     		ldr	r3, [r7, #12]
+ 217 010a 9B08     		lsrs	r3, r3, #2
+ 218              		.loc 1 245 38
+ 219 010c 03F00303 		and	r3, r3, #3
+ 220              		.loc 1 245 48
+ 221 0110 0233     		adds	r3, r3, #2
+ 222 0112 BA69     		ldr	r2, [r7, #24]
+ 223 0114 41F82320 		str	r2, [r1, r3, lsl #2]
+ 224              	.L5:
+ 246:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 247:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 248:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 249:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Configure interrupt mode : read current mode */
+ 250:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->IMR1 + (EXTI_MODE_OFFSET * offset));
+ 225              		.loc 1 250 13
+ 226 0118 3B69     		ldr	r3, [r7, #16]
+ 227 011a 1A01     		lsls	r2, r3, #4
+ 228              		.loc 1 250 11
+ 229 011c 644B     		ldr	r3, .L22+8
+ 230 011e 1344     		add	r3, r3, r2
+ 231 0120 FB61     		str	r3, [r7, #28]
+ 251:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = *regaddr;
+ 232              		.loc 1 251 10
+ 233 0122 FB69     		ldr	r3, [r7, #28]
+ 234 0124 1B68     		ldr	r3, [r3]
+ 235 0126 BB61     		str	r3, [r7, #24]
+ 252:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 253:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Mask or set line */
+ 254:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((pExtiConfig->Mode & EXTI_MODE_INTERRUPT) != 0x00U)
+ 236              		.loc 1 254 19
+ 237 0128 3B68     		ldr	r3, [r7]
+ 238 012a 5B68     		ldr	r3, [r3, #4]
+ 239              		.loc 1 254 26
+ 240 012c 03F00103 		and	r3, r3, #1
+ 241              		.loc 1 254 6
+ 242 0130 002B     		cmp	r3, #0
+ 243 0132 04D0     		beq	.L10
+ 255:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 256:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval |= maskline;
+ 244              		.loc 1 256 12
+ 245 0134 BA69     		ldr	r2, [r7, #24]
+ 246 0136 BB68     		ldr	r3, [r7, #8]
+ 247 0138 1343     		orrs	r3, r3, r2
+ 248 013a BB61     		str	r3, [r7, #24]
+ 249 013c 04E0     		b	.L11
+ 250              	.L10:
+ 257:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 258:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   else
+ 259:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 260:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval &= ~maskline;
+ 251              		.loc 1 260 15
+ 252 013e BB68     		ldr	r3, [r7, #8]
+ 253 0140 DB43     		mvns	r3, r3
+ 254              		.loc 1 260 12
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 10
+
+
+ 255 0142 BA69     		ldr	r2, [r7, #24]
+ 256 0144 1340     		ands	r3, r3, r2
+ 257 0146 BB61     		str	r3, [r7, #24]
+ 258              	.L11:
+ 261:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 262:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 263:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Store interrupt mode */
+ 264:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr = regval;
+ 259              		.loc 1 264 12
+ 260 0148 FB69     		ldr	r3, [r7, #28]
+ 261 014a BA69     		ldr	r2, [r7, #24]
+ 262 014c 1A60     		str	r2, [r3]
+ 265:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 266:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* The event mode cannot be configured if the line does not support it */
+ 267:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(((pExtiConfig->Line & EXTI_EVENT) == EXTI_EVENT) || ((pExtiConfig->Mode & EXTI_MODE_
+ 268:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 269:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Configure event mode : read current mode */
+ 270:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->EMR1 + (EXTI_MODE_OFFSET * offset));
+ 263              		.loc 1 270 13
+ 264 014e 3B69     		ldr	r3, [r7, #16]
+ 265 0150 1A01     		lsls	r2, r3, #4
+ 266              		.loc 1 270 11
+ 267 0152 584B     		ldr	r3, .L22+12
+ 268 0154 1344     		add	r3, r3, r2
+ 269 0156 FB61     		str	r3, [r7, #28]
+ 271:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = *regaddr;
+ 270              		.loc 1 271 10
+ 271 0158 FB69     		ldr	r3, [r7, #28]
+ 272 015a 1B68     		ldr	r3, [r3]
+ 273 015c BB61     		str	r3, [r7, #24]
+ 272:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 273:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Mask or set line */
+ 274:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((pExtiConfig->Mode & EXTI_MODE_EVENT) != 0x00U)
+ 274              		.loc 1 274 19
+ 275 015e 3B68     		ldr	r3, [r7]
+ 276 0160 5B68     		ldr	r3, [r3, #4]
+ 277              		.loc 1 274 26
+ 278 0162 03F00203 		and	r3, r3, #2
+ 279              		.loc 1 274 6
+ 280 0166 002B     		cmp	r3, #0
+ 281 0168 04D0     		beq	.L12
+ 275:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 276:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval |= maskline;
+ 282              		.loc 1 276 12
+ 283 016a BA69     		ldr	r2, [r7, #24]
+ 284 016c BB68     		ldr	r3, [r7, #8]
+ 285 016e 1343     		orrs	r3, r3, r2
+ 286 0170 BB61     		str	r3, [r7, #24]
+ 287 0172 04E0     		b	.L13
+ 288              	.L12:
+ 277:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 278:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   else
+ 279:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 280:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval &= ~maskline;
+ 289              		.loc 1 280 15
+ 290 0174 BB68     		ldr	r3, [r7, #8]
+ 291 0176 DB43     		mvns	r3, r3
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 11
+
+
+ 292              		.loc 1 280 12
+ 293 0178 BA69     		ldr	r2, [r7, #24]
+ 294 017a 1340     		ands	r3, r3, r2
+ 295 017c BB61     		str	r3, [r7, #24]
+ 296              	.L13:
+ 281:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 282:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 283:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Store event mode */
+ 284:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr = regval;
+ 297              		.loc 1 284 12
+ 298 017e FB69     		ldr	r3, [r7, #28]
+ 299 0180 BA69     		ldr	r2, [r7, #24]
+ 300 0182 1A60     		str	r2, [r3]
+ 285:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 286:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #if defined (DUAL_CORE)
+ 287:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Configure interrupt mode for Core2 : read current mode */
+ 288:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->C2IMR1 + (EXTI_MODE_OFFSET * offset));
+ 301              		.loc 1 288 13
+ 302 0184 3B69     		ldr	r3, [r7, #16]
+ 303 0186 1A01     		lsls	r2, r3, #4
+ 304              		.loc 1 288 11
+ 305 0188 4B4B     		ldr	r3, .L22+16
+ 306 018a 1344     		add	r3, r3, r2
+ 307 018c FB61     		str	r3, [r7, #28]
+ 289:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = *regaddr;
+ 308              		.loc 1 289 10
+ 309 018e FB69     		ldr	r3, [r7, #28]
+ 310 0190 1B68     		ldr	r3, [r3]
+ 311 0192 BB61     		str	r3, [r7, #24]
+ 290:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 291:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Mask or set line */
+ 292:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((pExtiConfig->Mode & EXTI_MODE_CORE2_INTERRUPT) != 0x00U)
+ 312              		.loc 1 292 19
+ 313 0194 3B68     		ldr	r3, [r7]
+ 314 0196 5B68     		ldr	r3, [r3, #4]
+ 315              		.loc 1 292 26
+ 316 0198 03F01003 		and	r3, r3, #16
+ 317              		.loc 1 292 6
+ 318 019c 002B     		cmp	r3, #0
+ 319 019e 04D0     		beq	.L14
+ 293:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 294:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval |= maskline;
+ 320              		.loc 1 294 12
+ 321 01a0 BA69     		ldr	r2, [r7, #24]
+ 322 01a2 BB68     		ldr	r3, [r7, #8]
+ 323 01a4 1343     		orrs	r3, r3, r2
+ 324 01a6 BB61     		str	r3, [r7, #24]
+ 325 01a8 04E0     		b	.L15
+ 326              	.L14:
+ 295:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 296:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   else
+ 297:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 298:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval &= ~maskline;
+ 327              		.loc 1 298 15
+ 328 01aa BB68     		ldr	r3, [r7, #8]
+ 329 01ac DB43     		mvns	r3, r3
+ 330              		.loc 1 298 12
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 12
+
+
+ 331 01ae BA69     		ldr	r2, [r7, #24]
+ 332 01b0 1340     		ands	r3, r3, r2
+ 333 01b2 BB61     		str	r3, [r7, #24]
+ 334              	.L15:
+ 299:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 300:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 301:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Store interrupt mode */
+ 302:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr = regval;
+ 335              		.loc 1 302 12
+ 336 01b4 FB69     		ldr	r3, [r7, #28]
+ 337 01b6 BA69     		ldr	r2, [r7, #24]
+ 338 01b8 1A60     		str	r2, [r3]
+ 303:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 304:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* The event mode cannot be configured if the line does not support it */
+ 305:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(((pExtiConfig->Line & EXTI_EVENT) == EXTI_EVENT) || ((pExtiConfig->Mode & EXTI_MODE_
+ 306:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 307:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Configure event mode : read current mode */
+ 308:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->C2EMR1 + (EXTI_MODE_OFFSET * offset));
+ 339              		.loc 1 308 13
+ 340 01ba 3B69     		ldr	r3, [r7, #16]
+ 341 01bc 1A01     		lsls	r2, r3, #4
+ 342              		.loc 1 308 11
+ 343 01be 3F4B     		ldr	r3, .L22+20
+ 344 01c0 1344     		add	r3, r3, r2
+ 345 01c2 FB61     		str	r3, [r7, #28]
+ 309:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = *regaddr;
+ 346              		.loc 1 309 10
+ 347 01c4 FB69     		ldr	r3, [r7, #28]
+ 348 01c6 1B68     		ldr	r3, [r3]
+ 349 01c8 BB61     		str	r3, [r7, #24]
+ 310:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 311:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Mask or set line */
+ 312:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((pExtiConfig->Mode & EXTI_MODE_CORE2_EVENT) != 0x00U)
+ 350              		.loc 1 312 19
+ 351 01ca 3B68     		ldr	r3, [r7]
+ 352 01cc 5B68     		ldr	r3, [r3, #4]
+ 353              		.loc 1 312 26
+ 354 01ce 03F02003 		and	r3, r3, #32
+ 355              		.loc 1 312 6
+ 356 01d2 002B     		cmp	r3, #0
+ 357 01d4 04D0     		beq	.L16
+ 313:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 314:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval |= maskline;
+ 358              		.loc 1 314 12
+ 359 01d6 BA69     		ldr	r2, [r7, #24]
+ 360 01d8 BB68     		ldr	r3, [r7, #8]
+ 361 01da 1343     		orrs	r3, r3, r2
+ 362 01dc BB61     		str	r3, [r7, #24]
+ 363 01de 04E0     		b	.L17
+ 364              	.L16:
+ 315:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 316:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   else
+ 317:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 318:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval &= ~maskline;
+ 365              		.loc 1 318 15
+ 366 01e0 BB68     		ldr	r3, [r7, #8]
+ 367 01e2 DB43     		mvns	r3, r3
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 13
+
+
+ 368              		.loc 1 318 12
+ 369 01e4 BA69     		ldr	r2, [r7, #24]
+ 370 01e6 1340     		ands	r3, r3, r2
+ 371 01e8 BB61     		str	r3, [r7, #24]
+ 372              	.L17:
+ 319:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 320:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 321:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Store event mode */
+ 322:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr = regval;
+ 373              		.loc 1 322 12
+ 374 01ea FB69     		ldr	r3, [r7, #28]
+ 375 01ec BA69     		ldr	r2, [r7, #24]
+ 376 01ee 1A60     		str	r2, [r3]
+ 323:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #endif /* DUAL_CORE */
+ 324:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 325:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Configure the D3 PendClear source in case of Wakeup target is Any */
+ 326:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((pExtiConfig->Line & EXTI_TARGET_MASK) == EXTI_TARGET_MSK_ALL)
+ 377              		.loc 1 326 19
+ 378 01f0 3B68     		ldr	r3, [r7]
+ 379 01f2 1B68     		ldr	r3, [r3]
+ 380              		.loc 1 326 26
+ 381 01f4 03F4E003 		and	r3, r3, #7340032
+ 382              		.loc 1 326 6
+ 383 01f8 B3F5E00F 		cmp	r3, #7340032
+ 384 01fc 4CD1     		bne	.L18
+ 327:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 328:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     assert_param(IS_EXTI_D3_PENDCLR_SRC(pExtiConfig->PendClearSource));
+ 329:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 330:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /*Calc the PMR register address for the given line */
+ 331:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->D3PMR1 + (EXTI_CONFIG_OFFSET * offset));
+ 385              		.loc 1 331 15
+ 386 01fe 3B69     		ldr	r3, [r7, #16]
+ 387 0200 5A01     		lsls	r2, r3, #5
+ 388              		.loc 1 331 13
+ 389 0202 2F4B     		ldr	r3, .L22+24
+ 390 0204 1344     		add	r3, r3, r2
+ 391 0206 FB61     		str	r3, [r7, #28]
+ 332:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval = *regaddr;
+ 392              		.loc 1 332 12
+ 393 0208 FB69     		ldr	r3, [r7, #28]
+ 394 020a 1B68     		ldr	r3, [r3]
+ 395 020c BB61     		str	r3, [r7, #24]
+ 333:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 334:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if(pExtiConfig->PendClearSource == EXTI_D3_PENDCLR_SRC_NONE)
+ 396              		.loc 1 334 19
+ 397 020e 3B68     		ldr	r3, [r7]
+ 398 0210 1B69     		ldr	r3, [r3, #16]
+ 399              		.loc 1 334 7
+ 400 0212 002B     		cmp	r3, #0
+ 401 0214 08D1     		bne	.L19
+ 335:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 336:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       /* Clear D3PMRx register for the given line */
+ 337:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval &= ~maskline;
+ 402              		.loc 1 337 17
+ 403 0216 BB68     		ldr	r3, [r7, #8]
+ 404 0218 DB43     		mvns	r3, r3
+ 405              		.loc 1 337 14
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 14
+
+
+ 406 021a BA69     		ldr	r2, [r7, #24]
+ 407 021c 1340     		ands	r3, r3, r2
+ 408 021e BB61     		str	r3, [r7, #24]
+ 338:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       /* Store D3PMRx register value */
+ 339:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       *regaddr = regval;
+ 409              		.loc 1 339 16
+ 410 0220 FB69     		ldr	r3, [r7, #28]
+ 411 0222 BA69     		ldr	r2, [r7, #24]
+ 412 0224 1A60     		str	r2, [r3]
+ 413 0226 37E0     		b	.L18
+ 414              	.L19:
+ 340:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 341:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     else
+ 342:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 343:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       /* Set D3PMRx register to 1 for the given line */
+ 344:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval |= maskline;
+ 415              		.loc 1 344 14
+ 416 0228 BA69     		ldr	r2, [r7, #24]
+ 417 022a BB68     		ldr	r3, [r7, #8]
+ 418 022c 1343     		orrs	r3, r3, r2
+ 419 022e BB61     		str	r3, [r7, #24]
+ 345:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       /* Store D3PMRx register value */
+ 346:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       *regaddr = regval;
+ 420              		.loc 1 346 16
+ 421 0230 FB69     		ldr	r3, [r7, #28]
+ 422 0232 BA69     		ldr	r2, [r7, #24]
+ 423 0234 1A60     		str	r2, [r3]
+ 347:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 348:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       if(linepos < 16UL)
+ 424              		.loc 1 348 9
+ 425 0236 FB68     		ldr	r3, [r7, #12]
+ 426 0238 0F2B     		cmp	r3, #15
+ 427 023a 0AD8     		bhi	.L20
+ 349:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       {
+ 350:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         regaddr = (__IO uint32_t *)(&EXTI->D3PCR1L + (EXTI_CONFIG_OFFSET * offset));
+ 428              		.loc 1 350 19
+ 429 023c 3B69     		ldr	r3, [r7, #16]
+ 430 023e 5A01     		lsls	r2, r3, #5
+ 431              		.loc 1 350 17
+ 432 0240 204B     		ldr	r3, .L22+28
+ 433 0242 1344     		add	r3, r3, r2
+ 434 0244 FB61     		str	r3, [r7, #28]
+ 351:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         pcrlinepos = 1UL << linepos;
+ 435              		.loc 1 351 20
+ 436 0246 0122     		movs	r2, #1
+ 437 0248 FB68     		ldr	r3, [r7, #12]
+ 438 024a 02FA03F3 		lsl	r3, r2, r3
+ 439 024e 7B61     		str	r3, [r7, #20]
+ 440 0250 0AE0     		b	.L21
+ 441              	.L20:
+ 352:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       }
+ 353:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       else
+ 354:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       {
+ 355:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         regaddr = (__IO uint32_t *)(&EXTI->D3PCR1H + (EXTI_CONFIG_OFFSET * offset));
+ 442              		.loc 1 355 19
+ 443 0252 3B69     		ldr	r3, [r7, #16]
+ 444 0254 5A01     		lsls	r2, r3, #5
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 15
+
+
+ 445              		.loc 1 355 17
+ 446 0256 1C4B     		ldr	r3, .L22+32
+ 447 0258 1344     		add	r3, r3, r2
+ 448 025a FB61     		str	r3, [r7, #28]
+ 356:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         pcrlinepos = 1UL << (linepos - 16UL);
+ 449              		.loc 1 356 38
+ 450 025c FB68     		ldr	r3, [r7, #12]
+ 451 025e 103B     		subs	r3, r3, #16
+ 452              		.loc 1 356 20
+ 453 0260 0122     		movs	r2, #1
+ 454 0262 02FA03F3 		lsl	r3, r2, r3
+ 455 0266 7B61     		str	r3, [r7, #20]
+ 456              	.L21:
+ 357:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       }
+ 358:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 359:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval = (*regaddr & (~(pcrlinepos * pcrlinepos * 3UL))) | (pcrlinepos * pcrlinepos * (pExtiC
+ 457              		.loc 1 359 17
+ 458 0268 FB69     		ldr	r3, [r7, #28]
+ 459 026a 1968     		ldr	r1, [r3]
+ 460              		.loc 1 359 42
+ 461 026c 7B69     		ldr	r3, [r7, #20]
+ 462 026e 03FB03F2 		mul	r2, r3, r3
+ 463              		.loc 1 359 55
+ 464 0272 1346     		mov	r3, r2
+ 465 0274 5B00     		lsls	r3, r3, #1
+ 466 0276 1344     		add	r3, r3, r2
+ 467              		.loc 1 359 29
+ 468 0278 DB43     		mvns	r3, r3
+ 469              		.loc 1 359 26
+ 470 027a 01EA0302 		and	r2, r1, r3
+ 471              		.loc 1 359 78
+ 472 027e 7B69     		ldr	r3, [r7, #20]
+ 473 0280 03FB03F3 		mul	r3, r3, r3
+ 474              		.loc 1 359 105
+ 475 0284 3968     		ldr	r1, [r7]
+ 476 0286 0969     		ldr	r1, [r1, #16]
+ 477              		.loc 1 359 123
+ 478 0288 0139     		subs	r1, r1, #1
+ 479              		.loc 1 359 91
+ 480 028a 01FB03F3 		mul	r3, r1, r3
+ 481              		.loc 1 359 14
+ 482 028e 1343     		orrs	r3, r3, r2
+ 483 0290 BB61     		str	r3, [r7, #24]
+ 360:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       *regaddr = regval;
+ 484              		.loc 1 360 16
+ 485 0292 FB69     		ldr	r3, [r7, #28]
+ 486 0294 BA69     		ldr	r2, [r7, #24]
+ 487 0296 1A60     		str	r2, [r3]
+ 488              	.L18:
+ 361:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 362:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 363:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 364:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   return HAL_OK;
+ 489              		.loc 1 364 10
+ 490 0298 0023     		movs	r3, #0
+ 491              	.L4:
+ 365:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** }
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 16
+
+
+ 492              		.loc 1 365 1
+ 493 029a 1846     		mov	r0, r3
+ 494 029c 2437     		adds	r7, r7, #36
+ 495              	.LCFI3:
+ 496              		.cfi_def_cfa_offset 4
+ 497 029e BD46     		mov	sp, r7
+ 498              	.LCFI4:
+ 499              		.cfi_def_cfa_register 13
+ 500              		@ sp needed
+ 501 02a0 5DF8047B 		ldr	r7, [sp], #4
+ 502              	.LCFI5:
+ 503              		.cfi_restore 7
+ 504              		.cfi_def_cfa_offset 0
+ 505 02a4 7047     		bx	lr
+ 506              	.L23:
+ 507 02a6 00BF     		.align	2
+ 508              	.L22:
+ 509 02a8 04000058 		.word	1476395012
+ 510 02ac 00040058 		.word	1476396032
+ 511 02b0 80000058 		.word	1476395136
+ 512 02b4 84000058 		.word	1476395140
+ 513 02b8 C0000058 		.word	1476395200
+ 514 02bc C4000058 		.word	1476395204
+ 515 02c0 0C000058 		.word	1476395020
+ 516 02c4 10000058 		.word	1476395024
+ 517 02c8 14000058 		.word	1476395028
+ 518              		.cfi_endproc
+ 519              	.LFE144:
+ 521              		.section	.text.HAL_EXTI_GetConfigLine,"ax",%progbits
+ 522              		.align	1
+ 523              		.global	HAL_EXTI_GetConfigLine
+ 524              		.syntax unified
+ 525              		.thumb
+ 526              		.thumb_func
+ 528              	HAL_EXTI_GetConfigLine:
+ 529              	.LFB145:
+ 366:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 367:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 368:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 369:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief  Get configuration of a dedicated Exti line.
+ 370:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 371:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  pExtiConfig Pointer on structure to store Exti configuration.
+ 372:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @retval HAL Status.
+ 373:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 374:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_GetConfigLine(EXTI_HandleTypeDef *hexti, EXTI_ConfigTypeDef *pExtiConfig
+ 375:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** {
+ 530              		.loc 1 375 1
+ 531              		.cfi_startproc
+ 532              		@ args = 0, pretend = 0, frame = 32
+ 533              		@ frame_needed = 1, uses_anonymous_args = 0
+ 534              		@ link register save eliminated.
+ 535 0000 80B4     		push	{r7}
+ 536              	.LCFI6:
+ 537              		.cfi_def_cfa_offset 4
+ 538              		.cfi_offset 7, -4
+ 539 0002 89B0     		sub	sp, sp, #36
+ 540              	.LCFI7:
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 17
+
+
+ 541              		.cfi_def_cfa_offset 40
+ 542 0004 00AF     		add	r7, sp, #0
+ 543              	.LCFI8:
+ 544              		.cfi_def_cfa_register 7
+ 545 0006 7860     		str	r0, [r7, #4]
+ 546 0008 3960     		str	r1, [r7]
+ 376:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   __IO uint32_t *regaddr;
+ 377:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t regval;
+ 378:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t linepos;
+ 379:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t maskline;
+ 380:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t offset;
+ 381:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t pcrlinepos;
+ 382:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 383:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check null pointer */
+ 384:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((hexti == NULL) || (pExtiConfig == NULL))
+ 547              		.loc 1 384 6
+ 548 000a 7B68     		ldr	r3, [r7, #4]
+ 549 000c 002B     		cmp	r3, #0
+ 550 000e 02D0     		beq	.L25
+ 551              		.loc 1 384 23 discriminator 1
+ 552 0010 3B68     		ldr	r3, [r7]
+ 553 0012 002B     		cmp	r3, #0
+ 554 0014 01D1     		bne	.L26
+ 555              	.L25:
+ 385:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 386:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     return HAL_ERROR;
+ 556              		.loc 1 386 12
+ 557 0016 0123     		movs	r3, #1
+ 558 0018 E7E0     		b	.L27
+ 559              	.L26:
+ 387:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 388:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 389:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check the parameter */
+ 390:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 391:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 392:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Store handle line number to configuration structure */
+ 393:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   pExtiConfig->Line = hexti->Line;
+ 560              		.loc 1 393 28
+ 561 001a 7B68     		ldr	r3, [r7, #4]
+ 562 001c 1A68     		ldr	r2, [r3]
+ 563              		.loc 1 393 21
+ 564 001e 3B68     		ldr	r3, [r7]
+ 565 0020 1A60     		str	r2, [r3]
+ 394:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 395:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* compute line register offset and line mask */
+ 396:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   offset = ((pExtiConfig->Line & EXTI_REG_MASK) >> EXTI_REG_SHIFT);
+ 566              		.loc 1 396 25
+ 567 0022 3B68     		ldr	r3, [r7]
+ 568 0024 1B68     		ldr	r3, [r3]
+ 569              		.loc 1 396 49
+ 570 0026 1B0C     		lsrs	r3, r3, #16
+ 571              		.loc 1 396 10
+ 572 0028 03F00303 		and	r3, r3, #3
+ 573 002c 7B61     		str	r3, [r7, #20]
+ 397:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   linepos = (pExtiConfig->Line & EXTI_PIN_MASK);
+ 574              		.loc 1 397 25
+ 575 002e 3B68     		ldr	r3, [r7]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 18
+
+
+ 576 0030 1B68     		ldr	r3, [r3]
+ 577              		.loc 1 397 11
+ 578 0032 03F01F03 		and	r3, r3, #31
+ 579 0036 3B61     		str	r3, [r7, #16]
+ 398:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   maskline = (1UL << linepos);
+ 580              		.loc 1 398 12
+ 581 0038 0122     		movs	r2, #1
+ 582 003a 3B69     		ldr	r3, [r7, #16]
+ 583 003c 02FA03F3 		lsl	r3, r2, r3
+ 584 0040 FB60     		str	r3, [r7, #12]
+ 399:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 400:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* 1] Get core mode : interrupt */
+ 401:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->IMR1 + (EXTI_MODE_OFFSET * offset));
+ 585              		.loc 1 401 13
+ 586 0042 7B69     		ldr	r3, [r7, #20]
+ 587 0044 1A01     		lsls	r2, r3, #4
+ 588              		.loc 1 401 11
+ 589 0046 6C4B     		ldr	r3, .L38
+ 590 0048 1344     		add	r3, r3, r2
+ 591 004a FB61     		str	r3, [r7, #28]
+ 402:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = *regaddr;
+ 592              		.loc 1 402 10
+ 593 004c FB69     		ldr	r3, [r7, #28]
+ 594 004e 1B68     		ldr	r3, [r3]
+ 595 0050 BB60     		str	r3, [r7, #8]
+ 403:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 404:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   pExtiConfig->Mode = EXTI_MODE_NONE;
+ 596              		.loc 1 404 21
+ 597 0052 3B68     		ldr	r3, [r7]
+ 598 0054 0022     		movs	r2, #0
+ 599 0056 5A60     		str	r2, [r3, #4]
+ 405:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 406:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check if selected line is enable */
+ 407:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((regval & maskline) != 0x00U)
+ 600              		.loc 1 407 15
+ 601 0058 BA68     		ldr	r2, [r7, #8]
+ 602 005a FB68     		ldr	r3, [r7, #12]
+ 603 005c 1340     		ands	r3, r3, r2
+ 604              		.loc 1 407 6
+ 605 005e 002B     		cmp	r3, #0
+ 606 0060 02D0     		beq	.L28
+ 408:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 409:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     pExtiConfig->Mode = EXTI_MODE_INTERRUPT;
+ 607              		.loc 1 409 23
+ 608 0062 3B68     		ldr	r3, [r7]
+ 609 0064 0122     		movs	r2, #1
+ 610 0066 5A60     		str	r2, [r3, #4]
+ 611              	.L28:
+ 410:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 411:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 412:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Get event mode */
+ 413:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->EMR1 + (EXTI_MODE_OFFSET * offset));
+ 612              		.loc 1 413 13
+ 613 0068 7B69     		ldr	r3, [r7, #20]
+ 614 006a 1A01     		lsls	r2, r3, #4
+ 615              		.loc 1 413 11
+ 616 006c 634B     		ldr	r3, .L38+4
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 19
+
+
+ 617 006e 1344     		add	r3, r3, r2
+ 618 0070 FB61     		str	r3, [r7, #28]
+ 414:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = *regaddr;
+ 619              		.loc 1 414 10
+ 620 0072 FB69     		ldr	r3, [r7, #28]
+ 621 0074 1B68     		ldr	r3, [r3]
+ 622 0076 BB60     		str	r3, [r7, #8]
+ 415:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 416:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check if selected line is enable */
+ 417:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((regval & maskline) != 0x00U)
+ 623              		.loc 1 417 15
+ 624 0078 BA68     		ldr	r2, [r7, #8]
+ 625 007a FB68     		ldr	r3, [r7, #12]
+ 626 007c 1340     		ands	r3, r3, r2
+ 627              		.loc 1 417 6
+ 628 007e 002B     		cmp	r3, #0
+ 629 0080 05D0     		beq	.L29
+ 418:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 419:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     pExtiConfig->Mode |= EXTI_MODE_EVENT;
+ 630              		.loc 1 419 16
+ 631 0082 3B68     		ldr	r3, [r7]
+ 632 0084 5B68     		ldr	r3, [r3, #4]
+ 633              		.loc 1 419 23
+ 634 0086 43F00202 		orr	r2, r3, #2
+ 635 008a 3B68     		ldr	r3, [r7]
+ 636 008c 5A60     		str	r2, [r3, #4]
+ 637              	.L29:
+ 420:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 421:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #if defined (DUAL_CORE)
+ 422:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->C2IMR1 + (EXTI_MODE_OFFSET * offset));
+ 638              		.loc 1 422 13
+ 639 008e 7B69     		ldr	r3, [r7, #20]
+ 640 0090 1A01     		lsls	r2, r3, #4
+ 641              		.loc 1 422 11
+ 642 0092 5B4B     		ldr	r3, .L38+8
+ 643 0094 1344     		add	r3, r3, r2
+ 644 0096 FB61     		str	r3, [r7, #28]
+ 423:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = *regaddr;
+ 645              		.loc 1 423 10
+ 646 0098 FB69     		ldr	r3, [r7, #28]
+ 647 009a 1B68     		ldr	r3, [r3]
+ 648 009c BB60     		str	r3, [r7, #8]
+ 424:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 425:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check if selected line is enable */
+ 426:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((regval & maskline) != 0x00U)
+ 649              		.loc 1 426 15
+ 650 009e BA68     		ldr	r2, [r7, #8]
+ 651 00a0 FB68     		ldr	r3, [r7, #12]
+ 652 00a2 1340     		ands	r3, r3, r2
+ 653              		.loc 1 426 6
+ 654 00a4 002B     		cmp	r3, #0
+ 655 00a6 02D0     		beq	.L30
+ 427:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 428:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     pExtiConfig->Mode = EXTI_MODE_CORE2_INTERRUPT;
+ 656              		.loc 1 428 23
+ 657 00a8 3B68     		ldr	r3, [r7]
+ 658 00aa 1022     		movs	r2, #16
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 20
+
+
+ 659 00ac 5A60     		str	r2, [r3, #4]
+ 660              	.L30:
+ 429:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 430:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 431:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Get event mode */
+ 432:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->C2EMR1 + (EXTI_MODE_OFFSET * offset));
+ 661              		.loc 1 432 13
+ 662 00ae 7B69     		ldr	r3, [r7, #20]
+ 663 00b0 1A01     		lsls	r2, r3, #4
+ 664              		.loc 1 432 11
+ 665 00b2 544B     		ldr	r3, .L38+12
+ 666 00b4 1344     		add	r3, r3, r2
+ 667 00b6 FB61     		str	r3, [r7, #28]
+ 433:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = *regaddr;
+ 668              		.loc 1 433 10
+ 669 00b8 FB69     		ldr	r3, [r7, #28]
+ 670 00ba 1B68     		ldr	r3, [r3]
+ 671 00bc BB60     		str	r3, [r7, #8]
+ 434:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 435:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check if selected line is enable */
+ 436:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((regval & maskline) != 0x00U)
+ 672              		.loc 1 436 15
+ 673 00be BA68     		ldr	r2, [r7, #8]
+ 674 00c0 FB68     		ldr	r3, [r7, #12]
+ 675 00c2 1340     		ands	r3, r3, r2
+ 676              		.loc 1 436 6
+ 677 00c4 002B     		cmp	r3, #0
+ 678 00c6 05D0     		beq	.L31
+ 437:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 438:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     pExtiConfig->Mode |= EXTI_MODE_CORE2_EVENT;
+ 679              		.loc 1 438 16
+ 680 00c8 3B68     		ldr	r3, [r7]
+ 681 00ca 5B68     		ldr	r3, [r3, #4]
+ 682              		.loc 1 438 23
+ 683 00cc 43F02002 		orr	r2, r3, #32
+ 684 00d0 3B68     		ldr	r3, [r7]
+ 685 00d2 5A60     		str	r2, [r3, #4]
+ 686              	.L31:
+ 439:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 440:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #endif /*DUAL_CORE*/
+ 441:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 442:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Get default Trigger and GPIOSel configuration */
+ 443:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   pExtiConfig->Trigger = EXTI_TRIGGER_NONE;
+ 687              		.loc 1 443 24
+ 688 00d4 3B68     		ldr	r3, [r7]
+ 689 00d6 0022     		movs	r2, #0
+ 690 00d8 9A60     		str	r2, [r3, #8]
+ 444:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   pExtiConfig->GPIOSel = 0x00U;
+ 691              		.loc 1 444 24
+ 692 00da 3B68     		ldr	r3, [r7]
+ 693 00dc 0022     		movs	r2, #0
+ 694 00de DA60     		str	r2, [r3, #12]
+ 445:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 446:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* 2] Get trigger for configurable lines : rising */
+ 447:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((pExtiConfig->Line & EXTI_CONFIG) != 0x00U)
+ 695              		.loc 1 447 19
+ 696 00e0 3B68     		ldr	r3, [r7]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 21
+
+
+ 697 00e2 1B68     		ldr	r3, [r3]
+ 698              		.loc 1 447 26
+ 699 00e4 03F00073 		and	r3, r3, #33554432
+ 700              		.loc 1 447 6
+ 701 00e8 002B     		cmp	r3, #0
+ 702 00ea 3DD0     		beq	.L32
+ 448:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 449:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->RTSR1 + (EXTI_CONFIG_OFFSET * offset));
+ 703              		.loc 1 449 15
+ 704 00ec 7B69     		ldr	r3, [r7, #20]
+ 705 00ee 5B01     		lsls	r3, r3, #5
+ 706              		.loc 1 449 13
+ 707 00f0 03F1B043 		add	r3, r3, #1476395008
+ 708 00f4 FB61     		str	r3, [r7, #28]
+ 450:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval = *regaddr;
+ 709              		.loc 1 450 12
+ 710 00f6 FB69     		ldr	r3, [r7, #28]
+ 711 00f8 1B68     		ldr	r3, [r3]
+ 712 00fa BB60     		str	r3, [r7, #8]
+ 451:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 452:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Check if configuration of selected line is enable */
+ 453:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if ((regval & maskline) != 0x00U)
+ 713              		.loc 1 453 17
+ 714 00fc BA68     		ldr	r2, [r7, #8]
+ 715 00fe FB68     		ldr	r3, [r7, #12]
+ 716 0100 1340     		ands	r3, r3, r2
+ 717              		.loc 1 453 8
+ 718 0102 002B     		cmp	r3, #0
+ 719 0104 02D0     		beq	.L33
+ 454:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 455:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       pExtiConfig->Trigger = EXTI_TRIGGER_RISING;
+ 720              		.loc 1 455 28
+ 721 0106 3B68     		ldr	r3, [r7]
+ 722 0108 0122     		movs	r2, #1
+ 723 010a 9A60     		str	r2, [r3, #8]
+ 724              	.L33:
+ 456:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 457:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 458:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Get falling configuration */
+ 459:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->FTSR1 + (EXTI_CONFIG_OFFSET * offset));
+ 725              		.loc 1 459 15
+ 726 010c 7B69     		ldr	r3, [r7, #20]
+ 727 010e 5A01     		lsls	r2, r3, #5
+ 728              		.loc 1 459 13
+ 729 0110 3D4B     		ldr	r3, .L38+16
+ 730 0112 1344     		add	r3, r3, r2
+ 731 0114 FB61     		str	r3, [r7, #28]
+ 460:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval = *regaddr;
+ 732              		.loc 1 460 12
+ 733 0116 FB69     		ldr	r3, [r7, #28]
+ 734 0118 1B68     		ldr	r3, [r3]
+ 735 011a BB60     		str	r3, [r7, #8]
+ 461:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 462:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Check if configuration of selected line is enable */
+ 463:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if ((regval & maskline) != 0x00U)
+ 736              		.loc 1 463 17
+ 737 011c BA68     		ldr	r2, [r7, #8]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 22
+
+
+ 738 011e FB68     		ldr	r3, [r7, #12]
+ 739 0120 1340     		ands	r3, r3, r2
+ 740              		.loc 1 463 8
+ 741 0122 002B     		cmp	r3, #0
+ 742 0124 05D0     		beq	.L34
+ 464:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 465:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       pExtiConfig->Trigger |= EXTI_TRIGGER_FALLING;
+ 743              		.loc 1 465 18
+ 744 0126 3B68     		ldr	r3, [r7]
+ 745 0128 9B68     		ldr	r3, [r3, #8]
+ 746              		.loc 1 465 28
+ 747 012a 43F00202 		orr	r2, r3, #2
+ 748 012e 3B68     		ldr	r3, [r7]
+ 749 0130 9A60     		str	r2, [r3, #8]
+ 750              	.L34:
+ 466:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 467:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 468:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Get Gpio port selection for gpio lines */
+ 469:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if ((pExtiConfig->Line & EXTI_GPIO) == EXTI_GPIO)
+ 751              		.loc 1 469 21
+ 752 0132 3B68     		ldr	r3, [r7]
+ 753 0134 1B68     		ldr	r3, [r3]
+ 754              		.loc 1 469 28
+ 755 0136 03F0C063 		and	r3, r3, #100663296
+ 756              		.loc 1 469 8
+ 757 013a B3F1C06F 		cmp	r3, #100663296
+ 758 013e 13D1     		bne	.L32
+ 470:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 471:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       assert_param(IS_EXTI_GPIO_PIN(linepos));
+ 472:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 473:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval = SYSCFG->EXTICR[(linepos >> 2U) & 0x03UL];
+ 759              		.loc 1 473 22
+ 760 0140 324A     		ldr	r2, .L38+20
+ 761              		.loc 1 473 40
+ 762 0142 3B69     		ldr	r3, [r7, #16]
+ 763 0144 9B08     		lsrs	r3, r3, #2
+ 764              		.loc 1 473 47
+ 765 0146 03F00303 		and	r3, r3, #3
+ 766              		.loc 1 473 14
+ 767 014a 0233     		adds	r3, r3, #2
+ 768 014c 52F82330 		ldr	r3, [r2, r3, lsl #2]
+ 769 0150 BB60     		str	r3, [r7, #8]
+ 474:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       pExtiConfig->GPIOSel = (regval >> (SYSCFG_EXTICR1_EXTI1_Pos * (linepos & 0x03u))) & SYSCFG_EX
+ 770              		.loc 1 474 78
+ 771 0152 3B69     		ldr	r3, [r7, #16]
+ 772 0154 03F00303 		and	r3, r3, #3
+ 773              		.loc 1 474 67
+ 774 0158 9B00     		lsls	r3, r3, #2
+ 775              		.loc 1 474 38
+ 776 015a BA68     		ldr	r2, [r7, #8]
+ 777 015c 22FA03F3 		lsr	r3, r2, r3
+ 778              		.loc 1 474 89
+ 779 0160 03F00F02 		and	r2, r3, #15
+ 780              		.loc 1 474 28
+ 781 0164 3B68     		ldr	r3, [r7]
+ 782 0166 DA60     		str	r2, [r3, #12]
+ 783              	.L32:
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 23
+
+
+ 475:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 476:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 477:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 478:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Get default Pend Clear Source */
+ 479:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   pExtiConfig->PendClearSource = EXTI_D3_PENDCLR_SRC_NONE;
+ 784              		.loc 1 479 32
+ 785 0168 3B68     		ldr	r3, [r7]
+ 786 016a 0022     		movs	r2, #0
+ 787 016c 1A61     		str	r2, [r3, #16]
+ 480:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 481:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* 3] Get D3 Pend Clear source */
+ 482:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((pExtiConfig->Line & EXTI_TARGET_MASK) == EXTI_TARGET_MSK_ALL)
+ 788              		.loc 1 482 19
+ 789 016e 3B68     		ldr	r3, [r7]
+ 790 0170 1B68     		ldr	r3, [r3]
+ 791              		.loc 1 482 26
+ 792 0172 03F4E003 		and	r3, r3, #7340032
+ 793              		.loc 1 482 6
+ 794 0176 B3F5E00F 		cmp	r3, #7340032
+ 795 017a 35D1     		bne	.L35
+ 483:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 484:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->D3PMR1 + (EXTI_CONFIG_OFFSET * offset));
+ 796              		.loc 1 484 15
+ 797 017c 7B69     		ldr	r3, [r7, #20]
+ 798 017e 5A01     		lsls	r2, r3, #5
+ 799              		.loc 1 484 13
+ 800 0180 234B     		ldr	r3, .L38+24
+ 801 0182 1344     		add	r3, r3, r2
+ 802 0184 FB61     		str	r3, [r7, #28]
+ 485:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if(((*regaddr) & linepos) != 0UL)
+ 803              		.loc 1 485 10
+ 804 0186 FB69     		ldr	r3, [r7, #28]
+ 805 0188 1A68     		ldr	r2, [r3]
+ 806              		.loc 1 485 20
+ 807 018a 3B69     		ldr	r3, [r7, #16]
+ 808 018c 1340     		ands	r3, r3, r2
+ 809              		.loc 1 485 7
+ 810 018e 002B     		cmp	r3, #0
+ 811 0190 2AD0     		beq	.L35
+ 486:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 487:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       /* if wakeup target is any and PMR set, the read pend clear source from  D3PCRxL/H */
+ 488:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       if(linepos < 16UL)
+ 812              		.loc 1 488 9
+ 813 0192 3B69     		ldr	r3, [r7, #16]
+ 814 0194 0F2B     		cmp	r3, #15
+ 815 0196 0AD8     		bhi	.L36
+ 489:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       {
+ 490:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         regaddr = (__IO uint32_t *)(&EXTI->D3PCR1L + (EXTI_CONFIG_OFFSET * offset));
+ 816              		.loc 1 490 19
+ 817 0198 7B69     		ldr	r3, [r7, #20]
+ 818 019a 5A01     		lsls	r2, r3, #5
+ 819              		.loc 1 490 17
+ 820 019c 1D4B     		ldr	r3, .L38+28
+ 821 019e 1344     		add	r3, r3, r2
+ 822 01a0 FB61     		str	r3, [r7, #28]
+ 491:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         pcrlinepos = 1UL << linepos;
+ 823              		.loc 1 491 20
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 24
+
+
+ 824 01a2 0122     		movs	r2, #1
+ 825 01a4 3B69     		ldr	r3, [r7, #16]
+ 826 01a6 02FA03F3 		lsl	r3, r2, r3
+ 827 01aa BB61     		str	r3, [r7, #24]
+ 828 01ac 0AE0     		b	.L37
+ 829              	.L36:
+ 492:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       }
+ 493:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       else
+ 494:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       {
+ 495:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         regaddr = (__IO uint32_t *)(&EXTI->D3PCR1H + (EXTI_CONFIG_OFFSET * offset));
+ 830              		.loc 1 495 19
+ 831 01ae 7B69     		ldr	r3, [r7, #20]
+ 832 01b0 5A01     		lsls	r2, r3, #5
+ 833              		.loc 1 495 17
+ 834 01b2 194B     		ldr	r3, .L38+32
+ 835 01b4 1344     		add	r3, r3, r2
+ 836 01b6 FB61     		str	r3, [r7, #28]
+ 496:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****         pcrlinepos = 1UL << (linepos - 16UL);
+ 837              		.loc 1 496 38
+ 838 01b8 3B69     		ldr	r3, [r7, #16]
+ 839 01ba 103B     		subs	r3, r3, #16
+ 840              		.loc 1 496 20
+ 841 01bc 0122     		movs	r2, #1
+ 842 01be 02FA03F3 		lsl	r3, r2, r3
+ 843 01c2 BB61     		str	r3, [r7, #24]
+ 844              	.L37:
+ 497:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       }
+ 498:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 499:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       pExtiConfig->PendClearSource = 1UL + ((*regaddr & (pcrlinepos * pcrlinepos * 3UL)) / (pcrline
+ 845              		.loc 1 499 46
+ 846 01c4 FB69     		ldr	r3, [r7, #28]
+ 847 01c6 1968     		ldr	r1, [r3]
+ 848              		.loc 1 499 69
+ 849 01c8 BB69     		ldr	r3, [r7, #24]
+ 850 01ca 03FB03F2 		mul	r2, r3, r3
+ 851              		.loc 1 499 82
+ 852 01ce 1346     		mov	r3, r2
+ 853 01d0 5B00     		lsls	r3, r3, #1
+ 854 01d2 1344     		add	r3, r3, r2
+ 855              		.loc 1 499 55
+ 856 01d4 01EA0302 		and	r2, r1, r3
+ 857              		.loc 1 499 104
+ 858 01d8 BB69     		ldr	r3, [r7, #24]
+ 859 01da 03FB03F3 		mul	r3, r3, r3
+ 860              		.loc 1 499 90
+ 861 01de B2FBF3F3 		udiv	r3, r2, r3
+ 862              		.loc 1 499 42
+ 863 01e2 5A1C     		adds	r2, r3, #1
+ 864              		.loc 1 499 36
+ 865 01e4 3B68     		ldr	r3, [r7]
+ 866 01e6 1A61     		str	r2, [r3, #16]
+ 867              	.L35:
+ 500:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 501:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 502:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 503:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   return HAL_OK;
+ 868              		.loc 1 503 10
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 25
+
+
+ 869 01e8 0023     		movs	r3, #0
+ 870              	.L27:
+ 504:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** }
+ 871              		.loc 1 504 1
+ 872 01ea 1846     		mov	r0, r3
+ 873 01ec 2437     		adds	r7, r7, #36
+ 874              	.LCFI9:
+ 875              		.cfi_def_cfa_offset 4
+ 876 01ee BD46     		mov	sp, r7
+ 877              	.LCFI10:
+ 878              		.cfi_def_cfa_register 13
+ 879              		@ sp needed
+ 880 01f0 5DF8047B 		ldr	r7, [sp], #4
+ 881              	.LCFI11:
+ 882              		.cfi_restore 7
+ 883              		.cfi_def_cfa_offset 0
+ 884 01f4 7047     		bx	lr
+ 885              	.L39:
+ 886 01f6 00BF     		.align	2
+ 887              	.L38:
+ 888 01f8 80000058 		.word	1476395136
+ 889 01fc 84000058 		.word	1476395140
+ 890 0200 C0000058 		.word	1476395200
+ 891 0204 C4000058 		.word	1476395204
+ 892 0208 04000058 		.word	1476395012
+ 893 020c 00040058 		.word	1476396032
+ 894 0210 0C000058 		.word	1476395020
+ 895 0214 10000058 		.word	1476395024
+ 896 0218 14000058 		.word	1476395028
+ 897              		.cfi_endproc
+ 898              	.LFE145:
+ 900              		.section	.text.HAL_EXTI_ClearConfigLine,"ax",%progbits
+ 901              		.align	1
+ 902              		.global	HAL_EXTI_ClearConfigLine
+ 903              		.syntax unified
+ 904              		.thumb
+ 905              		.thumb_func
+ 907              	HAL_EXTI_ClearConfigLine:
+ 908              	.LFB146:
+ 505:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 506:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 507:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 508:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief  Clear whole configuration of a dedicated Exti line.
+ 509:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 510:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @retval HAL Status.
+ 511:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 512:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_ClearConfigLine(EXTI_HandleTypeDef *hexti)
+ 513:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** {
+ 909              		.loc 1 513 1
+ 910              		.cfi_startproc
+ 911              		@ args = 0, pretend = 0, frame = 32
+ 912              		@ frame_needed = 1, uses_anonymous_args = 0
+ 913              		@ link register save eliminated.
+ 914 0000 80B4     		push	{r7}
+ 915              	.LCFI12:
+ 916              		.cfi_def_cfa_offset 4
+ 917              		.cfi_offset 7, -4
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 26
+
+
+ 918 0002 89B0     		sub	sp, sp, #36
+ 919              	.LCFI13:
+ 920              		.cfi_def_cfa_offset 40
+ 921 0004 00AF     		add	r7, sp, #0
+ 922              	.LCFI14:
+ 923              		.cfi_def_cfa_register 7
+ 924 0006 7860     		str	r0, [r7, #4]
+ 514:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   __IO uint32_t *regaddr;
+ 515:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t regval;
+ 516:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t linepos;
+ 517:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t maskline;
+ 518:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t offset;
+ 519:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t pcrlinepos;
+ 520:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 521:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check null pointer */
+ 522:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if (hexti == NULL)
+ 925              		.loc 1 522 6
+ 926 0008 7B68     		ldr	r3, [r7, #4]
+ 927 000a 002B     		cmp	r3, #0
+ 928 000c 01D1     		bne	.L41
+ 523:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 524:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     return HAL_ERROR;
+ 929              		.loc 1 524 12
+ 930 000e 0123     		movs	r3, #1
+ 931 0010 C7E0     		b	.L42
+ 932              	.L41:
+ 525:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 526:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 527:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check the parameter */
+ 528:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 529:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 530:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* compute line register offset and line mask */
+ 531:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   offset = ((hexti->Line & EXTI_REG_MASK) >> EXTI_REG_SHIFT);
+ 933              		.loc 1 531 19
+ 934 0012 7B68     		ldr	r3, [r7, #4]
+ 935 0014 1B68     		ldr	r3, [r3]
+ 936              		.loc 1 531 43
+ 937 0016 1B0C     		lsrs	r3, r3, #16
+ 938              		.loc 1 531 10
+ 939 0018 03F00303 		and	r3, r3, #3
+ 940 001c 7B61     		str	r3, [r7, #20]
+ 532:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   linepos = (hexti->Line & EXTI_PIN_MASK);
+ 941              		.loc 1 532 19
+ 942 001e 7B68     		ldr	r3, [r7, #4]
+ 943 0020 1B68     		ldr	r3, [r3]
+ 944              		.loc 1 532 11
+ 945 0022 03F01F03 		and	r3, r3, #31
+ 946 0026 3B61     		str	r3, [r7, #16]
+ 533:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   maskline = (1UL << linepos);
+ 947              		.loc 1 533 12
+ 948 0028 0122     		movs	r2, #1
+ 949 002a 3B69     		ldr	r3, [r7, #16]
+ 950 002c 02FA03F3 		lsl	r3, r2, r3
+ 951 0030 FB60     		str	r3, [r7, #12]
+ 534:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 535:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* 1] Clear interrupt mode */
+ 536:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->IMR1 + (EXTI_MODE_OFFSET * offset));
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 27
+
+
+ 952              		.loc 1 536 13
+ 953 0032 7B69     		ldr	r3, [r7, #20]
+ 954 0034 1A01     		lsls	r2, r3, #4
+ 955              		.loc 1 536 11
+ 956 0036 5E4B     		ldr	r3, .L47
+ 957 0038 1344     		add	r3, r3, r2
+ 958 003a FB61     		str	r3, [r7, #28]
+ 537:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = (*regaddr & ~maskline);
+ 959              		.loc 1 537 13
+ 960 003c FB69     		ldr	r3, [r7, #28]
+ 961 003e 1A68     		ldr	r2, [r3]
+ 962              		.loc 1 537 24
+ 963 0040 FB68     		ldr	r3, [r7, #12]
+ 964 0042 DB43     		mvns	r3, r3
+ 965              		.loc 1 537 10
+ 966 0044 1340     		ands	r3, r3, r2
+ 967 0046 BB60     		str	r3, [r7, #8]
+ 538:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr = regval;
+ 968              		.loc 1 538 12
+ 969 0048 FB69     		ldr	r3, [r7, #28]
+ 970 004a BA68     		ldr	r2, [r7, #8]
+ 971 004c 1A60     		str	r2, [r3]
+ 539:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 540:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* 2] Clear event mode */
+ 541:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->EMR1 + (EXTI_MODE_OFFSET * offset));
+ 972              		.loc 1 541 13
+ 973 004e 7B69     		ldr	r3, [r7, #20]
+ 974 0050 1A01     		lsls	r2, r3, #4
+ 975              		.loc 1 541 11
+ 976 0052 584B     		ldr	r3, .L47+4
+ 977 0054 1344     		add	r3, r3, r2
+ 978 0056 FB61     		str	r3, [r7, #28]
+ 542:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = (*regaddr & ~maskline);
+ 979              		.loc 1 542 13
+ 980 0058 FB69     		ldr	r3, [r7, #28]
+ 981 005a 1A68     		ldr	r2, [r3]
+ 982              		.loc 1 542 24
+ 983 005c FB68     		ldr	r3, [r7, #12]
+ 984 005e DB43     		mvns	r3, r3
+ 985              		.loc 1 542 10
+ 986 0060 1340     		ands	r3, r3, r2
+ 987 0062 BB60     		str	r3, [r7, #8]
+ 543:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr = regval;
+ 988              		.loc 1 543 12
+ 989 0064 FB69     		ldr	r3, [r7, #28]
+ 990 0066 BA68     		ldr	r2, [r7, #8]
+ 991 0068 1A60     		str	r2, [r3]
+ 544:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 545:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #if defined (DUAL_CORE)
+ 546:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* 1] Clear CM4 interrupt mode */
+ 547:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->C2IMR1 + (EXTI_MODE_OFFSET * offset));
+ 992              		.loc 1 547 13
+ 993 006a 7B69     		ldr	r3, [r7, #20]
+ 994 006c 1A01     		lsls	r2, r3, #4
+ 995              		.loc 1 547 11
+ 996 006e 524B     		ldr	r3, .L47+8
+ 997 0070 1344     		add	r3, r3, r2
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 28
+
+
+ 998 0072 FB61     		str	r3, [r7, #28]
+ 548:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = (*regaddr & ~maskline);
+ 999              		.loc 1 548 13
+ 1000 0074 FB69     		ldr	r3, [r7, #28]
+ 1001 0076 1A68     		ldr	r2, [r3]
+ 1002              		.loc 1 548 24
+ 1003 0078 FB68     		ldr	r3, [r7, #12]
+ 1004 007a DB43     		mvns	r3, r3
+ 1005              		.loc 1 548 10
+ 1006 007c 1340     		ands	r3, r3, r2
+ 1007 007e BB60     		str	r3, [r7, #8]
+ 549:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr = regval;
+ 1008              		.loc 1 549 12
+ 1009 0080 FB69     		ldr	r3, [r7, #28]
+ 1010 0082 BA68     		ldr	r2, [r7, #8]
+ 1011 0084 1A60     		str	r2, [r3]
+ 550:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 551:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* 2] Clear CM4 event mode */
+ 552:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->C2EMR1 + (EXTI_MODE_OFFSET * offset));
+ 1012              		.loc 1 552 13
+ 1013 0086 7B69     		ldr	r3, [r7, #20]
+ 1014 0088 1A01     		lsls	r2, r3, #4
+ 1015              		.loc 1 552 11
+ 1016 008a 4C4B     		ldr	r3, .L47+12
+ 1017 008c 1344     		add	r3, r3, r2
+ 1018 008e FB61     		str	r3, [r7, #28]
+ 553:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = (*regaddr & ~maskline);
+ 1019              		.loc 1 553 13
+ 1020 0090 FB69     		ldr	r3, [r7, #28]
+ 1021 0092 1A68     		ldr	r2, [r3]
+ 1022              		.loc 1 553 24
+ 1023 0094 FB68     		ldr	r3, [r7, #12]
+ 1024 0096 DB43     		mvns	r3, r3
+ 1025              		.loc 1 553 10
+ 1026 0098 1340     		ands	r3, r3, r2
+ 1027 009a BB60     		str	r3, [r7, #8]
+ 554:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr = regval;
+ 1028              		.loc 1 554 12
+ 1029 009c FB69     		ldr	r3, [r7, #28]
+ 1030 009e BA68     		ldr	r2, [r7, #8]
+ 1031 00a0 1A60     		str	r2, [r3]
+ 555:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #endif /* DUAL_CORE */
+ 556:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 557:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* 3] Clear triggers in case of configurable lines */
+ 558:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((hexti->Line & EXTI_CONFIG) != 0x00U)
+ 1032              		.loc 1 558 13
+ 1033 00a2 7B68     		ldr	r3, [r7, #4]
+ 1034 00a4 1B68     		ldr	r3, [r3]
+ 1035              		.loc 1 558 20
+ 1036 00a6 03F00073 		and	r3, r3, #33554432
+ 1037              		.loc 1 558 6
+ 1038 00aa 002B     		cmp	r3, #0
+ 1039 00ac 3FD0     		beq	.L43
+ 559:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 560:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->RTSR1 + (EXTI_CONFIG_OFFSET * offset));
+ 1040              		.loc 1 560 15
+ 1041 00ae 7B69     		ldr	r3, [r7, #20]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 29
+
+
+ 1042 00b0 5B01     		lsls	r3, r3, #5
+ 1043              		.loc 1 560 13
+ 1044 00b2 03F1B043 		add	r3, r3, #1476395008
+ 1045 00b6 FB61     		str	r3, [r7, #28]
+ 561:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval = (*regaddr & ~maskline);
+ 1046              		.loc 1 561 15
+ 1047 00b8 FB69     		ldr	r3, [r7, #28]
+ 1048 00ba 1A68     		ldr	r2, [r3]
+ 1049              		.loc 1 561 26
+ 1050 00bc FB68     		ldr	r3, [r7, #12]
+ 1051 00be DB43     		mvns	r3, r3
+ 1052              		.loc 1 561 12
+ 1053 00c0 1340     		ands	r3, r3, r2
+ 1054 00c2 BB60     		str	r3, [r7, #8]
+ 562:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     *regaddr = regval;
+ 1055              		.loc 1 562 14
+ 1056 00c4 FB69     		ldr	r3, [r7, #28]
+ 1057 00c6 BA68     		ldr	r2, [r7, #8]
+ 1058 00c8 1A60     		str	r2, [r3]
+ 563:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 564:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->FTSR1 + (EXTI_CONFIG_OFFSET * offset));
+ 1059              		.loc 1 564 15
+ 1060 00ca 7B69     		ldr	r3, [r7, #20]
+ 1061 00cc 5A01     		lsls	r2, r3, #5
+ 1062              		.loc 1 564 13
+ 1063 00ce 3C4B     		ldr	r3, .L47+16
+ 1064 00d0 1344     		add	r3, r3, r2
+ 1065 00d2 FB61     		str	r3, [r7, #28]
+ 565:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regval = (*regaddr & ~maskline);
+ 1066              		.loc 1 565 15
+ 1067 00d4 FB69     		ldr	r3, [r7, #28]
+ 1068 00d6 1A68     		ldr	r2, [r3]
+ 1069              		.loc 1 565 26
+ 1070 00d8 FB68     		ldr	r3, [r7, #12]
+ 1071 00da DB43     		mvns	r3, r3
+ 1072              		.loc 1 565 12
+ 1073 00dc 1340     		ands	r3, r3, r2
+ 1074 00de BB60     		str	r3, [r7, #8]
+ 566:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     *regaddr = regval;
+ 1075              		.loc 1 566 14
+ 1076 00e0 FB69     		ldr	r3, [r7, #28]
+ 1077 00e2 BA68     		ldr	r2, [r7, #8]
+ 1078 00e4 1A60     		str	r2, [r3]
+ 567:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 568:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Get Gpio port selection for gpio lines */
+ 569:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if ((hexti->Line & EXTI_GPIO) == EXTI_GPIO)
+ 1079              		.loc 1 569 15
+ 1080 00e6 7B68     		ldr	r3, [r7, #4]
+ 1081 00e8 1B68     		ldr	r3, [r3]
+ 1082              		.loc 1 569 22
+ 1083 00ea 03F0C063 		and	r3, r3, #100663296
+ 1084              		.loc 1 569 8
+ 1085 00ee B3F1C06F 		cmp	r3, #100663296
+ 1086 00f2 1CD1     		bne	.L43
+ 570:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 571:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       assert_param(IS_EXTI_GPIO_PIN(linepos));
+ 572:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 30
+
+
+ 573:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval = SYSCFG->EXTICR[(linepos >> 2U) & 0x03UL];
+ 1087              		.loc 1 573 22
+ 1088 00f4 334A     		ldr	r2, .L47+20
+ 1089              		.loc 1 573 40
+ 1090 00f6 3B69     		ldr	r3, [r7, #16]
+ 1091 00f8 9B08     		lsrs	r3, r3, #2
+ 1092              		.loc 1 573 47
+ 1093 00fa 03F00303 		and	r3, r3, #3
+ 1094              		.loc 1 573 14
+ 1095 00fe 0233     		adds	r3, r3, #2
+ 1096 0100 52F82330 		ldr	r3, [r2, r3, lsl #2]
+ 1097 0104 BB60     		str	r3, [r7, #8]
+ 574:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regval &= ~(SYSCFG_EXTICR1_EXTI0 << (SYSCFG_EXTICR1_EXTI1_Pos * (linepos & 0x03UL)));
+ 1098              		.loc 1 574 80
+ 1099 0106 3B69     		ldr	r3, [r7, #16]
+ 1100 0108 03F00303 		and	r3, r3, #3
+ 1101              		.loc 1 574 69
+ 1102 010c 9B00     		lsls	r3, r3, #2
+ 1103              		.loc 1 574 40
+ 1104 010e 0F22     		movs	r2, #15
+ 1105 0110 02FA03F3 		lsl	r3, r2, r3
+ 1106              		.loc 1 574 17
+ 1107 0114 DB43     		mvns	r3, r3
+ 1108              		.loc 1 574 14
+ 1109 0116 BA68     		ldr	r2, [r7, #8]
+ 1110 0118 1340     		ands	r3, r3, r2
+ 1111 011a BB60     		str	r3, [r7, #8]
+ 575:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       SYSCFG->EXTICR[(linepos >> 2U) & 0x03UL] = regval;
+ 1112              		.loc 1 575 13
+ 1113 011c 2949     		ldr	r1, .L47+20
+ 1114              		.loc 1 575 31
+ 1115 011e 3B69     		ldr	r3, [r7, #16]
+ 1116 0120 9B08     		lsrs	r3, r3, #2
+ 1117              		.loc 1 575 38
+ 1118 0122 03F00303 		and	r3, r3, #3
+ 1119              		.loc 1 575 48
+ 1120 0126 0233     		adds	r3, r3, #2
+ 1121 0128 BA68     		ldr	r2, [r7, #8]
+ 1122 012a 41F82320 		str	r2, [r1, r3, lsl #2]
+ 1123              	.L43:
+ 576:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 577:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 578:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 579:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* 4] Clear D3 Config lines */
+ 580:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if ((hexti->Line & EXTI_TARGET_MASK) == EXTI_TARGET_MSK_ALL)
+ 1124              		.loc 1 580 13
+ 1125 012e 7B68     		ldr	r3, [r7, #4]
+ 1126 0130 1B68     		ldr	r3, [r3]
+ 1127              		.loc 1 580 20
+ 1128 0132 03F4E003 		and	r3, r3, #7340032
+ 1129              		.loc 1 580 6
+ 1130 0136 B3F5E00F 		cmp	r3, #7340032
+ 1131 013a 31D1     		bne	.L44
+ 581:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 582:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->D3PMR1 + (EXTI_CONFIG_OFFSET * offset));
+ 1132              		.loc 1 582 15
+ 1133 013c 7B69     		ldr	r3, [r7, #20]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 31
+
+
+ 1134 013e 5A01     		lsls	r2, r3, #5
+ 1135              		.loc 1 582 13
+ 1136 0140 214B     		ldr	r3, .L47+24
+ 1137 0142 1344     		add	r3, r3, r2
+ 1138 0144 FB61     		str	r3, [r7, #28]
+ 583:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     *regaddr = (*regaddr & ~maskline);
+ 1139              		.loc 1 583 17
+ 1140 0146 FB69     		ldr	r3, [r7, #28]
+ 1141 0148 1A68     		ldr	r2, [r3]
+ 1142              		.loc 1 583 28
+ 1143 014a FB68     		ldr	r3, [r7, #12]
+ 1144 014c DB43     		mvns	r3, r3
+ 1145              		.loc 1 583 26
+ 1146 014e 1A40     		ands	r2, r2, r3
+ 1147              		.loc 1 583 14
+ 1148 0150 FB69     		ldr	r3, [r7, #28]
+ 1149 0152 1A60     		str	r2, [r3]
+ 584:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 585:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if(linepos < 16UL)
+ 1150              		.loc 1 585 7
+ 1151 0154 3B69     		ldr	r3, [r7, #16]
+ 1152 0156 0F2B     		cmp	r3, #15
+ 1153 0158 0AD8     		bhi	.L45
+ 586:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 587:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regaddr = (__IO uint32_t *)(&EXTI->D3PCR1L + (EXTI_CONFIG_OFFSET * offset));
+ 1154              		.loc 1 587 17
+ 1155 015a 7B69     		ldr	r3, [r7, #20]
+ 1156 015c 5A01     		lsls	r2, r3, #5
+ 1157              		.loc 1 587 15
+ 1158 015e 1B4B     		ldr	r3, .L47+28
+ 1159 0160 1344     		add	r3, r3, r2
+ 1160 0162 FB61     		str	r3, [r7, #28]
+ 588:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       pcrlinepos = 1UL << linepos;
+ 1161              		.loc 1 588 18
+ 1162 0164 0122     		movs	r2, #1
+ 1163 0166 3B69     		ldr	r3, [r7, #16]
+ 1164 0168 02FA03F3 		lsl	r3, r2, r3
+ 1165 016c BB61     		str	r3, [r7, #24]
+ 1166 016e 0AE0     		b	.L46
+ 1167              	.L45:
+ 589:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 590:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     else
+ 591:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 592:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       regaddr = (__IO uint32_t *)(&EXTI->D3PCR1H + (EXTI_CONFIG_OFFSET * offset));
+ 1168              		.loc 1 592 17
+ 1169 0170 7B69     		ldr	r3, [r7, #20]
+ 1170 0172 5A01     		lsls	r2, r3, #5
+ 1171              		.loc 1 592 15
+ 1172 0174 164B     		ldr	r3, .L47+32
+ 1173 0176 1344     		add	r3, r3, r2
+ 1174 0178 FB61     		str	r3, [r7, #28]
+ 593:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       pcrlinepos = 1UL << (linepos - 16UL);
+ 1175              		.loc 1 593 36
+ 1176 017a 3B69     		ldr	r3, [r7, #16]
+ 1177 017c 103B     		subs	r3, r3, #16
+ 1178              		.loc 1 593 18
+ 1179 017e 0122     		movs	r2, #1
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 32
+
+
+ 1180 0180 02FA03F3 		lsl	r3, r2, r3
+ 1181 0184 BB61     		str	r3, [r7, #24]
+ 1182              	.L46:
+ 594:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 595:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 596:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /*Clear D3 PendClear source */
+ 597:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     *regaddr &= (~(pcrlinepos * pcrlinepos * 3UL));
+ 1183              		.loc 1 597 5
+ 1184 0186 FB69     		ldr	r3, [r7, #28]
+ 1185 0188 1968     		ldr	r1, [r3]
+ 1186              		.loc 1 597 31
+ 1187 018a BB69     		ldr	r3, [r7, #24]
+ 1188 018c 03FB03F2 		mul	r2, r3, r3
+ 1189              		.loc 1 597 44
+ 1190 0190 1346     		mov	r3, r2
+ 1191 0192 5B00     		lsls	r3, r3, #1
+ 1192 0194 1344     		add	r3, r3, r2
+ 1193              		.loc 1 597 18
+ 1194 0196 DB43     		mvns	r3, r3
+ 1195              		.loc 1 597 14
+ 1196 0198 01EA0302 		and	r2, r1, r3
+ 1197 019c FB69     		ldr	r3, [r7, #28]
+ 1198 019e 1A60     		str	r2, [r3]
+ 1199              	.L44:
+ 598:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 599:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 600:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   return HAL_OK;
+ 1200              		.loc 1 600 10
+ 1201 01a0 0023     		movs	r3, #0
+ 1202              	.L42:
+ 601:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** }
+ 1203              		.loc 1 601 1
+ 1204 01a2 1846     		mov	r0, r3
+ 1205 01a4 2437     		adds	r7, r7, #36
+ 1206              	.LCFI15:
+ 1207              		.cfi_def_cfa_offset 4
+ 1208 01a6 BD46     		mov	sp, r7
+ 1209              	.LCFI16:
+ 1210              		.cfi_def_cfa_register 13
+ 1211              		@ sp needed
+ 1212 01a8 5DF8047B 		ldr	r7, [sp], #4
+ 1213              	.LCFI17:
+ 1214              		.cfi_restore 7
+ 1215              		.cfi_def_cfa_offset 0
+ 1216 01ac 7047     		bx	lr
+ 1217              	.L48:
+ 1218 01ae 00BF     		.align	2
+ 1219              	.L47:
+ 1220 01b0 80000058 		.word	1476395136
+ 1221 01b4 84000058 		.word	1476395140
+ 1222 01b8 C0000058 		.word	1476395200
+ 1223 01bc C4000058 		.word	1476395204
+ 1224 01c0 04000058 		.word	1476395012
+ 1225 01c4 00040058 		.word	1476396032
+ 1226 01c8 0C000058 		.word	1476395020
+ 1227 01cc 10000058 		.word	1476395024
+ 1228 01d0 14000058 		.word	1476395028
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 33
+
+
+ 1229              		.cfi_endproc
+ 1230              	.LFE146:
+ 1232              		.section	.text.HAL_EXTI_RegisterCallback,"ax",%progbits
+ 1233              		.align	1
+ 1234              		.global	HAL_EXTI_RegisterCallback
+ 1235              		.syntax unified
+ 1236              		.thumb
+ 1237              		.thumb_func
+ 1239              	HAL_EXTI_RegisterCallback:
+ 1240              	.LFB147:
+ 602:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 603:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 604:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 605:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief  Register callback for a dedicated Exti line.
+ 606:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 607:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  CallbackID User callback identifier.
+ 608:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *         This parameter can be one of @arg @ref EXTI_CallbackIDTypeDef values.
+ 609:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  pPendingCbfn function pointer to be stored as callback.
+ 610:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @retval HAL Status.
+ 611:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 612:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_RegisterCallback(EXTI_HandleTypeDef *hexti, EXTI_CallbackIDTypeDef Callb
+ 613:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** {
+ 1241              		.loc 1 613 1
+ 1242              		.cfi_startproc
+ 1243              		@ args = 0, pretend = 0, frame = 24
+ 1244              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1245              		@ link register save eliminated.
+ 1246 0000 80B4     		push	{r7}
+ 1247              	.LCFI18:
+ 1248              		.cfi_def_cfa_offset 4
+ 1249              		.cfi_offset 7, -4
+ 1250 0002 87B0     		sub	sp, sp, #28
+ 1251              	.LCFI19:
+ 1252              		.cfi_def_cfa_offset 32
+ 1253 0004 00AF     		add	r7, sp, #0
+ 1254              	.LCFI20:
+ 1255              		.cfi_def_cfa_register 7
+ 1256 0006 F860     		str	r0, [r7, #12]
+ 1257 0008 0B46     		mov	r3, r1
+ 1258 000a 7A60     		str	r2, [r7, #4]
+ 1259 000c FB72     		strb	r3, [r7, #11]
+ 614:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   HAL_StatusTypeDef status = HAL_OK;
+ 1260              		.loc 1 614 21
+ 1261 000e 0023     		movs	r3, #0
+ 1262 0010 FB75     		strb	r3, [r7, #23]
+ 615:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 616:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check null pointer */
+ 617:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if (hexti == NULL)
+ 1263              		.loc 1 617 6
+ 1264 0012 FB68     		ldr	r3, [r7, #12]
+ 1265 0014 002B     		cmp	r3, #0
+ 1266 0016 01D1     		bne	.L50
+ 618:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 619:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     return HAL_ERROR;
+ 1267              		.loc 1 619 12
+ 1268 0018 0123     		movs	r3, #1
+ 1269 001a 0AE0     		b	.L51
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 34
+
+
+ 1270              	.L50:
+ 620:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 621:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 622:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   switch (CallbackID)
+ 1271              		.loc 1 622 3
+ 1272 001c FB7A     		ldrb	r3, [r7, #11]	@ zero_extendqisi2
+ 1273 001e 002B     		cmp	r3, #0
+ 1274 0020 03D1     		bne	.L52
+ 623:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 624:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     case  HAL_EXTI_COMMON_CB_ID:
+ 625:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       hexti->PendingCallback = pPendingCbfn;
+ 1275              		.loc 1 625 30
+ 1276 0022 FB68     		ldr	r3, [r7, #12]
+ 1277 0024 7A68     		ldr	r2, [r7, #4]
+ 1278 0026 5A60     		str	r2, [r3, #4]
+ 626:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       break;
+ 1279              		.loc 1 626 7
+ 1280 0028 02E0     		b	.L53
+ 1281              	.L52:
+ 627:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 628:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     default:
+ 629:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       status = HAL_ERROR;
+ 1282              		.loc 1 629 14
+ 1283 002a 0123     		movs	r3, #1
+ 1284 002c FB75     		strb	r3, [r7, #23]
+ 630:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       break;
+ 1285              		.loc 1 630 7
+ 1286 002e 00BF     		nop
+ 1287              	.L53:
+ 631:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 632:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 633:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   return status;
+ 1288              		.loc 1 633 10
+ 1289 0030 FB7D     		ldrb	r3, [r7, #23]	@ zero_extendqisi2
+ 1290              	.L51:
+ 634:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** }
+ 1291              		.loc 1 634 1
+ 1292 0032 1846     		mov	r0, r3
+ 1293 0034 1C37     		adds	r7, r7, #28
+ 1294              	.LCFI21:
+ 1295              		.cfi_def_cfa_offset 4
+ 1296 0036 BD46     		mov	sp, r7
+ 1297              	.LCFI22:
+ 1298              		.cfi_def_cfa_register 13
+ 1299              		@ sp needed
+ 1300 0038 5DF8047B 		ldr	r7, [sp], #4
+ 1301              	.LCFI23:
+ 1302              		.cfi_restore 7
+ 1303              		.cfi_def_cfa_offset 0
+ 1304 003c 7047     		bx	lr
+ 1305              		.cfi_endproc
+ 1306              	.LFE147:
+ 1308              		.section	.text.HAL_EXTI_GetHandle,"ax",%progbits
+ 1309              		.align	1
+ 1310              		.global	HAL_EXTI_GetHandle
+ 1311              		.syntax unified
+ 1312              		.thumb
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 35
+
+
+ 1313              		.thumb_func
+ 1315              	HAL_EXTI_GetHandle:
+ 1316              	.LFB148:
+ 635:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 636:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 637:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 638:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief  Store line number as handle private field.
+ 639:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 640:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  ExtiLine Exti line number.
+ 641:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *         This parameter can be from 0 to @ref EXTI_LINE_NB.
+ 642:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @retval HAL Status.
+ 643:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 644:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** HAL_StatusTypeDef HAL_EXTI_GetHandle(EXTI_HandleTypeDef *hexti, uint32_t ExtiLine)
+ 645:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** {
+ 1317              		.loc 1 645 1
+ 1318              		.cfi_startproc
+ 1319              		@ args = 0, pretend = 0, frame = 8
+ 1320              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1321              		@ link register save eliminated.
+ 1322 0000 80B4     		push	{r7}
+ 1323              	.LCFI24:
+ 1324              		.cfi_def_cfa_offset 4
+ 1325              		.cfi_offset 7, -4
+ 1326 0002 83B0     		sub	sp, sp, #12
+ 1327              	.LCFI25:
+ 1328              		.cfi_def_cfa_offset 16
+ 1329 0004 00AF     		add	r7, sp, #0
+ 1330              	.LCFI26:
+ 1331              		.cfi_def_cfa_register 7
+ 1332 0006 7860     		str	r0, [r7, #4]
+ 1333 0008 3960     		str	r1, [r7]
+ 646:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check the parameters */
+ 647:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(ExtiLine));
+ 648:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 649:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check null pointer */
+ 650:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if (hexti == NULL)
+ 1334              		.loc 1 650 6
+ 1335 000a 7B68     		ldr	r3, [r7, #4]
+ 1336 000c 002B     		cmp	r3, #0
+ 1337 000e 01D1     		bne	.L55
+ 651:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 652:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     return HAL_ERROR;
+ 1338              		.loc 1 652 12
+ 1339 0010 0123     		movs	r3, #1
+ 1340 0012 03E0     		b	.L56
+ 1341              	.L55:
+ 653:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 654:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   else
+ 655:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 656:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Store line number as handle private field */
+ 657:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     hexti->Line = ExtiLine;
+ 1342              		.loc 1 657 17
+ 1343 0014 7B68     		ldr	r3, [r7, #4]
+ 1344 0016 3A68     		ldr	r2, [r7]
+ 1345 0018 1A60     		str	r2, [r3]
+ 658:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 659:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     return HAL_OK;
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 36
+
+
+ 1346              		.loc 1 659 12
+ 1347 001a 0023     		movs	r3, #0
+ 1348              	.L56:
+ 660:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 661:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** }
+ 1349              		.loc 1 661 1
+ 1350 001c 1846     		mov	r0, r3
+ 1351 001e 0C37     		adds	r7, r7, #12
+ 1352              	.LCFI27:
+ 1353              		.cfi_def_cfa_offset 4
+ 1354 0020 BD46     		mov	sp, r7
+ 1355              	.LCFI28:
+ 1356              		.cfi_def_cfa_register 13
+ 1357              		@ sp needed
+ 1358 0022 5DF8047B 		ldr	r7, [sp], #4
+ 1359              	.LCFI29:
+ 1360              		.cfi_restore 7
+ 1361              		.cfi_def_cfa_offset 0
+ 1362 0026 7047     		bx	lr
+ 1363              		.cfi_endproc
+ 1364              	.LFE148:
+ 1366              		.section	.text.HAL_EXTI_IRQHandler,"ax",%progbits
+ 1367              		.align	1
+ 1368              		.global	HAL_EXTI_IRQHandler
+ 1369              		.syntax unified
+ 1370              		.thumb
+ 1371              		.thumb_func
+ 1373              	HAL_EXTI_IRQHandler:
+ 1374              	.LFB149:
+ 662:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 663:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 664:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 665:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @}
+ 666:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 667:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 668:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /** @addtogroup EXTI_Exported_Functions_Group2
+ 669:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****  *  @brief EXTI IO functions.
+ 670:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****  *
+ 671:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** @verbatim
+ 672:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****  ===============================================================================
+ 673:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****                        ##### IO operation functions #####
+ 674:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****  ===============================================================================
+ 675:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 676:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** @endverbatim
+ 677:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @{
+ 678:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 679:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 680:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 681:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief  Handle EXTI interrupt request.
+ 682:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 683:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @retval none.
+ 684:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 685:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** void HAL_EXTI_IRQHandler(EXTI_HandleTypeDef *hexti)
+ 686:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** {
+ 1375              		.loc 1 686 1
+ 1376              		.cfi_startproc
+ 1377              		@ args = 0, pretend = 0, frame = 24
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 37
+
+
+ 1378              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1379 0000 80B5     		push	{r7, lr}
+ 1380              	.LCFI30:
+ 1381              		.cfi_def_cfa_offset 8
+ 1382              		.cfi_offset 7, -8
+ 1383              		.cfi_offset 14, -4
+ 1384 0002 86B0     		sub	sp, sp, #24
+ 1385              	.LCFI31:
+ 1386              		.cfi_def_cfa_offset 32
+ 1387 0004 00AF     		add	r7, sp, #0
+ 1388              	.LCFI32:
+ 1389              		.cfi_def_cfa_register 7
+ 1390 0006 7860     		str	r0, [r7, #4]
+ 687:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   __IO uint32_t *regaddr;
+ 688:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t regval;
+ 689:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t maskline;
+ 690:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t offset;
+ 691:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 692:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Compute line register offset and line mask */
+ 693:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   offset = ((hexti->Line & EXTI_REG_MASK) >> EXTI_REG_SHIFT);
+ 1391              		.loc 1 693 19
+ 1392 0008 7B68     		ldr	r3, [r7, #4]
+ 1393 000a 1B68     		ldr	r3, [r3]
+ 1394              		.loc 1 693 43
+ 1395 000c 1B0C     		lsrs	r3, r3, #16
+ 1396              		.loc 1 693 10
+ 1397 000e 03F00303 		and	r3, r3, #3
+ 1398 0012 3B61     		str	r3, [r7, #16]
+ 694:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   maskline = (1UL << (hexti->Line & EXTI_PIN_MASK));
+ 1399              		.loc 1 694 28
+ 1400 0014 7B68     		ldr	r3, [r7, #4]
+ 1401 0016 1B68     		ldr	r3, [r3]
+ 1402              		.loc 1 694 35
+ 1403 0018 03F01F03 		and	r3, r3, #31
+ 1404              		.loc 1 694 12
+ 1405 001c 0122     		movs	r2, #1
+ 1406 001e 02FA03F3 		lsl	r3, r2, r3
+ 1407 0022 FB60     		str	r3, [r7, #12]
+ 695:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 696:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #if defined(DUAL_CORE)
+ 697:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if (HAL_GetCurrentCPUID() == CM7_CPUID)
+ 1408              		.loc 1 697 7
+ 1409 0024 FFF7FEFF 		bl	HAL_GetCurrentCPUID
+ 1410 0028 0346     		mov	r3, r0
+ 1411              		.loc 1 697 6 discriminator 1
+ 1412 002a 032B     		cmp	r3, #3
+ 1413 002c 05D1     		bne	.L58
+ 698:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 699:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Get pending register address */
+ 700:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->PR1 + (EXTI_MODE_OFFSET * offset));
+ 1414              		.loc 1 700 15
+ 1415 002e 3B69     		ldr	r3, [r7, #16]
+ 1416 0030 1A01     		lsls	r2, r3, #4
+ 1417              		.loc 1 700 13
+ 1418 0032 0F4B     		ldr	r3, .L62
+ 1419 0034 1344     		add	r3, r3, r2
+ 1420 0036 7B61     		str	r3, [r7, #20]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 38
+
+
+ 1421 0038 04E0     		b	.L59
+ 1422              	.L58:
+ 701:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 702:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   else /* Cortex-M4*/
+ 703:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 704:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Get pending register address */
+ 705:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->C2PR1 + (EXTI_MODE_OFFSET * offset));
+ 1423              		.loc 1 705 15
+ 1424 003a 3B69     		ldr	r3, [r7, #16]
+ 1425 003c 1A01     		lsls	r2, r3, #4
+ 1426              		.loc 1 705 13
+ 1427 003e 0D4B     		ldr	r3, .L62+4
+ 1428 0040 1344     		add	r3, r3, r2
+ 1429 0042 7B61     		str	r3, [r7, #20]
+ 1430              	.L59:
+ 706:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 707:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #else
+ 708:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->PR1 + (EXTI_MODE_OFFSET * offset));
+ 709:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #endif /* DUAL_CORE */
+ 710:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 711:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Get pending bit  */
+ 712:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = (*regaddr & maskline);
+ 1431              		.loc 1 712 13
+ 1432 0044 7B69     		ldr	r3, [r7, #20]
+ 1433 0046 1B68     		ldr	r3, [r3]
+ 1434              		.loc 1 712 10
+ 1435 0048 FA68     		ldr	r2, [r7, #12]
+ 1436 004a 1340     		ands	r3, r3, r2
+ 1437 004c BB60     		str	r3, [r7, #8]
+ 713:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 714:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if (regval != 0x00U)
+ 1438              		.loc 1 714 6
+ 1439 004e BB68     		ldr	r3, [r7, #8]
+ 1440 0050 002B     		cmp	r3, #0
+ 1441 0052 09D0     		beq	.L61
+ 715:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 716:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Clear pending bit */
+ 717:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     *regaddr = maskline;
+ 1442              		.loc 1 717 14
+ 1443 0054 7B69     		ldr	r3, [r7, #20]
+ 1444 0056 FA68     		ldr	r2, [r7, #12]
+ 1445 0058 1A60     		str	r2, [r3]
+ 718:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 719:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Call callback */
+ 720:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     if (hexti->PendingCallback != NULL)
+ 1446              		.loc 1 720 14
+ 1447 005a 7B68     		ldr	r3, [r7, #4]
+ 1448 005c 5B68     		ldr	r3, [r3, #4]
+ 1449              		.loc 1 720 8
+ 1450 005e 002B     		cmp	r3, #0
+ 1451 0060 02D0     		beq	.L61
+ 721:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     {
+ 722:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****       hexti->PendingCallback();
+ 1452              		.loc 1 722 12
+ 1453 0062 7B68     		ldr	r3, [r7, #4]
+ 1454 0064 5B68     		ldr	r3, [r3, #4]
+ 1455              		.loc 1 722 7
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 39
+
+
+ 1456 0066 9847     		blx	r3
+ 1457              	.LVL0:
+ 1458              	.L61:
+ 723:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     }
+ 724:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 725:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** }
+ 1459              		.loc 1 725 1
+ 1460 0068 00BF     		nop
+ 1461 006a 1837     		adds	r7, r7, #24
+ 1462              	.LCFI33:
+ 1463              		.cfi_def_cfa_offset 8
+ 1464 006c BD46     		mov	sp, r7
+ 1465              	.LCFI34:
+ 1466              		.cfi_def_cfa_register 13
+ 1467              		@ sp needed
+ 1468 006e 80BD     		pop	{r7, pc}
+ 1469              	.L63:
+ 1470              		.align	2
+ 1471              	.L62:
+ 1472 0070 88000058 		.word	1476395144
+ 1473 0074 C8000058 		.word	1476395208
+ 1474              		.cfi_endproc
+ 1475              	.LFE149:
+ 1477              		.section	.text.HAL_EXTI_GetPending,"ax",%progbits
+ 1478              		.align	1
+ 1479              		.global	HAL_EXTI_GetPending
+ 1480              		.syntax unified
+ 1481              		.thumb
+ 1482              		.thumb_func
+ 1484              	HAL_EXTI_GetPending:
+ 1485              	.LFB150:
+ 726:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 727:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 728:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 729:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief  Get interrupt pending bit of a dedicated line.
+ 730:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 731:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  Edge Specify which pending edge as to be checked.
+ 732:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *         This parameter can be one of the following values:
+ 733:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *           @arg @ref EXTI_TRIGGER_RISING_FALLING
+ 734:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *         This parameter is kept for compatibility with other series.
+ 735:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @retval 1 if interrupt is pending else 0.
+ 736:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 737:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** uint32_t HAL_EXTI_GetPending(EXTI_HandleTypeDef *hexti, uint32_t Edge)
+ 738:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** {
+ 1486              		.loc 1 738 1
+ 1487              		.cfi_startproc
+ 1488              		@ args = 0, pretend = 0, frame = 32
+ 1489              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1490 0000 80B5     		push	{r7, lr}
+ 1491              	.LCFI35:
+ 1492              		.cfi_def_cfa_offset 8
+ 1493              		.cfi_offset 7, -8
+ 1494              		.cfi_offset 14, -4
+ 1495 0002 88B0     		sub	sp, sp, #32
+ 1496              	.LCFI36:
+ 1497              		.cfi_def_cfa_offset 40
+ 1498 0004 00AF     		add	r7, sp, #0
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 40
+
+
+ 1499              	.LCFI37:
+ 1500              		.cfi_def_cfa_register 7
+ 1501 0006 7860     		str	r0, [r7, #4]
+ 1502 0008 3960     		str	r1, [r7]
+ 739:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   __IO uint32_t *regaddr;
+ 740:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t regval;
+ 741:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t linepos;
+ 742:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t maskline;
+ 743:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t offset;
+ 744:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 745:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Prevent unused argument(s) compilation warning */
+ 746:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   UNUSED(Edge);
+ 747:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 748:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check parameters */
+ 749:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 750:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_CONFIG_LINE(hexti->Line));
+ 751:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_PENDING_EDGE(Edge));
+ 752:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 753:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* compute line register offset and line mask */
+ 754:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   offset = ((hexti->Line & EXTI_REG_MASK) >> EXTI_REG_SHIFT);
+ 1503              		.loc 1 754 19
+ 1504 000a 7B68     		ldr	r3, [r7, #4]
+ 1505 000c 1B68     		ldr	r3, [r3]
+ 1506              		.loc 1 754 43
+ 1507 000e 1B0C     		lsrs	r3, r3, #16
+ 1508              		.loc 1 754 10
+ 1509 0010 03F00303 		and	r3, r3, #3
+ 1510 0014 BB61     		str	r3, [r7, #24]
+ 755:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   linepos = (hexti->Line & EXTI_PIN_MASK);
+ 1511              		.loc 1 755 19
+ 1512 0016 7B68     		ldr	r3, [r7, #4]
+ 1513 0018 1B68     		ldr	r3, [r3]
+ 1514              		.loc 1 755 11
+ 1515 001a 03F01F03 		and	r3, r3, #31
+ 1516 001e 7B61     		str	r3, [r7, #20]
+ 756:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   maskline = (1UL << linepos);
+ 1517              		.loc 1 756 12
+ 1518 0020 0122     		movs	r2, #1
+ 1519 0022 7B69     		ldr	r3, [r7, #20]
+ 1520 0024 02FA03F3 		lsl	r3, r2, r3
+ 1521 0028 3B61     		str	r3, [r7, #16]
+ 757:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 758:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #if defined(DUAL_CORE)
+ 759:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if (HAL_GetCurrentCPUID() == CM7_CPUID)
+ 1522              		.loc 1 759 7
+ 1523 002a FFF7FEFF 		bl	HAL_GetCurrentCPUID
+ 1524 002e 0346     		mov	r3, r0
+ 1525              		.loc 1 759 6 discriminator 1
+ 1526 0030 032B     		cmp	r3, #3
+ 1527 0032 05D1     		bne	.L65
+ 760:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 761:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Get pending register address */
+ 762:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->PR1 + (EXTI_MODE_OFFSET * offset));
+ 1528              		.loc 1 762 15
+ 1529 0034 BB69     		ldr	r3, [r7, #24]
+ 1530 0036 1A01     		lsls	r2, r3, #4
+ 1531              		.loc 1 762 13
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 41
+
+
+ 1532 0038 0A4B     		ldr	r3, .L68
+ 1533 003a 1344     		add	r3, r3, r2
+ 1534 003c FB61     		str	r3, [r7, #28]
+ 1535 003e 04E0     		b	.L66
+ 1536              	.L65:
+ 763:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 764:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   else /* Cortex-M4 */
+ 765:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 766:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Get pending register address */
+ 767:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->C2PR1 + (EXTI_MODE_OFFSET * offset));
+ 1537              		.loc 1 767 15
+ 1538 0040 BB69     		ldr	r3, [r7, #24]
+ 1539 0042 1A01     		lsls	r2, r3, #4
+ 1540              		.loc 1 767 13
+ 1541 0044 084B     		ldr	r3, .L68+4
+ 1542 0046 1344     		add	r3, r3, r2
+ 1543 0048 FB61     		str	r3, [r7, #28]
+ 1544              	.L66:
+ 768:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 769:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #else
+ 770:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->PR1 + (EXTI_MODE_OFFSET * offset));
+ 771:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #endif /* DUAL_CORE */
+ 772:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 773:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* return 1 if bit is set else 0 */
+ 774:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regval = ((*regaddr & maskline) >> linepos);
+ 1545              		.loc 1 774 14
+ 1546 004a FB69     		ldr	r3, [r7, #28]
+ 1547 004c 1A68     		ldr	r2, [r3]
+ 1548              		.loc 1 774 23
+ 1549 004e 3B69     		ldr	r3, [r7, #16]
+ 1550 0050 1A40     		ands	r2, r2, r3
+ 1551              		.loc 1 774 10
+ 1552 0052 7B69     		ldr	r3, [r7, #20]
+ 1553 0054 22FA03F3 		lsr	r3, r2, r3
+ 1554 0058 FB60     		str	r3, [r7, #12]
+ 775:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   return regval;
+ 1555              		.loc 1 775 10
+ 1556 005a FB68     		ldr	r3, [r7, #12]
+ 776:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** }
+ 1557              		.loc 1 776 1
+ 1558 005c 1846     		mov	r0, r3
+ 1559 005e 2037     		adds	r7, r7, #32
+ 1560              	.LCFI38:
+ 1561              		.cfi_def_cfa_offset 8
+ 1562 0060 BD46     		mov	sp, r7
+ 1563              	.LCFI39:
+ 1564              		.cfi_def_cfa_register 13
+ 1565              		@ sp needed
+ 1566 0062 80BD     		pop	{r7, pc}
+ 1567              	.L69:
+ 1568              		.align	2
+ 1569              	.L68:
+ 1570 0064 88000058 		.word	1476395144
+ 1571 0068 C8000058 		.word	1476395208
+ 1572              		.cfi_endproc
+ 1573              	.LFE150:
+ 1575              		.section	.text.HAL_EXTI_ClearPending,"ax",%progbits
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 42
+
+
+ 1576              		.align	1
+ 1577              		.global	HAL_EXTI_ClearPending
+ 1578              		.syntax unified
+ 1579              		.thumb
+ 1580              		.thumb_func
+ 1582              	HAL_EXTI_ClearPending:
+ 1583              	.LFB151:
+ 777:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 778:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 779:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 780:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief  Clear interrupt pending bit of a dedicated line.
+ 781:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 782:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  Edge Specify which pending edge as to be clear.
+ 783:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *         This parameter can be one of the following values:
+ 784:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *           @arg @ref EXTI_TRIGGER_RISING_FALLING
+ 785:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *         This parameter is kept for compatibility with other series.
+ 786:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @retval None.
+ 787:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 788:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** void HAL_EXTI_ClearPending(EXTI_HandleTypeDef *hexti, uint32_t Edge)
+ 789:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** {
+ 1584              		.loc 1 789 1
+ 1585              		.cfi_startproc
+ 1586              		@ args = 0, pretend = 0, frame = 24
+ 1587              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1588 0000 80B5     		push	{r7, lr}
+ 1589              	.LCFI40:
+ 1590              		.cfi_def_cfa_offset 8
+ 1591              		.cfi_offset 7, -8
+ 1592              		.cfi_offset 14, -4
+ 1593 0002 86B0     		sub	sp, sp, #24
+ 1594              	.LCFI41:
+ 1595              		.cfi_def_cfa_offset 32
+ 1596 0004 00AF     		add	r7, sp, #0
+ 1597              	.LCFI42:
+ 1598              		.cfi_def_cfa_register 7
+ 1599 0006 7860     		str	r0, [r7, #4]
+ 1600 0008 3960     		str	r1, [r7]
+ 790:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   __IO uint32_t *regaddr;
+ 791:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t maskline;
+ 792:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t offset;
+ 793:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 794:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Prevent unused argument(s) compilation warning */
+ 795:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   UNUSED(Edge);
+ 796:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 797:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check parameters */
+ 798:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 799:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_CONFIG_LINE(hexti->Line));
+ 800:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_PENDING_EDGE(Edge));
+ 801:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 802:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* compute line register offset and line mask */
+ 803:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   offset = ((hexti->Line & EXTI_REG_MASK) >> EXTI_REG_SHIFT);
+ 1601              		.loc 1 803 19
+ 1602 000a 7B68     		ldr	r3, [r7, #4]
+ 1603 000c 1B68     		ldr	r3, [r3]
+ 1604              		.loc 1 803 43
+ 1605 000e 1B0C     		lsrs	r3, r3, #16
+ 1606              		.loc 1 803 10
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 43
+
+
+ 1607 0010 03F00303 		and	r3, r3, #3
+ 1608 0014 3B61     		str	r3, [r7, #16]
+ 804:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   maskline = (1UL << (hexti->Line & EXTI_PIN_MASK));
+ 1609              		.loc 1 804 28
+ 1610 0016 7B68     		ldr	r3, [r7, #4]
+ 1611 0018 1B68     		ldr	r3, [r3]
+ 1612              		.loc 1 804 35
+ 1613 001a 03F01F03 		and	r3, r3, #31
+ 1614              		.loc 1 804 12
+ 1615 001e 0122     		movs	r2, #1
+ 1616 0020 02FA03F3 		lsl	r3, r2, r3
+ 1617 0024 FB60     		str	r3, [r7, #12]
+ 805:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 806:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #if defined(DUAL_CORE)
+ 807:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   if (HAL_GetCurrentCPUID() == CM7_CPUID)
+ 1618              		.loc 1 807 7
+ 1619 0026 FFF7FEFF 		bl	HAL_GetCurrentCPUID
+ 1620 002a 0346     		mov	r3, r0
+ 1621              		.loc 1 807 6 discriminator 1
+ 1622 002c 032B     		cmp	r3, #3
+ 1623 002e 05D1     		bne	.L71
+ 808:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 809:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Get pending register address */
+ 810:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->PR1 + (EXTI_MODE_OFFSET * offset));
+ 1624              		.loc 1 810 15
+ 1625 0030 3B69     		ldr	r3, [r7, #16]
+ 1626 0032 1A01     		lsls	r2, r3, #4
+ 1627              		.loc 1 810 13
+ 1628 0034 074B     		ldr	r3, .L73
+ 1629 0036 1344     		add	r3, r3, r2
+ 1630 0038 7B61     		str	r3, [r7, #20]
+ 1631 003a 04E0     		b	.L72
+ 1632              	.L71:
+ 811:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 812:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   else /* Cortex-M4 */
+ 813:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   {
+ 814:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     /* Get pending register address */
+ 815:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****     regaddr = (__IO uint32_t *)(&EXTI->C2PR1 + (EXTI_MODE_OFFSET * offset));
+ 1633              		.loc 1 815 15
+ 1634 003c 3B69     		ldr	r3, [r7, #16]
+ 1635 003e 1A01     		lsls	r2, r3, #4
+ 1636              		.loc 1 815 13
+ 1637 0040 054B     		ldr	r3, .L73+4
+ 1638 0042 1344     		add	r3, r3, r2
+ 1639 0044 7B61     		str	r3, [r7, #20]
+ 1640              	.L72:
+ 816:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   }
+ 817:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #else
+ 818:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->PR1 + (EXTI_MODE_OFFSET * offset));
+ 819:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** #endif /* DUAL_CORE */
+ 820:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 821:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Clear Pending bit */
+ 822:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr =  maskline;
+ 1641              		.loc 1 822 12
+ 1642 0046 7B69     		ldr	r3, [r7, #20]
+ 1643 0048 FA68     		ldr	r2, [r7, #12]
+ 1644 004a 1A60     		str	r2, [r3]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 44
+
+
+ 823:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** }
+ 1645              		.loc 1 823 1
+ 1646 004c 00BF     		nop
+ 1647 004e 1837     		adds	r7, r7, #24
+ 1648              	.LCFI43:
+ 1649              		.cfi_def_cfa_offset 8
+ 1650 0050 BD46     		mov	sp, r7
+ 1651              	.LCFI44:
+ 1652              		.cfi_def_cfa_register 13
+ 1653              		@ sp needed
+ 1654 0052 80BD     		pop	{r7, pc}
+ 1655              	.L74:
+ 1656              		.align	2
+ 1657              	.L73:
+ 1658 0054 88000058 		.word	1476395144
+ 1659 0058 C8000058 		.word	1476395208
+ 1660              		.cfi_endproc
+ 1661              	.LFE151:
+ 1663              		.section	.text.HAL_EXTI_GenerateSWI,"ax",%progbits
+ 1664              		.align	1
+ 1665              		.global	HAL_EXTI_GenerateSWI
+ 1666              		.syntax unified
+ 1667              		.thumb
+ 1668              		.thumb_func
+ 1670              	HAL_EXTI_GenerateSWI:
+ 1671              	.LFB152:
+ 824:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 825:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** /**
+ 826:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @brief  Generate a software interrupt for a dedicated line.
+ 827:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @param  hexti Exti handle.
+ 828:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   * @retval None.
+ 829:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   */
+ 830:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** void HAL_EXTI_GenerateSWI(EXTI_HandleTypeDef *hexti)
+ 831:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** {
+ 1672              		.loc 1 831 1
+ 1673              		.cfi_startproc
+ 1674              		@ args = 0, pretend = 0, frame = 24
+ 1675              		@ frame_needed = 1, uses_anonymous_args = 0
+ 1676              		@ link register save eliminated.
+ 1677 0000 80B4     		push	{r7}
+ 1678              	.LCFI45:
+ 1679              		.cfi_def_cfa_offset 4
+ 1680              		.cfi_offset 7, -4
+ 1681 0002 87B0     		sub	sp, sp, #28
+ 1682              	.LCFI46:
+ 1683              		.cfi_def_cfa_offset 32
+ 1684 0004 00AF     		add	r7, sp, #0
+ 1685              	.LCFI47:
+ 1686              		.cfi_def_cfa_register 7
+ 1687 0006 7860     		str	r0, [r7, #4]
+ 832:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   __IO uint32_t *regaddr;
+ 833:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t maskline;
+ 834:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   uint32_t offset;
+ 835:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 836:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* Check parameters */
+ 837:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_LINE(hexti->Line));
+ 838:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   assert_param(IS_EXTI_CONFIG_LINE(hexti->Line));
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 45
+
+
+ 839:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 840:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   /* compute line register offset and line mask */
+ 841:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   offset = ((hexti->Line & EXTI_REG_MASK) >> EXTI_REG_SHIFT);
+ 1688              		.loc 1 841 19
+ 1689 0008 7B68     		ldr	r3, [r7, #4]
+ 1690 000a 1B68     		ldr	r3, [r3]
+ 1691              		.loc 1 841 43
+ 1692 000c 1B0C     		lsrs	r3, r3, #16
+ 1693              		.loc 1 841 10
+ 1694 000e 03F00303 		and	r3, r3, #3
+ 1695 0012 7B61     		str	r3, [r7, #20]
+ 842:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   maskline = (1UL << (hexti->Line & EXTI_PIN_MASK));
+ 1696              		.loc 1 842 28
+ 1697 0014 7B68     		ldr	r3, [r7, #4]
+ 1698 0016 1B68     		ldr	r3, [r3]
+ 1699              		.loc 1 842 35
+ 1700 0018 03F01F03 		and	r3, r3, #31
+ 1701              		.loc 1 842 12
+ 1702 001c 0122     		movs	r2, #1
+ 1703 001e 02FA03F3 		lsl	r3, r2, r3
+ 1704 0022 3B61     		str	r3, [r7, #16]
+ 843:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** 
+ 844:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   regaddr = (__IO uint32_t *)(&EXTI->SWIER1 + (EXTI_CONFIG_OFFSET * offset));
+ 1705              		.loc 1 844 13
+ 1706 0024 7B69     		ldr	r3, [r7, #20]
+ 1707 0026 5A01     		lsls	r2, r3, #5
+ 1708              		.loc 1 844 11
+ 1709 0028 054B     		ldr	r3, .L76
+ 1710 002a 1344     		add	r3, r3, r2
+ 1711 002c FB60     		str	r3, [r7, #12]
+ 845:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c ****   *regaddr = maskline;
+ 1712              		.loc 1 845 12
+ 1713 002e FB68     		ldr	r3, [r7, #12]
+ 1714 0030 3A69     		ldr	r2, [r7, #16]
+ 1715 0032 1A60     		str	r2, [r3]
+ 846:../../Drivers/STM32H7xx_HAL_Driver/Src/stm32h7xx_hal_exti.c **** }
+ 1716              		.loc 1 846 1
+ 1717 0034 00BF     		nop
+ 1718 0036 1C37     		adds	r7, r7, #28
+ 1719              	.LCFI48:
+ 1720              		.cfi_def_cfa_offset 4
+ 1721 0038 BD46     		mov	sp, r7
+ 1722              	.LCFI49:
+ 1723              		.cfi_def_cfa_register 13
+ 1724              		@ sp needed
+ 1725 003a 5DF8047B 		ldr	r7, [sp], #4
+ 1726              	.LCFI50:
+ 1727              		.cfi_restore 7
+ 1728              		.cfi_def_cfa_offset 0
+ 1729 003e 7047     		bx	lr
+ 1730              	.L77:
+ 1731              		.align	2
+ 1732              	.L76:
+ 1733 0040 08000058 		.word	1476395016
+ 1734              		.cfi_endproc
+ 1735              	.LFE152:
+ 1737              		.text
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 46
+
+
+ 1738              	.Letext0:
+ 1739              		.file 2 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 1740              		.file 3 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 1741              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h757xx.h"
+ 1742              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 1743              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_exti.h"
+ 1744              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 47
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32h7xx_hal_exti.c
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:20     .text.HAL_EXTI_SetConfigLine:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:26     .text.HAL_EXTI_SetConfigLine:00000000 HAL_EXTI_SetConfigLine
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:509    .text.HAL_EXTI_SetConfigLine:000002a8 $d
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:522    .text.HAL_EXTI_GetConfigLine:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:528    .text.HAL_EXTI_GetConfigLine:00000000 HAL_EXTI_GetConfigLine
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:888    .text.HAL_EXTI_GetConfigLine:000001f8 $d
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:901    .text.HAL_EXTI_ClearConfigLine:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:907    .text.HAL_EXTI_ClearConfigLine:00000000 HAL_EXTI_ClearConfigLine
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1220   .text.HAL_EXTI_ClearConfigLine:000001b0 $d
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1233   .text.HAL_EXTI_RegisterCallback:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1239   .text.HAL_EXTI_RegisterCallback:00000000 HAL_EXTI_RegisterCallback
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1309   .text.HAL_EXTI_GetHandle:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1315   .text.HAL_EXTI_GetHandle:00000000 HAL_EXTI_GetHandle
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1367   .text.HAL_EXTI_IRQHandler:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1373   .text.HAL_EXTI_IRQHandler:00000000 HAL_EXTI_IRQHandler
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1472   .text.HAL_EXTI_IRQHandler:00000070 $d
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1478   .text.HAL_EXTI_GetPending:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1484   .text.HAL_EXTI_GetPending:00000000 HAL_EXTI_GetPending
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1570   .text.HAL_EXTI_GetPending:00000064 $d
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1576   .text.HAL_EXTI_ClearPending:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1582   .text.HAL_EXTI_ClearPending:00000000 HAL_EXTI_ClearPending
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1658   .text.HAL_EXTI_ClearPending:00000054 $d
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1664   .text.HAL_EXTI_GenerateSWI:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1670   .text.HAL_EXTI_GenerateSWI:00000000 HAL_EXTI_GenerateSWI
+C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s:1733   .text.HAL_EXTI_GenerateSWI:00000040 $d
+                           .group:00000000 wm4.0.ab5cd57aebd7dd3d3278f5d43f692f1a
+                           .group:00000000 wm4.stm32h7xx_hal_conf.h.22.53f3f34eab747f4ccbd9f58fb6f4e021
+                           .group:00000000 wm4.stm32h7xx.h.38.cfe617b26acb02dc97a671f3c665bec5
+                           .group:00000000 wm4.stm32h757xx.h.34.7ec167a5b8bc72850c8c0f3ddc790ff5
+                           .group:00000000 wm4._newlib_version.h.4.411db44ea2338a62eca2f0777f81481b
+                           .group:00000000 wm4.features.h.33.e0c9f337c65cb9f22ed5f23d082bc78b
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.46e8eccfa2cfeaae11d008bb2823a3ed
+                           .group:00000000 wm4.core_cm7.h.66.8ab2de36917d6fcae18019067fda13e0
+                           .group:00000000 wm4.cmsis_gcc.h.26.78077cef1206e937f7b56043ffca496a
+                           .group:00000000 wm4.core_cm7.h.174.02a80883c1ff25b4568a88a048c782a3
+                           .group:00000000 wm4.mpu_armv7.h.32.4049752bb5792d4e15357775e9506cfc
+                           .group:00000000 wm4.core_cm7.h.2231.809291ef2056251a6ed54066fbb9e33a
+                           .group:00000000 wm4.stm32h757xx.h.2290.a5a1dd18ac40831a5aa77ea4ca8c1fab
+                           .group:00000000 wm4.stm32h7xx.h.190.aa297ab55c0fe48b15956804ebd132fc
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.31e8d30d8807b21e2dde89557b17e2a6
+                           .group:00000000 wm4.stddef.h.39.0dc9006b34572d4d9cae4c8b422c4971
+                           .group:00000000 wm4.newlib.h.7.591ac1bd65c1f5b34864757667a05252
+                           .group:00000000 wm4.ieeefp.h.77.bd5feb87d9990dd328793ced294f6a87
+                           .group:00000000 wm4.config.h.224.10ee1ad185d877c6e334e6581faab44d
+                           .group:00000000 wm4._ansi.h.31.de524f58584151836e90d8620a16f8e8
+                           .group:00000000 wm4.cdefs.h.49.70fc7af612f78ddcace70fdd90b5623b
+                           .group:00000000 wm4._types.h.20.dd0d04dca3800a0d2a6129b87f3adbb2
+                           .group:00000000 wm4.stddef.h.158.6f8e08a347b1cff664332fa350bfceb3
+                           .group:00000000 wm4._types.h.127.3bdfe3ff8ea2d0985b03d9cbe93480e3
+                           .group:00000000 wm4.reent.h.18.25503cdc8b7e55dd0d6ea7b3e5af7a03
+                           .group:00000000 wm4.lock.h.2.1461d1fff82dffe8bfddc23307f6484f
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccHk7FoE.s 			page 48
+
+
+                           .group:00000000 wm4.reent.h.78.6b87466b04591b1f1cb88c14fdf2ba9e
+                           .group:00000000 wm4.math.h.13.47cfc34cae8a1153323939c4d32cf7c2
+                           .group:00000000 wm4.stm32h7xx_hal_def.h.58.246e70b8ca32075e5a7680656f3dd391
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.160.25a6e79d8d3529de32d4cc1140034920
+                           .group:00000000 wm4.stm32h7xx_hal_rcc_ex.h.20.a7011f7f82ac930e26e036e2e4c50d03
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.8010.e8648894e395dd843acfc757437b65dd
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.21.e8121f84b3c05cf77b8e100e315905ae
+                           .group:00000000 wm4.stm32h7xx_hal_gpio_ex.h.21.114e9a5d213fbf4f1cb6a4f3f8ea8f46
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.285.acc09c5dca6a72353f644d3a0ae42f15
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.21.6c04f2f227799c33115ac8be969a3516
+                           .group:00000000 wm4.stm32h7xx_hal_dma_ex.h.21.0f7af4efcf04485c9e276f591b448508
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.1248.af60d367382babd91f3d3597e45c4d59
+                           .group:00000000 wm4.stm32h7xx_hal_mdma.h.21.52407c2a07d0bd91b3f58af330738a2f
+                           .group:00000000 wm4.stm32h7xx_hal_exti.h.21.66c278d03a90de57cefb92dc860f2b25
+                           .group:00000000 wm4.stm32h7xx_hal_cortex.h.21.483ba331530fdde8d7aeb5569f8eb7fb
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.20.9b5956b6e95ad1741eee2ca781eb8bdd
+                           .group:00000000 wm4.stm32h7xx_hal_flash_ex.h.20.227f1354fb7439059ff29eeaa9d512be
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.781.c65c1311f205c00faf723a323c5fcef5
+                           .group:00000000 wm4.stm32h7xx_hal_hsem.h.21.ee2a461f0f67bc70a9be34606a08c7eb
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.21.22c47d9a264b98c72f263f4cc0e5928b
+                           .group:00000000 wm4.stm32h7xx_hal_i2c_ex.h.21.67fe8ef7310447bda4c992ce47f23db7
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.737.fa3908c81294cf0f9894ae336466002c
+                           .group:00000000 wm4.stm32h7xx_hal_iwdg.h.21.5a7f7e72361d54183cb8206f0932079b
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.21.a4178ec6ec7b284746a52bbe63989a0d
+                           .group:00000000 wm4.stm32h7xx_hal_pwr_ex.h.21.1f9a66a1dba1c8f8dfccadc5d71e3794
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.735.9e8523f151b62fb8072d11f14ef7e7c9
+                           .group:00000000 wm4.stm32h7xx_hal_rtc.h.21.b47489c589b4a84d5e147fc9b4152b36
+                           .group:00000000 wm4.stm32h7xx_hal_rtc_ex.h.21.ffab9cce498dc5f9d39fbb505abb1672
+                           .group:00000000 wm4.stm32h7xx_hal_rtc.h.989.36bba0e7e76599a40d7229a83f3e8ddf
+                           .group:00000000 wm4.stm32h7xx_hal_uart.h.21.668183027278f13626fc63eeb82f9f68
+                           .group:00000000 wm4.stm32h7xx_hal_uart_ex.h.21.222b31db78704f8d56eceb676b1e0371
+                           .group:00000000 wm4.stm32h7xx_hal.h.61.4aaec8c5d5afd61e65c3a77a8c8cd79f
+
+UNDEFINED SYMBOLS
+HAL_GetCurrentCPUID

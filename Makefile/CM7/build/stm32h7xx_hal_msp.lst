@@ -1,0 +1,240 @@
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccb7behP.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 6
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"stm32h7xx_hal_msp.c"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../CM7/Core/Src/stm32h7xx_hal_msp.c"
+  19              		.section	.text.HAL_MspInit,"ax",%progbits
+  20              		.align	1
+  21              		.global	HAL_MspInit
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	HAL_MspInit:
+  27              	.LFB144:
+   1:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE BEGIN Header */
+   2:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /**
+   3:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   ******************************************************************************
+   4:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   * @file         stm32h7xx_hal_msp.c
+   5:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   * @brief        This file provides code for the MSP Initialization
+   6:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   *               and de-Initialization codes.
+   7:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   ******************************************************************************
+   8:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   * @attention
+   9:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   *
+  10:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   * All rights reserved.
+  12:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   *
+  13:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   * in the root directory of this software component.
+  15:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   *
+  17:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   ******************************************************************************
+  18:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   */
+  19:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE END Header */
+  20:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  21:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* Includes ------------------------------------------------------------------*/
+  22:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** #include "main.h"
+  23:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE BEGIN Includes */
+  24:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  25:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE END Includes */
+  26:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  27:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* Private typedef -----------------------------------------------------------*/
+  28:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE BEGIN TD */
+  29:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  30:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE END TD */
+  31:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccb7behP.s 			page 2
+
+
+  32:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* Private define ------------------------------------------------------------*/
+  33:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE BEGIN Define */
+  34:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  35:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE END Define */
+  36:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  37:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* Private macro -------------------------------------------------------------*/
+  38:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE BEGIN Macro */
+  39:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  40:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE END Macro */
+  41:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  42:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* Private variables ---------------------------------------------------------*/
+  43:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE BEGIN PV */
+  44:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  45:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE END PV */
+  46:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  47:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* Private function prototypes -----------------------------------------------*/
+  48:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE BEGIN PFP */
+  49:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  50:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE END PFP */
+  51:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  52:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* External functions --------------------------------------------------------*/
+  53:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE BEGIN ExternalFunctions */
+  54:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  55:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE END ExternalFunctions */
+  56:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  57:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE BEGIN 0 */
+  58:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  59:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /* USER CODE END 0 */
+  60:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** /**
+  61:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   * Initializes the Global MSP.
+  62:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   */
+  63:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** void HAL_MspInit(void)
+  64:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** {
+  28              		.loc 1 64 1
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 8
+  31              		@ frame_needed = 1, uses_anonymous_args = 0
+  32              		@ link register save eliminated.
+  33 0000 80B4     		push	{r7}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 4
+  36              		.cfi_offset 7, -4
+  37 0002 83B0     		sub	sp, sp, #12
+  38              	.LCFI1:
+  39              		.cfi_def_cfa_offset 16
+  40 0004 00AF     		add	r7, sp, #0
+  41              	.LCFI2:
+  42              		.cfi_def_cfa_register 7
+  43              	.LBB2:
+  65:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  66:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   /* USER CODE BEGIN MspInit 0 */
+  67:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  68:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   /* USER CODE END MspInit 0 */
+  69:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  70:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   __HAL_RCC_SYSCFG_CLK_ENABLE();
+  44              		.loc 1 70 3
+  45 0006 0A4B     		ldr	r3, .L2
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccb7behP.s 			page 3
+
+
+  46 0008 D3F8F430 		ldr	r3, [r3, #244]
+  47 000c 084A     		ldr	r2, .L2
+  48 000e 43F00203 		orr	r3, r3, #2
+  49 0012 C2F8F430 		str	r3, [r2, #244]
+  50 0016 064B     		ldr	r3, .L2
+  51 0018 D3F8F430 		ldr	r3, [r3, #244]
+  52 001c 03F00203 		and	r3, r3, #2
+  53 0020 7B60     		str	r3, [r7, #4]
+  54 0022 7B68     		ldr	r3, [r7, #4]
+  55              	.LBE2:
+  71:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  72:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   /* System interrupt init*/
+  73:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  74:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   /* USER CODE BEGIN MspInit 1 */
+  75:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** 
+  76:../../CM7/Core/Src/stm32h7xx_hal_msp.c ****   /* USER CODE END MspInit 1 */
+  77:../../CM7/Core/Src/stm32h7xx_hal_msp.c **** }
+  56              		.loc 1 77 1
+  57 0024 00BF     		nop
+  58 0026 0C37     		adds	r7, r7, #12
+  59              	.LCFI3:
+  60              		.cfi_def_cfa_offset 4
+  61 0028 BD46     		mov	sp, r7
+  62              	.LCFI4:
+  63              		.cfi_def_cfa_register 13
+  64              		@ sp needed
+  65 002a 5DF8047B 		ldr	r7, [sp], #4
+  66              	.LCFI5:
+  67              		.cfi_restore 7
+  68              		.cfi_def_cfa_offset 0
+  69 002e 7047     		bx	lr
+  70              	.L3:
+  71              		.align	2
+  72              	.L2:
+  73 0030 00440258 		.word	1476543488
+  74              		.cfi_endproc
+  75              	.LFE144:
+  77              		.text
+  78              	.Letext0:
+  79              		.file 2 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+  80              		.file 3 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+  81              		.file 4 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h757xx.h"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccb7behP.s 			page 4
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 stm32h7xx_hal_msp.c
+C:\Users\asus\AppData\Local\Temp\ccb7behP.s:20     .text.HAL_MspInit:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccb7behP.s:26     .text.HAL_MspInit:00000000 HAL_MspInit
+C:\Users\asus\AppData\Local\Temp\ccb7behP.s:73     .text.HAL_MspInit:00000030 $d
+                           .group:00000000 wm4.0.ab5cd57aebd7dd3d3278f5d43f692f1a
+                           .group:00000000 wm4.stm32h7xx_hal_conf.h.22.53f3f34eab747f4ccbd9f58fb6f4e021
+                           .group:00000000 wm4.stm32h7xx.h.38.cfe617b26acb02dc97a671f3c665bec5
+                           .group:00000000 wm4.stm32h757xx.h.34.7ec167a5b8bc72850c8c0f3ddc790ff5
+                           .group:00000000 wm4._newlib_version.h.4.411db44ea2338a62eca2f0777f81481b
+                           .group:00000000 wm4.features.h.33.e0c9f337c65cb9f22ed5f23d082bc78b
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.46e8eccfa2cfeaae11d008bb2823a3ed
+                           .group:00000000 wm4.core_cm7.h.66.8ab2de36917d6fcae18019067fda13e0
+                           .group:00000000 wm4.cmsis_gcc.h.26.78077cef1206e937f7b56043ffca496a
+                           .group:00000000 wm4.core_cm7.h.174.02a80883c1ff25b4568a88a048c782a3
+                           .group:00000000 wm4.mpu_armv7.h.32.4049752bb5792d4e15357775e9506cfc
+                           .group:00000000 wm4.core_cm7.h.2231.809291ef2056251a6ed54066fbb9e33a
+                           .group:00000000 wm4.stm32h757xx.h.2290.a5a1dd18ac40831a5aa77ea4ca8c1fab
+                           .group:00000000 wm4.stm32h7xx.h.190.aa297ab55c0fe48b15956804ebd132fc
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.31e8d30d8807b21e2dde89557b17e2a6
+                           .group:00000000 wm4.stddef.h.39.0dc9006b34572d4d9cae4c8b422c4971
+                           .group:00000000 wm4.newlib.h.7.591ac1bd65c1f5b34864757667a05252
+                           .group:00000000 wm4.ieeefp.h.77.bd5feb87d9990dd328793ced294f6a87
+                           .group:00000000 wm4.config.h.224.10ee1ad185d877c6e334e6581faab44d
+                           .group:00000000 wm4._ansi.h.31.de524f58584151836e90d8620a16f8e8
+                           .group:00000000 wm4.cdefs.h.49.70fc7af612f78ddcace70fdd90b5623b
+                           .group:00000000 wm4._types.h.20.dd0d04dca3800a0d2a6129b87f3adbb2
+                           .group:00000000 wm4.stddef.h.158.6f8e08a347b1cff664332fa350bfceb3
+                           .group:00000000 wm4._types.h.127.3bdfe3ff8ea2d0985b03d9cbe93480e3
+                           .group:00000000 wm4.reent.h.18.25503cdc8b7e55dd0d6ea7b3e5af7a03
+                           .group:00000000 wm4.lock.h.2.1461d1fff82dffe8bfddc23307f6484f
+                           .group:00000000 wm4.reent.h.78.6b87466b04591b1f1cb88c14fdf2ba9e
+                           .group:00000000 wm4.math.h.13.47cfc34cae8a1153323939c4d32cf7c2
+                           .group:00000000 wm4.stm32h7xx_hal_def.h.58.246e70b8ca32075e5a7680656f3dd391
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.160.25a6e79d8d3529de32d4cc1140034920
+                           .group:00000000 wm4.stm32h7xx_hal_rcc_ex.h.20.a7011f7f82ac930e26e036e2e4c50d03
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.8010.e8648894e395dd843acfc757437b65dd
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.21.e8121f84b3c05cf77b8e100e315905ae
+                           .group:00000000 wm4.stm32h7xx_hal_gpio_ex.h.21.114e9a5d213fbf4f1cb6a4f3f8ea8f46
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.285.acc09c5dca6a72353f644d3a0ae42f15
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.21.6c04f2f227799c33115ac8be969a3516
+                           .group:00000000 wm4.stm32h7xx_hal_dma_ex.h.21.0f7af4efcf04485c9e276f591b448508
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.1248.af60d367382babd91f3d3597e45c4d59
+                           .group:00000000 wm4.stm32h7xx_hal_mdma.h.21.52407c2a07d0bd91b3f58af330738a2f
+                           .group:00000000 wm4.stm32h7xx_hal_exti.h.21.66c278d03a90de57cefb92dc860f2b25
+                           .group:00000000 wm4.stm32h7xx_hal_cortex.h.21.483ba331530fdde8d7aeb5569f8eb7fb
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.20.9b5956b6e95ad1741eee2ca781eb8bdd
+                           .group:00000000 wm4.stm32h7xx_hal_flash_ex.h.20.227f1354fb7439059ff29eeaa9d512be
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.781.c65c1311f205c00faf723a323c5fcef5
+                           .group:00000000 wm4.stm32h7xx_hal_hsem.h.21.ee2a461f0f67bc70a9be34606a08c7eb
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.21.22c47d9a264b98c72f263f4cc0e5928b
+                           .group:00000000 wm4.stm32h7xx_hal_i2c_ex.h.21.67fe8ef7310447bda4c992ce47f23db7
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.737.fa3908c81294cf0f9894ae336466002c
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccb7behP.s 			page 5
+
+
+                           .group:00000000 wm4.stm32h7xx_hal_iwdg.h.21.5a7f7e72361d54183cb8206f0932079b
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.21.a4178ec6ec7b284746a52bbe63989a0d
+                           .group:00000000 wm4.stm32h7xx_hal_pwr_ex.h.21.1f9a66a1dba1c8f8dfccadc5d71e3794
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.735.9e8523f151b62fb8072d11f14ef7e7c9
+                           .group:00000000 wm4.stm32h7xx_hal_rtc.h.21.b47489c589b4a84d5e147fc9b4152b36
+                           .group:00000000 wm4.stm32h7xx_hal_rtc_ex.h.21.ffab9cce498dc5f9d39fbb505abb1672
+                           .group:00000000 wm4.stm32h7xx_hal_rtc.h.989.36bba0e7e76599a40d7229a83f3e8ddf
+                           .group:00000000 wm4.stm32h7xx_hal_uart.h.21.668183027278f13626fc63eeb82f9f68
+                           .group:00000000 wm4.stm32h7xx_hal_uart_ex.h.21.222b31db78704f8d56eceb676b1e0371
+                           .group:00000000 wm4.stm32h7xx_hal.h.61.4aaec8c5d5afd61e65c3a77a8c8cd79f
+
+NO UNDEFINED SYMBOLS

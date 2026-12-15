@@ -1,0 +1,597 @@
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv4-sp-d16
+   4              		.eabi_attribute 27, 1
+   5              		.eabi_attribute 28, 1
+   6              		.eabi_attribute 20, 1
+   7              		.eabi_attribute 21, 1
+   8              		.eabi_attribute 23, 3
+   9              		.eabi_attribute 24, 1
+  10              		.eabi_attribute 25, 1
+  11              		.eabi_attribute 26, 1
+  12              		.eabi_attribute 30, 6
+  13              		.eabi_attribute 34, 1
+  14              		.eabi_attribute 18, 4
+  15              		.file	"main.c"
+  16              		.text
+  17              	.Ltext0:
+  18              		.cfi_sections	.debug_frame
+  19              		.file 1 "../../CM4/Core/Src/main.c"
+  20              		.section	.text.main,"ax",%progbits
+  21              		.align	1
+  22              		.global	main
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	main:
+  28              	.LFB132:
+   1:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN Header */
+   2:../../CM4/Core/Src/main.c **** /**
+   3:../../CM4/Core/Src/main.c ****   ******************************************************************************
+   4:../../CM4/Core/Src/main.c ****   * @file           : main.c
+   5:../../CM4/Core/Src/main.c ****   * @brief          : Main program body
+   6:../../CM4/Core/Src/main.c ****   ******************************************************************************
+   7:../../CM4/Core/Src/main.c ****   * @attention
+   8:../../CM4/Core/Src/main.c ****   *
+   9:../../CM4/Core/Src/main.c ****   * Copyright (c) 2026 STMicroelectronics.
+  10:../../CM4/Core/Src/main.c ****   * All rights reserved.
+  11:../../CM4/Core/Src/main.c ****   *
+  12:../../CM4/Core/Src/main.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  13:../../CM4/Core/Src/main.c ****   * in the root directory of this software component.
+  14:../../CM4/Core/Src/main.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  15:../../CM4/Core/Src/main.c ****   *
+  16:../../CM4/Core/Src/main.c ****   ******************************************************************************
+  17:../../CM4/Core/Src/main.c ****   */
+  18:../../CM4/Core/Src/main.c **** /* USER CODE END Header */
+  19:../../CM4/Core/Src/main.c **** /* Includes ------------------------------------------------------------------*/
+  20:../../CM4/Core/Src/main.c **** #include "main.h"
+  21:../../CM4/Core/Src/main.c **** #include "dma.h"
+  22:../../CM4/Core/Src/main.c **** 
+  23:../../CM4/Core/Src/main.c **** /* Private includes ----------------------------------------------------------*/
+  24:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN Includes */
+  25:../../CM4/Core/Src/main.c **** 
+  26:../../CM4/Core/Src/main.c **** /* USER CODE END Includes */
+  27:../../CM4/Core/Src/main.c **** 
+  28:../../CM4/Core/Src/main.c **** /* Private typedef -----------------------------------------------------------*/
+  29:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PTD */
+  30:../../CM4/Core/Src/main.c **** 
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 2
+
+
+  31:../../CM4/Core/Src/main.c **** /* USER CODE END PTD */
+  32:../../CM4/Core/Src/main.c **** 
+  33:../../CM4/Core/Src/main.c **** /* Private define ------------------------------------------------------------*/
+  34:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PD */
+  35:../../CM4/Core/Src/main.c **** 
+  36:../../CM4/Core/Src/main.c **** #ifndef HSEM_ID_0
+  37:../../CM4/Core/Src/main.c **** #define HSEM_ID_0 (0U) /* HW semaphore 0*/
+  38:../../CM4/Core/Src/main.c **** #endif
+  39:../../CM4/Core/Src/main.c **** 
+  40:../../CM4/Core/Src/main.c **** /* USER CODE END PD */
+  41:../../CM4/Core/Src/main.c **** 
+  42:../../CM4/Core/Src/main.c **** /* Private macro -------------------------------------------------------------*/
+  43:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PM */
+  44:../../CM4/Core/Src/main.c **** 
+  45:../../CM4/Core/Src/main.c **** /* USER CODE END PM */
+  46:../../CM4/Core/Src/main.c **** 
+  47:../../CM4/Core/Src/main.c **** /* Private variables ---------------------------------------------------------*/
+  48:../../CM4/Core/Src/main.c **** 
+  49:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PV */
+  50:../../CM4/Core/Src/main.c **** 
+  51:../../CM4/Core/Src/main.c **** /* USER CODE END PV */
+  52:../../CM4/Core/Src/main.c **** 
+  53:../../CM4/Core/Src/main.c **** /* Private function prototypes -----------------------------------------------*/
+  54:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN PFP */
+  55:../../CM4/Core/Src/main.c **** 
+  56:../../CM4/Core/Src/main.c **** /* USER CODE END PFP */
+  57:../../CM4/Core/Src/main.c **** 
+  58:../../CM4/Core/Src/main.c **** /* Private user code ---------------------------------------------------------*/
+  59:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN 0 */
+  60:../../CM4/Core/Src/main.c **** 
+  61:../../CM4/Core/Src/main.c **** /* USER CODE END 0 */
+  62:../../CM4/Core/Src/main.c **** 
+  63:../../CM4/Core/Src/main.c **** /**
+  64:../../CM4/Core/Src/main.c ****   * @brief  The application entry point.
+  65:../../CM4/Core/Src/main.c ****   * @retval int
+  66:../../CM4/Core/Src/main.c ****   */
+  67:../../CM4/Core/Src/main.c **** int main(void)
+  68:../../CM4/Core/Src/main.c **** {
+  29              		.loc 1 68 1
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 8
+  32              		@ frame_needed = 1, uses_anonymous_args = 0
+  33 0000 80B5     		push	{r7, lr}
+  34              	.LCFI0:
+  35              		.cfi_def_cfa_offset 8
+  36              		.cfi_offset 7, -8
+  37              		.cfi_offset 14, -4
+  38 0002 82B0     		sub	sp, sp, #8
+  39              	.LCFI1:
+  40              		.cfi_def_cfa_offset 16
+  41 0004 00AF     		add	r7, sp, #0
+  42              	.LCFI2:
+  43              		.cfi_def_cfa_register 7
+  44              	.LBB4:
+  69:../../CM4/Core/Src/main.c **** 
+  70:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN 1 */
+  71:../../CM4/Core/Src/main.c **** 
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 3
+
+
+  72:../../CM4/Core/Src/main.c ****   /* USER CODE END 1 */
+  73:../../CM4/Core/Src/main.c **** 
+  74:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN Boot_Mode_Sequence_1 */
+  75:../../CM4/Core/Src/main.c ****   /*HW semaphore Clock enable*/
+  76:../../CM4/Core/Src/main.c ****   __HAL_RCC_HSEM_CLK_ENABLE();
+  45              		.loc 1 76 3
+  46 0006 1B4B     		ldr	r3, .L5
+  47 0008 D3F8E030 		ldr	r3, [r3, #224]
+  48 000c 194A     		ldr	r2, .L5
+  49 000e 43F00073 		orr	r3, r3, #33554432
+  50 0012 C2F8E030 		str	r3, [r2, #224]
+  51 0016 174B     		ldr	r3, .L5
+  52 0018 D3F8E030 		ldr	r3, [r3, #224]
+  53 001c 03F00073 		and	r3, r3, #33554432
+  54 0020 7B60     		str	r3, [r7, #4]
+  55 0022 7B68     		ldr	r3, [r7, #4]
+  56              	.LBE4:
+  77:../../CM4/Core/Src/main.c ****   /* Activate HSEM notification for Cortex-M4*/
+  78:../../CM4/Core/Src/main.c ****   HAL_HSEM_ActivateNotification(__HAL_HSEM_SEMID_TO_MASK(HSEM_ID_0));
+  57              		.loc 1 78 3
+  58 0024 0120     		movs	r0, #1
+  59 0026 FFF7FEFF 		bl	HAL_HSEM_ActivateNotification
+  79:../../CM4/Core/Src/main.c ****   /*
+  80:../../CM4/Core/Src/main.c ****   Domain D2 goes to STOP mode (Cortex-M4 in deep-sleep) waiting for Cortex-M7 to
+  81:../../CM4/Core/Src/main.c ****   perform system initialization (system clock config, external memory configuration.. )
+  82:../../CM4/Core/Src/main.c ****   */
+  83:../../CM4/Core/Src/main.c ****   HAL_PWREx_ClearPendingEvent();
+  60              		.loc 1 83 3
+  61 002a FFF7FEFF 		bl	HAL_PWREx_ClearPendingEvent
+  84:../../CM4/Core/Src/main.c ****   HAL_PWREx_EnterSTOPMode(PWR_MAINREGULATOR_ON, PWR_STOPENTRY_WFE, PWR_D2_DOMAIN);
+  62              		.loc 1 84 3
+  63 002e 0122     		movs	r2, #1
+  64 0030 0221     		movs	r1, #2
+  65 0032 0020     		movs	r0, #0
+  66 0034 FFF7FEFF 		bl	HAL_PWREx_EnterSTOPMode
+  85:../../CM4/Core/Src/main.c ****   /* Clear HSEM flag */
+  86:../../CM4/Core/Src/main.c ****   __HAL_HSEM_CLEAR_FLAG(__HAL_HSEM_SEMID_TO_MASK(HSEM_ID_0));
+  67              		.loc 1 86 3
+  68 0038 0F4B     		ldr	r3, .L5+4
+  69 003a 1B68     		ldr	r3, [r3]
+  70 003c 03F0F003 		and	r3, r3, #240
+  71 0040 702B     		cmp	r3, #112
+  72 0042 08D1     		bne	.L2
+  73              		.loc 1 86 3 is_stmt 0 discriminator 1
+  74 0044 0D4B     		ldr	r3, .L5+8
+  75 0046 D3F80431 		ldr	r3, [r3, #260]
+  76 004a 0C4A     		ldr	r2, .L5+8
+  77 004c 43F00103 		orr	r3, r3, #1
+  78 0050 C2F80431 		str	r3, [r2, #260]
+  79 0054 07E0     		b	.L3
+  80              	.L2:
+  81              		.loc 1 86 3 discriminator 2
+  82 0056 094B     		ldr	r3, .L5+8
+  83 0058 D3F81431 		ldr	r3, [r3, #276]
+  84 005c 074A     		ldr	r2, .L5+8
+  85 005e 43F00103 		orr	r3, r3, #1
+  86 0062 C2F81431 		str	r3, [r2, #276]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 4
+
+
+  87              	.L3:
+  87:../../CM4/Core/Src/main.c **** 
+  88:../../CM4/Core/Src/main.c **** /* USER CODE END Boot_Mode_Sequence_1 */
+  89:../../CM4/Core/Src/main.c ****   /* MCU Configuration--------------------------------------------------------*/
+  90:../../CM4/Core/Src/main.c **** 
+  91:../../CM4/Core/Src/main.c ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+  92:../../CM4/Core/Src/main.c ****   HAL_Init();
+  88              		.loc 1 92 3 is_stmt 1
+  89 0066 FFF7FEFF 		bl	HAL_Init
+  93:../../CM4/Core/Src/main.c **** 
+  94:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN Init */
+  95:../../CM4/Core/Src/main.c **** 
+  96:../../CM4/Core/Src/main.c ****   /* USER CODE END Init */
+  97:../../CM4/Core/Src/main.c **** 
+  98:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN SysInit */
+  99:../../CM4/Core/Src/main.c **** 
+ 100:../../CM4/Core/Src/main.c ****   /* USER CODE END SysInit */
+ 101:../../CM4/Core/Src/main.c **** 
+ 102:../../CM4/Core/Src/main.c ****   /* Initialize all configured peripherals */
+ 103:../../CM4/Core/Src/main.c ****   MX_DMA_Init();
+  90              		.loc 1 103 3
+  91 006a FFF7FEFF 		bl	MX_DMA_Init
+  92              	.L4:
+ 104:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN 2 */
+ 105:../../CM4/Core/Src/main.c **** 
+ 106:../../CM4/Core/Src/main.c ****   /* USER CODE END 2 */
+ 107:../../CM4/Core/Src/main.c **** 
+ 108:../../CM4/Core/Src/main.c ****   /* Infinite loop */
+ 109:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN WHILE */
+ 110:../../CM4/Core/Src/main.c ****   while (1)
+  93              		.loc 1 110 9
+  94 006e 00BF     		nop
+  95 0070 FDE7     		b	.L4
+  96              	.L6:
+  97 0072 00BF     		.align	2
+  98              	.L5:
+  99 0074 00440258 		.word	1476543488
+ 100 0078 00ED00E0 		.word	-536810240
+ 101 007c 00640258 		.word	1476551680
+ 102              		.cfi_endproc
+ 103              	.LFE132:
+ 105              		.section	.text.Error_Handler,"ax",%progbits
+ 106              		.align	1
+ 107              		.global	Error_Handler
+ 108              		.syntax unified
+ 109              		.thumb
+ 110              		.thumb_func
+ 112              	Error_Handler:
+ 113              	.LFB133:
+ 111:../../CM4/Core/Src/main.c ****   {
+ 112:../../CM4/Core/Src/main.c ****     /* USER CODE END WHILE */
+ 113:../../CM4/Core/Src/main.c **** 
+ 114:../../CM4/Core/Src/main.c ****     /* USER CODE BEGIN 3 */
+ 115:../../CM4/Core/Src/main.c ****   }
+ 116:../../CM4/Core/Src/main.c ****   /* USER CODE END 3 */
+ 117:../../CM4/Core/Src/main.c **** }
+ 118:../../CM4/Core/Src/main.c **** 
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 5
+
+
+ 119:../../CM4/Core/Src/main.c **** /* USER CODE BEGIN 4 */
+ 120:../../CM4/Core/Src/main.c **** 
+ 121:../../CM4/Core/Src/main.c **** /* USER CODE END 4 */
+ 122:../../CM4/Core/Src/main.c **** 
+ 123:../../CM4/Core/Src/main.c **** /**
+ 124:../../CM4/Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
+ 125:../../CM4/Core/Src/main.c ****   * @retval None
+ 126:../../CM4/Core/Src/main.c ****   */
+ 127:../../CM4/Core/Src/main.c **** void Error_Handler(void)
+ 128:../../CM4/Core/Src/main.c **** {
+ 114              		.loc 1 128 1
+ 115              		.cfi_startproc
+ 116              		@ args = 0, pretend = 0, frame = 0
+ 117              		@ frame_needed = 1, uses_anonymous_args = 0
+ 118              		@ link register save eliminated.
+ 119 0000 80B4     		push	{r7}
+ 120              	.LCFI3:
+ 121              		.cfi_def_cfa_offset 4
+ 122              		.cfi_offset 7, -4
+ 123 0002 00AF     		add	r7, sp, #0
+ 124              	.LCFI4:
+ 125              		.cfi_def_cfa_register 7
+ 126              	.LBB5:
+ 127              	.LBB6:
+ 128              		.file 2 "../../Drivers/CMSIS/Include/cmsis_gcc.h"
+   1:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**************************************************************************//**
+   2:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @file     cmsis_gcc.h
+   3:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @brief    CMSIS compiler GCC header file
+   4:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @version  V5.2.0
+   5:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @date     08. May 2019
+   6:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  ******************************************************************************/
+   7:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /*
+   8:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * Copyright (c) 2009-2019 Arm Limited. All rights reserved.
+   9:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  *
+  10:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * SPDX-License-Identifier: Apache-2.0
+  11:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  *
+  12:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * Licensed under the Apache License, Version 2.0 (the License); you may
+  13:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * not use this file except in compliance with the License.
+  14:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * You may obtain a copy of the License at
+  15:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  *
+  16:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * www.apache.org/licenses/LICENSE-2.0
+  17:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  *
+  18:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * Unless required by applicable law or agreed to in writing, software
+  19:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * distributed under the License is distributed on an AS IS BASIS, WITHOUT
+  20:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  21:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * See the License for the specific language governing permissions and
+  22:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * limitations under the License.
+  23:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+  24:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+  25:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __CMSIS_GCC_H
+  26:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_H
+  27:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+  28:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* ignore some GCC warnings */
+  29:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic push
+  30:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wsign-conversion"
+  31:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wconversion"
+  32:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wunused-parameter"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 6
+
+
+  33:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+  34:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* Fallback for __has_builtin */
+  35:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __has_builtin
+  36:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __has_builtin(x) (0)
+  37:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  38:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+  39:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* CMSIS compiler specific defines */
+  40:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __ASM
+  41:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __ASM                                  __asm
+  42:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  43:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __INLINE
+  44:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __INLINE                               inline
+  45:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  46:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __STATIC_INLINE
+  47:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __STATIC_INLINE                        static inline
+  48:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  49:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __STATIC_FORCEINLINE                 
+  50:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static inline
+  51:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif                                           
+  52:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __NO_RETURN
+  53:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __NO_RETURN                            __attribute__((__noreturn__))
+  54:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  55:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __USED
+  56:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __USED                                 __attribute__((used))
+  57:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  58:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __WEAK
+  59:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __WEAK                                 __attribute__((weak))
+  60:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  61:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __PACKED
+  62:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __PACKED                               __attribute__((packed, aligned(1)))
+  63:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  64:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __PACKED_STRUCT
+  65:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __PACKED_STRUCT                        struct __attribute__((packed, aligned(1)))
+  66:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  67:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __PACKED_UNION
+  68:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __PACKED_UNION                         union __attribute__((packed, aligned(1)))
+  69:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  70:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32        /* deprecated */
+  71:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+  72:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+  73:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+  74:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   struct __attribute__((packed)) T_UINT32 { uint32_t v; };
+  75:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+  76:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32(x)                  (((struct T_UINT32 *)(x))->v)
+  77:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  78:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT16_WRITE
+  79:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+  80:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+  81:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+  82:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT16_WRITE { uint16_t v; };
+  83:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+  84:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT16_WRITE(addr, val)    (void)((((struct T_UINT16_WRITE *)(void *)(addr))-
+  85:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  86:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT16_READ
+  87:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+  88:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+  89:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 7
+
+
+  90:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT16_READ { uint16_t v; };
+  91:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+  92:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT16_READ(addr)          (((const struct T_UINT16_READ *)(const void *)(add
+  93:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  94:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32_WRITE
+  95:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+  96:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+  97:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+  98:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT32_WRITE { uint32_t v; };
+  99:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+ 100:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32_WRITE(addr, val)    (void)((((struct T_UINT32_WRITE *)(void *)(addr))-
+ 101:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 102:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32_READ
+ 103:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+ 104:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+ 105:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+ 106:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT32_READ { uint32_t v; };
+ 107:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+ 108:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32_READ(addr)          (((const struct T_UINT32_READ *)(const void *)(add
+ 109:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 110:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __ALIGNED
+ 111:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __ALIGNED(x)                           __attribute__((aligned(x)))
+ 112:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 113:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __RESTRICT
+ 114:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __RESTRICT                             __restrict
+ 115:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 116:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __COMPILER_BARRIER
+ 117:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __COMPILER_BARRIER()                   __ASM volatile("":::"memory")
+ 118:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 119:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 120:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* #########################  Startup and Lowlevel Init  ######################## */
+ 121:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 122:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __PROGRAM_START
+ 123:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 124:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
+ 125:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Initializes data and bss sections
+ 126:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details This default implementations initialized all data and additional bss
+ 127:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            sections relying on .copy.table and .zero.table specified properly
+ 128:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            in the used linker script.
+ 129:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 130:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+ 131:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE __NO_RETURN void __cmsis_start(void)
+ 132:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
+ 133:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern void _start(void) __NO_RETURN;
+ 134:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 135:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   typedef struct {
+ 136:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t const* src;
+ 137:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t* dest;
+ 138:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t  wlen;
+ 139:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   } __copy_table_t;
+ 140:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 141:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   typedef struct {
+ 142:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t* dest;
+ 143:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t  wlen;
+ 144:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   } __zero_table_t;
+ 145:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 146:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __copy_table_t __copy_table_start__;
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 8
+
+
+ 147:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __copy_table_t __copy_table_end__;
+ 148:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __zero_table_t __zero_table_start__;
+ 149:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __zero_table_t __zero_table_end__;
+ 150:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 151:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   for (__copy_table_t const* pTable = &__copy_table_start__; pTable < &__copy_table_end__; ++pTable
+ 152:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     for(uint32_t i=0u; i<pTable->wlen; ++i) {
+ 153:../../Drivers/CMSIS/Include/cmsis_gcc.h ****       pTable->dest[i] = pTable->src[i];
+ 154:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     }
+ 155:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   }
+ 156:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  
+ 157:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   for (__zero_table_t const* pTable = &__zero_table_start__; pTable < &__zero_table_end__; ++pTable
+ 158:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     for(uint32_t i=0u; i<pTable->wlen; ++i) {
+ 159:../../Drivers/CMSIS/Include/cmsis_gcc.h ****       pTable->dest[i] = 0u;
+ 160:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     }
+ 161:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   }
+ 162:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  
+ 163:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   _start();
+ 164:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
+ 165:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 166:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __PROGRAM_START           __cmsis_start
+ 167:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 168:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 169:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __INITIAL_SP
+ 170:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __INITIAL_SP              __StackTop
+ 171:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 172:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 173:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __STACK_LIMIT
+ 174:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __STACK_LIMIT             __StackLimit
+ 175:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 176:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 177:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __VECTOR_TABLE
+ 178:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __VECTOR_TABLE            __Vectors
+ 179:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 180:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 181:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __VECTOR_TABLE_ATTRIBUTE
+ 182:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __VECTOR_TABLE_ATTRIBUTE  __attribute((used, section(".vectors")))
+ 183:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 184:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 185:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* ###########################  Core Function Access  ########################### */
+ 186:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /** \ingroup  CMSIS_Core_FunctionInterface
+ 187:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     \defgroup CMSIS_Core_RegAccFunctions CMSIS Core Register Access Functions
+ 188:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   @{
+ 189:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+ 190:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 191:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
+ 192:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Enable IRQ Interrupts
+ 193:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Enables IRQ interrupts by clearing the I-bit in the CPSR.
+ 194:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            Can only be executed in Privileged modes.
+ 195:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+ 196:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __enable_irq(void)
+ 197:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
+ 198:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("cpsie i" : : : "memory");
+ 199:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
+ 200:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 201:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 202:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
+ 203:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Disable IRQ Interrupts
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 9
+
+
+ 204:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Disables IRQ interrupts by setting the I-bit in the CPSR.
+ 205:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            Can only be executed in Privileged modes.
+ 206:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+ 207:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __disable_irq(void)
+ 208:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
+ 209:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("cpsid i" : : : "memory");
+ 129              		.loc 2 209 3
+ 130              		.syntax unified
+ 131              	@ 209 "../../Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 132 0004 72B6     		cpsid i
+ 133              	@ 0 "" 2
+ 210:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
+ 134              		.loc 2 210 1
+ 135              		.thumb
+ 136              		.syntax unified
+ 137 0006 00BF     		nop
+ 138              	.L8:
+ 139              	.LBE6:
+ 140              	.LBE5:
+ 129:../../CM4/Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
+ 130:../../CM4/Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
+ 131:../../CM4/Core/Src/main.c ****   __disable_irq();
+ 132:../../CM4/Core/Src/main.c ****   while (1)
+ 141              		.loc 1 132 9
+ 142 0008 00BF     		nop
+ 143 000a FDE7     		b	.L8
+ 144              		.cfi_endproc
+ 145              	.LFE133:
+ 147              		.text
+ 148              	.Letext0:
+ 149              		.file 3 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 150              		.file 4 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 151              		.file 5 "../../Drivers/CMSIS/Include/core_cm4.h"
+ 152              		.file 6 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h757xx.h"
+ 153              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 154              		.file 8 "../../CM4/Core/Inc/dma.h"
+ 155              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h"
+ 156              		.file 10 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hsem.h"
+ 157              		.file 11 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 10
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.c
+C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s:21     .text.main:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s:27     .text.main:00000000 main
+C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s:99     .text.main:00000074 $d
+C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s:106    .text.Error_Handler:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s:112    .text.Error_Handler:00000000 Error_Handler
+                           .group:00000000 wm4.0.42d6c0b4fcc2d75e23fa94a039331b7e
+                           .group:00000000 wm4.stm32h7xx_hal_conf.h.22.a9079e8377c2f4658c858b922c3748ae
+                           .group:00000000 wm4.stm32h7xx.h.38.cfe617b26acb02dc97a671f3c665bec5
+                           .group:00000000 wm4.stm32h757xx.h.34.c60ce90f4e1bcf7ea3c5af40ab848ab3
+                           .group:00000000 wm4._newlib_version.h.4.411db44ea2338a62eca2f0777f81481b
+                           .group:00000000 wm4.features.h.33.e0c9f337c65cb9f22ed5f23d082bc78b
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.46e8eccfa2cfeaae11d008bb2823a3ed
+                           .group:00000000 wm4.core_cm4.h.66.e4ff136c4a17abc46741866f64f8e729
+                           .group:00000000 wm4.cmsis_gcc.h.26.78077cef1206e937f7b56043ffca496a
+                           .group:00000000 wm4.core_cm4.h.174.fcddd62df80231752fa39eb9b61dadfe
+                           .group:00000000 wm4.mpu_armv7.h.32.4049752bb5792d4e15357775e9506cfc
+                           .group:00000000 wm4.stm32h757xx.h.2290.d393c3e571c798bfacbb47252145e072
+                           .group:00000000 wm4.stm32h7xx.h.190.aa297ab55c0fe48b15956804ebd132fc
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.31e8d30d8807b21e2dde89557b17e2a6
+                           .group:00000000 wm4.stddef.h.39.0dc9006b34572d4d9cae4c8b422c4971
+                           .group:00000000 wm4.newlib.h.7.591ac1bd65c1f5b34864757667a05252
+                           .group:00000000 wm4.ieeefp.h.77.5ad60f72ea25fc152400b550ac118212
+                           .group:00000000 wm4.config.h.224.10ee1ad185d877c6e334e6581faab44d
+                           .group:00000000 wm4._ansi.h.31.de524f58584151836e90d8620a16f8e8
+                           .group:00000000 wm4.cdefs.h.49.70fc7af612f78ddcace70fdd90b5623b
+                           .group:00000000 wm4._types.h.20.dd0d04dca3800a0d2a6129b87f3adbb2
+                           .group:00000000 wm4.stddef.h.158.6f8e08a347b1cff664332fa350bfceb3
+                           .group:00000000 wm4._types.h.127.3bdfe3ff8ea2d0985b03d9cbe93480e3
+                           .group:00000000 wm4.reent.h.18.25503cdc8b7e55dd0d6ea7b3e5af7a03
+                           .group:00000000 wm4.lock.h.2.1461d1fff82dffe8bfddc23307f6484f
+                           .group:00000000 wm4.reent.h.78.6b87466b04591b1f1cb88c14fdf2ba9e
+                           .group:00000000 wm4.math.h.13.47cfc34cae8a1153323939c4d32cf7c2
+                           .group:00000000 wm4.stm32h7xx_hal_def.h.58.246e70b8ca32075e5a7680656f3dd391
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.160.25a6e79d8d3529de32d4cc1140034920
+                           .group:00000000 wm4.stm32h7xx_hal_rcc_ex.h.20.a7011f7f82ac930e26e036e2e4c50d03
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.8010.e8648894e395dd843acfc757437b65dd
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.21.e8121f84b3c05cf77b8e100e315905ae
+                           .group:00000000 wm4.stm32h7xx_hal_gpio_ex.h.21.114e9a5d213fbf4f1cb6a4f3f8ea8f46
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.285.acc09c5dca6a72353f644d3a0ae42f15
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.21.6c04f2f227799c33115ac8be969a3516
+                           .group:00000000 wm4.stm32h7xx_hal_dma_ex.h.21.0f7af4efcf04485c9e276f591b448508
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.1248.af60d367382babd91f3d3597e45c4d59
+                           .group:00000000 wm4.stm32h7xx_hal_mdma.h.21.52407c2a07d0bd91b3f58af330738a2f
+                           .group:00000000 wm4.stm32h7xx_hal_exti.h.21.66c278d03a90de57cefb92dc860f2b25
+                           .group:00000000 wm4.stm32h7xx_hal_cortex.h.21.7581b7cf3fa2e915c6b6c6f49f83f16e
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.20.9b5956b6e95ad1741eee2ca781eb8bdd
+                           .group:00000000 wm4.stm32h7xx_hal_flash_ex.h.20.227f1354fb7439059ff29eeaa9d512be
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.781.c65c1311f205c00faf723a323c5fcef5
+                           .group:00000000 wm4.stm32h7xx_hal_hsem.h.21.ee2a461f0f67bc70a9be34606a08c7eb
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.21.22c47d9a264b98c72f263f4cc0e5928b
+                           .group:00000000 wm4.stm32h7xx_hal_i2c_ex.h.21.67fe8ef7310447bda4c992ce47f23db7
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccNQbSv1.s 			page 11
+
+
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.737.fa3908c81294cf0f9894ae336466002c
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.21.a4178ec6ec7b284746a52bbe63989a0d
+                           .group:00000000 wm4.stm32h7xx_hal_pwr_ex.h.21.1f9a66a1dba1c8f8dfccadc5d71e3794
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.735.9e8523f151b62fb8072d11f14ef7e7c9
+                           .group:00000000 wm4.stm32h7xx_hal.h.61.4aaec8c5d5afd61e65c3a77a8c8cd79f
+
+UNDEFINED SYMBOLS
+HAL_HSEM_ActivateNotification
+HAL_PWREx_ClearPendingEvent
+HAL_PWREx_EnterSTOPMode
+HAL_Init
+MX_DMA_Init

@@ -1,0 +1,1834 @@
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 6
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"main.c"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../CM7/Core/Src/main.c"
+  19              		.section	.text.__io_putchar,"ax",%progbits
+  20              		.align	1
+  21              		.global	__io_putchar
+  22              		.syntax unified
+  23              		.thumb
+  24              		.thumb_func
+  26              	__io_putchar:
+  27              	.LFB147:
+   1:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN Header */
+   2:../../CM7/Core/Src/main.c **** /**
+   3:../../CM7/Core/Src/main.c ****   ******************************************************************************
+   4:../../CM7/Core/Src/main.c ****   * @file           : main.c
+   5:../../CM7/Core/Src/main.c ****   * @brief          : Main program body
+   6:../../CM7/Core/Src/main.c ****   ******************************************************************************
+   7:../../CM7/Core/Src/main.c ****   * @attention
+   8:../../CM7/Core/Src/main.c ****   *
+   9:../../CM7/Core/Src/main.c ****   * Copyright (c) 2026 STMicroelectronics.
+  10:../../CM7/Core/Src/main.c ****   * All rights reserved.
+  11:../../CM7/Core/Src/main.c ****   *
+  12:../../CM7/Core/Src/main.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  13:../../CM7/Core/Src/main.c ****   * in the root directory of this software component.
+  14:../../CM7/Core/Src/main.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  15:../../CM7/Core/Src/main.c ****   *
+  16:../../CM7/Core/Src/main.c ****   ******************************************************************************
+  17:../../CM7/Core/Src/main.c ****   */
+  18:../../CM7/Core/Src/main.c **** /* USER CODE END Header */
+  19:../../CM7/Core/Src/main.c **** /* Includes ------------------------------------------------------------------*/
+  20:../../CM7/Core/Src/main.c **** #include "main.h"
+  21:../../CM7/Core/Src/main.c **** #include "dma.h"
+  22:../../CM7/Core/Src/main.c **** #include "i2c.h"
+  23:../../CM7/Core/Src/main.c **** #include "iwdg.h"
+  24:../../CM7/Core/Src/main.c **** #include "rtc.h"
+  25:../../CM7/Core/Src/main.c **** #include "usart.h"
+  26:../../CM7/Core/Src/main.c **** #include "gpio.h"
+  27:../../CM7/Core/Src/main.c **** 
+  28:../../CM7/Core/Src/main.c **** /* Private includes ----------------------------------------------------------*/
+  29:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN Includes */
+  30:../../CM7/Core/Src/main.c **** #include "stdio.h"
+  31:../../CM7/Core/Src/main.c **** #include "bl24c16f.h"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 2
+
+
+  32:../../CM7/Core/Src/main.c **** /* USER CODE END Includes */
+  33:../../CM7/Core/Src/main.c **** 
+  34:../../CM7/Core/Src/main.c **** /* Private typedef -----------------------------------------------------------*/
+  35:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN PTD */
+  36:../../CM7/Core/Src/main.c **** 
+  37:../../CM7/Core/Src/main.c **** /* USER CODE END PTD */
+  38:../../CM7/Core/Src/main.c **** 
+  39:../../CM7/Core/Src/main.c **** /* Private define ------------------------------------------------------------*/
+  40:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN PD */
+  41:../../CM7/Core/Src/main.c **** 
+  42:../../CM7/Core/Src/main.c **** #ifndef HSEM_ID_0
+  43:../../CM7/Core/Src/main.c **** #define HSEM_ID_0 (0U) /* HW semaphore 0*/
+  44:../../CM7/Core/Src/main.c **** #endif
+  45:../../CM7/Core/Src/main.c **** 
+  46:../../CM7/Core/Src/main.c **** /* USER CODE END PD */
+  47:../../CM7/Core/Src/main.c **** 
+  48:../../CM7/Core/Src/main.c **** /* Private macro -------------------------------------------------------------*/
+  49:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN PM */
+  50:../../CM7/Core/Src/main.c **** 
+  51:../../CM7/Core/Src/main.c **** /* USER CODE END PM */
+  52:../../CM7/Core/Src/main.c **** 
+  53:../../CM7/Core/Src/main.c **** /* Private variables ---------------------------------------------------------*/
+  54:../../CM7/Core/Src/main.c **** 
+  55:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN PV */
+  56:../../CM7/Core/Src/main.c **** 
+  57:../../CM7/Core/Src/main.c **** /* USER CODE END PV */
+  58:../../CM7/Core/Src/main.c **** 
+  59:../../CM7/Core/Src/main.c **** /* Private function prototypes -----------------------------------------------*/
+  60:../../CM7/Core/Src/main.c **** void SystemClock_Config(void);
+  61:../../CM7/Core/Src/main.c **** static void MPU_Config(void);
+  62:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN PFP */
+  63:../../CM7/Core/Src/main.c **** 
+  64:../../CM7/Core/Src/main.c **** /* USER CODE END PFP */
+  65:../../CM7/Core/Src/main.c **** 
+  66:../../CM7/Core/Src/main.c **** /* Private user code ---------------------------------------------------------*/
+  67:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN 0 */
+  68:../../CM7/Core/Src/main.c **** int __io_putchar(int ch)
+  69:../../CM7/Core/Src/main.c **** {
+  28              		.loc 1 69 1
+  29              		.cfi_startproc
+  30              		@ args = 0, pretend = 0, frame = 8
+  31              		@ frame_needed = 1, uses_anonymous_args = 0
+  32 0000 80B5     		push	{r7, lr}
+  33              	.LCFI0:
+  34              		.cfi_def_cfa_offset 8
+  35              		.cfi_offset 7, -8
+  36              		.cfi_offset 14, -4
+  37 0002 82B0     		sub	sp, sp, #8
+  38              	.LCFI1:
+  39              		.cfi_def_cfa_offset 16
+  40 0004 00AF     		add	r7, sp, #0
+  41              	.LCFI2:
+  42              		.cfi_def_cfa_register 7
+  43 0006 7860     		str	r0, [r7, #4]
+  70:../../CM7/Core/Src/main.c ****     HAL_UART_Transmit(&huart1, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+  44              		.loc 1 70 5
+  45 0008 391D     		adds	r1, r7, #4
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 3
+
+
+  46 000a 4FF0FF33 		mov	r3, #-1
+  47 000e 0122     		movs	r2, #1
+  48 0010 0348     		ldr	r0, .L3
+  49 0012 FFF7FEFF 		bl	HAL_UART_Transmit
+  71:../../CM7/Core/Src/main.c ****     return ch;
+  50              		.loc 1 71 12
+  51 0016 7B68     		ldr	r3, [r7, #4]
+  72:../../CM7/Core/Src/main.c **** }
+  52              		.loc 1 72 1
+  53 0018 1846     		mov	r0, r3
+  54 001a 0837     		adds	r7, r7, #8
+  55              	.LCFI3:
+  56              		.cfi_def_cfa_offset 8
+  57 001c BD46     		mov	sp, r7
+  58              	.LCFI4:
+  59              		.cfi_def_cfa_register 13
+  60              		@ sp needed
+  61 001e 80BD     		pop	{r7, pc}
+  62              	.L4:
+  63              		.align	2
+  64              	.L3:
+  65 0020 00000000 		.word	huart1
+  66              		.cfi_endproc
+  67              	.LFE147:
+  69              		.section	.text.RTC_ReadDateTime,"ax",%progbits
+  70              		.align	1
+  71              		.global	RTC_ReadDateTime
+  72              		.syntax unified
+  73              		.thumb
+  74              		.thumb_func
+  76              	RTC_ReadDateTime:
+  77              	.LFB148:
+  73:../../CM7/Core/Src/main.c **** 
+  74:../../CM7/Core/Src/main.c **** #define BCD2BIN(x)  ((((x) >> 4) * 10) + ((x) & 0x0F))
+  75:../../CM7/Core/Src/main.c **** 
+  76:../../CM7/Core/Src/main.c **** void RTC_ReadDateTime(uint8_t *hour, uint8_t *min, uint8_t *sec,
+  77:../../CM7/Core/Src/main.c ****                       uint8_t *year, uint8_t *month, uint8_t *date, uint8_t *weekday)
+  78:../../CM7/Core/Src/main.c **** {
+  78              		.loc 1 78 1
+  79              		.cfi_startproc
+  80              		@ args = 12, pretend = 0, frame = 40
+  81              		@ frame_needed = 1, uses_anonymous_args = 0
+  82 0000 80B5     		push	{r7, lr}
+  83              	.LCFI5:
+  84              		.cfi_def_cfa_offset 8
+  85              		.cfi_offset 7, -8
+  86              		.cfi_offset 14, -4
+  87 0002 8AB0     		sub	sp, sp, #40
+  88              	.LCFI6:
+  89              		.cfi_def_cfa_offset 48
+  90 0004 00AF     		add	r7, sp, #0
+  91              	.LCFI7:
+  92              		.cfi_def_cfa_register 7
+  93 0006 F860     		str	r0, [r7, #12]
+  94 0008 B960     		str	r1, [r7, #8]
+  95 000a 7A60     		str	r2, [r7, #4]
+  96 000c 3B60     		str	r3, [r7]
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 4
+
+
+  79:../../CM7/Core/Src/main.c ****     RTC_TimeTypeDef sTime = {0};
+  97              		.loc 1 79 21
+  98 000e 07F11403 		add	r3, r7, #20
+  99 0012 0022     		movs	r2, #0
+ 100 0014 1A60     		str	r2, [r3]
+ 101 0016 5A60     		str	r2, [r3, #4]
+ 102 0018 9A60     		str	r2, [r3, #8]
+ 103 001a DA60     		str	r2, [r3, #12]
+ 104 001c 1A61     		str	r2, [r3, #16]
+  80:../../CM7/Core/Src/main.c ****     RTC_DateTypeDef sDate = {0};
+ 105              		.loc 1 80 21
+ 106 001e 0023     		movs	r3, #0
+ 107 0020 3B61     		str	r3, [r7, #16]
+  81:../../CM7/Core/Src/main.c **** 
+  82:../../CM7/Core/Src/main.c ****     HAL_RTC_GetTime(&hrtc, &sTime, RTC_FORMAT_BCD);
+ 108              		.loc 1 82 5
+ 109 0022 07F11403 		add	r3, r7, #20
+ 110 0026 0122     		movs	r2, #1
+ 111 0028 1946     		mov	r1, r3
+ 112 002a 4948     		ldr	r0, .L14
+ 113 002c FFF7FEFF 		bl	HAL_RTC_GetTime
+  83:../../CM7/Core/Src/main.c ****     HAL_RTC_GetDate(&hrtc, &sDate, RTC_FORMAT_BCD);
+ 114              		.loc 1 83 5
+ 115 0030 07F11003 		add	r3, r7, #16
+ 116 0034 0122     		movs	r2, #1
+ 117 0036 1946     		mov	r1, r3
+ 118 0038 4548     		ldr	r0, .L14
+ 119 003a FFF7FEFF 		bl	HAL_RTC_GetDate
+  84:../../CM7/Core/Src/main.c **** 
+  85:../../CM7/Core/Src/main.c ****     if (hour)    *hour    = BCD2BIN(sTime.Hours);
+ 120              		.loc 1 85 8
+ 121 003e FB68     		ldr	r3, [r7, #12]
+ 122 0040 002B     		cmp	r3, #0
+ 123 0042 0FD0     		beq	.L6
+ 124              		.loc 1 85 29 discriminator 1
+ 125 0044 3B7D     		ldrb	r3, [r7, #20]	@ zero_extendqisi2
+ 126 0046 1B09     		lsrs	r3, r3, #4
+ 127 0048 DBB2     		uxtb	r3, r3
+ 128 004a 1A46     		mov	r2, r3
+ 129 004c 9200     		lsls	r2, r2, #2
+ 130 004e 1344     		add	r3, r3, r2
+ 131 0050 5B00     		lsls	r3, r3, #1
+ 132 0052 DAB2     		uxtb	r2, r3
+ 133 0054 3B7D     		ldrb	r3, [r7, #20]	@ zero_extendqisi2
+ 134 0056 03F00F03 		and	r3, r3, #15
+ 135 005a DBB2     		uxtb	r3, r3
+ 136 005c 1344     		add	r3, r3, r2
+ 137 005e DAB2     		uxtb	r2, r3
+ 138              		.loc 1 85 27 discriminator 1
+ 139 0060 FB68     		ldr	r3, [r7, #12]
+ 140 0062 1A70     		strb	r2, [r3]
+ 141              	.L6:
+  86:../../CM7/Core/Src/main.c ****     if (min)     *min     = BCD2BIN(sTime.Minutes);
+ 142              		.loc 1 86 8
+ 143 0064 BB68     		ldr	r3, [r7, #8]
+ 144 0066 002B     		cmp	r3, #0
+ 145 0068 0FD0     		beq	.L7
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 5
+
+
+ 146              		.loc 1 86 29 discriminator 1
+ 147 006a 7B7D     		ldrb	r3, [r7, #21]	@ zero_extendqisi2
+ 148 006c 1B09     		lsrs	r3, r3, #4
+ 149 006e DBB2     		uxtb	r3, r3
+ 150 0070 1A46     		mov	r2, r3
+ 151 0072 9200     		lsls	r2, r2, #2
+ 152 0074 1344     		add	r3, r3, r2
+ 153 0076 5B00     		lsls	r3, r3, #1
+ 154 0078 DAB2     		uxtb	r2, r3
+ 155 007a 7B7D     		ldrb	r3, [r7, #21]	@ zero_extendqisi2
+ 156 007c 03F00F03 		and	r3, r3, #15
+ 157 0080 DBB2     		uxtb	r3, r3
+ 158 0082 1344     		add	r3, r3, r2
+ 159 0084 DAB2     		uxtb	r2, r3
+ 160              		.loc 1 86 27 discriminator 1
+ 161 0086 BB68     		ldr	r3, [r7, #8]
+ 162 0088 1A70     		strb	r2, [r3]
+ 163              	.L7:
+  87:../../CM7/Core/Src/main.c ****     if (sec)     *sec     = BCD2BIN(sTime.Seconds);
+ 164              		.loc 1 87 8
+ 165 008a 7B68     		ldr	r3, [r7, #4]
+ 166 008c 002B     		cmp	r3, #0
+ 167 008e 0FD0     		beq	.L8
+ 168              		.loc 1 87 29 discriminator 1
+ 169 0090 BB7D     		ldrb	r3, [r7, #22]	@ zero_extendqisi2
+ 170 0092 1B09     		lsrs	r3, r3, #4
+ 171 0094 DBB2     		uxtb	r3, r3
+ 172 0096 1A46     		mov	r2, r3
+ 173 0098 9200     		lsls	r2, r2, #2
+ 174 009a 1344     		add	r3, r3, r2
+ 175 009c 5B00     		lsls	r3, r3, #1
+ 176 009e DAB2     		uxtb	r2, r3
+ 177 00a0 BB7D     		ldrb	r3, [r7, #22]	@ zero_extendqisi2
+ 178 00a2 03F00F03 		and	r3, r3, #15
+ 179 00a6 DBB2     		uxtb	r3, r3
+ 180 00a8 1344     		add	r3, r3, r2
+ 181 00aa DAB2     		uxtb	r2, r3
+ 182              		.loc 1 87 27 discriminator 1
+ 183 00ac 7B68     		ldr	r3, [r7, #4]
+ 184 00ae 1A70     		strb	r2, [r3]
+ 185              	.L8:
+  88:../../CM7/Core/Src/main.c ****     if (year)    *year    = BCD2BIN(sDate.Year);     /* 例：0x26 -> 26，表�? 2026 */
+ 186              		.loc 1 88 8
+ 187 00b0 3B68     		ldr	r3, [r7]
+ 188 00b2 002B     		cmp	r3, #0
+ 189 00b4 0FD0     		beq	.L9
+ 190              		.loc 1 88 29 discriminator 1
+ 191 00b6 FB7C     		ldrb	r3, [r7, #19]	@ zero_extendqisi2
+ 192 00b8 1B09     		lsrs	r3, r3, #4
+ 193 00ba DBB2     		uxtb	r3, r3
+ 194 00bc 1A46     		mov	r2, r3
+ 195 00be 9200     		lsls	r2, r2, #2
+ 196 00c0 1344     		add	r3, r3, r2
+ 197 00c2 5B00     		lsls	r3, r3, #1
+ 198 00c4 DAB2     		uxtb	r2, r3
+ 199 00c6 FB7C     		ldrb	r3, [r7, #19]	@ zero_extendqisi2
+ 200 00c8 03F00F03 		and	r3, r3, #15
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 6
+
+
+ 201 00cc DBB2     		uxtb	r3, r3
+ 202 00ce 1344     		add	r3, r3, r2
+ 203 00d0 DAB2     		uxtb	r2, r3
+ 204              		.loc 1 88 27 discriminator 1
+ 205 00d2 3B68     		ldr	r3, [r7]
+ 206 00d4 1A70     		strb	r2, [r3]
+ 207              	.L9:
+  89:../../CM7/Core/Src/main.c ****     if (month)   *month   = BCD2BIN(sDate.Month);
+ 208              		.loc 1 89 8
+ 209 00d6 3B6B     		ldr	r3, [r7, #48]
+ 210 00d8 002B     		cmp	r3, #0
+ 211 00da 0FD0     		beq	.L10
+ 212              		.loc 1 89 29 discriminator 1
+ 213 00dc 7B7C     		ldrb	r3, [r7, #17]	@ zero_extendqisi2
+ 214 00de 1B09     		lsrs	r3, r3, #4
+ 215 00e0 DBB2     		uxtb	r3, r3
+ 216 00e2 1A46     		mov	r2, r3
+ 217 00e4 9200     		lsls	r2, r2, #2
+ 218 00e6 1344     		add	r3, r3, r2
+ 219 00e8 5B00     		lsls	r3, r3, #1
+ 220 00ea DAB2     		uxtb	r2, r3
+ 221 00ec 7B7C     		ldrb	r3, [r7, #17]	@ zero_extendqisi2
+ 222 00ee 03F00F03 		and	r3, r3, #15
+ 223 00f2 DBB2     		uxtb	r3, r3
+ 224 00f4 1344     		add	r3, r3, r2
+ 225 00f6 DAB2     		uxtb	r2, r3
+ 226              		.loc 1 89 27 discriminator 1
+ 227 00f8 3B6B     		ldr	r3, [r7, #48]
+ 228 00fa 1A70     		strb	r2, [r3]
+ 229              	.L10:
+  90:../../CM7/Core/Src/main.c ****     if (date)     *date    = BCD2BIN(sDate.Date);
+ 230              		.loc 1 90 8
+ 231 00fc 7B6B     		ldr	r3, [r7, #52]
+ 232 00fe 002B     		cmp	r3, #0
+ 233 0100 0FD0     		beq	.L11
+ 234              		.loc 1 90 30 discriminator 1
+ 235 0102 BB7C     		ldrb	r3, [r7, #18]	@ zero_extendqisi2
+ 236 0104 1B09     		lsrs	r3, r3, #4
+ 237 0106 DBB2     		uxtb	r3, r3
+ 238 0108 1A46     		mov	r2, r3
+ 239 010a 9200     		lsls	r2, r2, #2
+ 240 010c 1344     		add	r3, r3, r2
+ 241 010e 5B00     		lsls	r3, r3, #1
+ 242 0110 DAB2     		uxtb	r2, r3
+ 243 0112 BB7C     		ldrb	r3, [r7, #18]	@ zero_extendqisi2
+ 244 0114 03F00F03 		and	r3, r3, #15
+ 245 0118 DBB2     		uxtb	r3, r3
+ 246 011a 1344     		add	r3, r3, r2
+ 247 011c DAB2     		uxtb	r2, r3
+ 248              		.loc 1 90 28 discriminator 1
+ 249 011e 7B6B     		ldr	r3, [r7, #52]
+ 250 0120 1A70     		strb	r2, [r3]
+ 251              	.L11:
+  91:../../CM7/Core/Src/main.c ****     if (weekday) *weekday = BCD2BIN(sDate.WeekDay);   /* 1~7 */
+ 252              		.loc 1 91 8
+ 253 0122 BB6B     		ldr	r3, [r7, #56]
+ 254 0124 002B     		cmp	r3, #0
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 7
+
+
+ 255 0126 0FD0     		beq	.L13
+ 256              		.loc 1 91 29 discriminator 1
+ 257 0128 3B7C     		ldrb	r3, [r7, #16]	@ zero_extendqisi2
+ 258 012a 1B09     		lsrs	r3, r3, #4
+ 259 012c DBB2     		uxtb	r3, r3
+ 260 012e 1A46     		mov	r2, r3
+ 261 0130 9200     		lsls	r2, r2, #2
+ 262 0132 1344     		add	r3, r3, r2
+ 263 0134 5B00     		lsls	r3, r3, #1
+ 264 0136 DAB2     		uxtb	r2, r3
+ 265 0138 3B7C     		ldrb	r3, [r7, #16]	@ zero_extendqisi2
+ 266 013a 03F00F03 		and	r3, r3, #15
+ 267 013e DBB2     		uxtb	r3, r3
+ 268 0140 1344     		add	r3, r3, r2
+ 269 0142 DAB2     		uxtb	r2, r3
+ 270              		.loc 1 91 27 discriminator 1
+ 271 0144 BB6B     		ldr	r3, [r7, #56]
+ 272 0146 1A70     		strb	r2, [r3]
+ 273              	.L13:
+  92:../../CM7/Core/Src/main.c ****     
+  93:../../CM7/Core/Src/main.c **** }
+ 274              		.loc 1 93 1
+ 275 0148 00BF     		nop
+ 276 014a 2837     		adds	r7, r7, #40
+ 277              	.LCFI8:
+ 278              		.cfi_def_cfa_offset 8
+ 279 014c BD46     		mov	sp, r7
+ 280              	.LCFI9:
+ 281              		.cfi_def_cfa_register 13
+ 282              		@ sp needed
+ 283 014e 80BD     		pop	{r7, pc}
+ 284              	.L15:
+ 285              		.align	2
+ 286              	.L14:
+ 287 0150 00000000 		.word	hrtc
+ 288              		.cfi_endproc
+ 289              	.LFE148:
+ 291              		.section	.rodata
+ 292              		.align	2
+ 293              	.LC0:
+ 294 0000 32302530 		.ascii	"20%02u-%02u-%02u %02u:%02u:%02u Weekday=%u\015\012\000"
+ 294      32752D25 
+ 294      3032752D 
+ 294      25303275 
+ 294      20253032 
+ 295              		.section	.text.RTC_PrintExample,"ax",%progbits
+ 296              		.align	1
+ 297              		.global	RTC_PrintExample
+ 298              		.syntax unified
+ 299              		.thumb
+ 300              		.thumb_func
+ 302              	RTC_PrintExample:
+ 303              	.LFB149:
+  94:../../CM7/Core/Src/main.c **** 
+  95:../../CM7/Core/Src/main.c **** void RTC_PrintExample(void)
+  96:../../CM7/Core/Src/main.c **** {
+ 304              		.loc 1 96 1
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 8
+
+
+ 305              		.cfi_startproc
+ 306              		@ args = 0, pretend = 0, frame = 8
+ 307              		@ frame_needed = 1, uses_anonymous_args = 0
+ 308 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+ 309              	.LCFI10:
+ 310              		.cfi_def_cfa_offset 20
+ 311              		.cfi_offset 4, -20
+ 312              		.cfi_offset 5, -16
+ 313              		.cfi_offset 6, -12
+ 314              		.cfi_offset 7, -8
+ 315              		.cfi_offset 14, -4
+ 316 0002 87B0     		sub	sp, sp, #28
+ 317              	.LCFI11:
+ 318              		.cfi_def_cfa_offset 48
+ 319 0004 04AF     		add	r7, sp, #16
+ 320              	.LCFI12:
+ 321              		.cfi_def_cfa 7, 32
+  97:../../CM7/Core/Src/main.c ****     uint8_t h, m, s, y, mon, d, wd;
+  98:../../CM7/Core/Src/main.c **** 
+  99:../../CM7/Core/Src/main.c ****     RTC_ReadDateTime(&h, &m, &s, &y, &mon, &d, &wd);
+ 322              		.loc 1 99 5
+ 323 0006 3C1D     		adds	r4, r7, #4
+ 324 0008 7A1D     		adds	r2, r7, #5
+ 325 000a B91D     		adds	r1, r7, #6
+ 326 000c F81D     		adds	r0, r7, #7
+ 327 000e 7B1C     		adds	r3, r7, #1
+ 328 0010 0293     		str	r3, [sp, #8]
+ 329 0012 BB1C     		adds	r3, r7, #2
+ 330 0014 0193     		str	r3, [sp, #4]
+ 331 0016 FB1C     		adds	r3, r7, #3
+ 332 0018 0093     		str	r3, [sp]
+ 333 001a 2346     		mov	r3, r4
+ 334 001c FFF7FEFF 		bl	RTC_ReadDateTime
+ 100:../../CM7/Core/Src/main.c **** 
+ 101:../../CM7/Core/Src/main.c ****     printf("20%02u-%02u-%02u %02u:%02u:%02u Weekday=%u\r\n",
+ 335              		.loc 1 101 5
+ 336 0020 3B79     		ldrb	r3, [r7, #4]	@ zero_extendqisi2
+ 337 0022 1C46     		mov	r4, r3
+ 338 0024 FB78     		ldrb	r3, [r7, #3]	@ zero_extendqisi2
+ 339 0026 1D46     		mov	r5, r3
+ 340 0028 BB78     		ldrb	r3, [r7, #2]	@ zero_extendqisi2
+ 341 002a 1E46     		mov	r6, r3
+ 342 002c FB79     		ldrb	r3, [r7, #7]	@ zero_extendqisi2
+ 343 002e BA79     		ldrb	r2, [r7, #6]	@ zero_extendqisi2
+ 344 0030 7979     		ldrb	r1, [r7, #5]	@ zero_extendqisi2
+ 345 0032 7878     		ldrb	r0, [r7, #1]	@ zero_extendqisi2
+ 346 0034 0390     		str	r0, [sp, #12]
+ 347 0036 0291     		str	r1, [sp, #8]
+ 348 0038 0192     		str	r2, [sp, #4]
+ 349 003a 0093     		str	r3, [sp]
+ 350 003c 3346     		mov	r3, r6
+ 351 003e 2A46     		mov	r2, r5
+ 352 0040 2146     		mov	r1, r4
+ 353 0042 0548     		ldr	r0, .L17
+ 354 0044 FFF7FEFF 		bl	printf
+ 102:../../CM7/Core/Src/main.c ****            y, mon, d, h, m, s, wd);
+ 103:../../CM7/Core/Src/main.c ****            HAL_Delay(1000);
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 9
+
+
+ 355              		.loc 1 103 12
+ 356 0048 4FF47A70 		mov	r0, #1000
+ 357 004c FFF7FEFF 		bl	HAL_Delay
+ 104:../../CM7/Core/Src/main.c **** }
+ 358              		.loc 1 104 1
+ 359 0050 00BF     		nop
+ 360 0052 0C37     		adds	r7, r7, #12
+ 361              	.LCFI13:
+ 362              		.cfi_def_cfa_offset 20
+ 363 0054 BD46     		mov	sp, r7
+ 364              	.LCFI14:
+ 365              		.cfi_def_cfa_register 13
+ 366              		@ sp needed
+ 367 0056 F0BD     		pop	{r4, r5, r6, r7, pc}
+ 368              	.L18:
+ 369              		.align	2
+ 370              	.L17:
+ 371 0058 00000000 		.word	.LC0
+ 372              		.cfi_endproc
+ 373              	.LFE149:
+ 375              		.section	.rodata
+ 376 002d 000000   		.align	2
+ 377              	.LC1:
+ 378 0030 424C3234 		.ascii	"BL24C16F driver test start\015\000"
+ 378      43313646 
+ 378      20647269 
+ 378      76657220 
+ 378      74657374 
+ 379              		.align	2
+ 380              	.LC2:
+ 381 004c 45455052 		.ascii	"EEPROM not ready, status=%d\015\012\000"
+ 381      4F4D206E 
+ 381      6F742072 
+ 381      65616479 
+ 381      2C207374 
+ 382 006a 0000     		.align	2
+ 383              	.LC3:
+ 384 006c 45455052 		.ascii	"EEPROM ready\015\000"
+ 384      4F4D2072 
+ 384      65616479 
+ 384      0D00
+ 385 007a 0000     		.align	2
+ 386              	.LC4:
+ 387 007c 45455052 		.ascii	"EEPROM write failed, status=%d\015\012\000"
+ 387      4F4D2077 
+ 387      72697465 
+ 387      20666169 
+ 387      6C65642C 
+ 388 009d 000000   		.align	2
+ 389              	.LC5:
+ 390 00a0 45455052 		.ascii	"EEPROM read failed, status=%d\015\012\000"
+ 390      4F4D2072 
+ 390      65616420 
+ 390      6661696C 
+ 390      65642C20 
+ 391              		.align	2
+ 392              	.LC6:
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 10
+
+
+ 393 00c0 45455052 		.ascii	"EEPROM read/write OK\015\000"
+ 393      4F4D2072 
+ 393      6561642F 
+ 393      77726974 
+ 393      65204F4B 
+ 394 00d6 0000     		.align	2
+ 395              	.LC7:
+ 396 00d8 45455052 		.ascii	"EEPROM data mismatch\015\000"
+ 396      4F4D2064 
+ 396      61746120 
+ 396      6D69736D 
+ 396      61746368 
+ 397 00ee 0000     		.align	2
+ 398              	.LC8:
+ 399 00f0 424C3234 		.ascii	"BL24C16F driver test done\015\000"
+ 399      43313646 
+ 399      20647269 
+ 399      76657220 
+ 399      74657374 
+ 400              		.section	.text.main,"ax",%progbits
+ 401              		.align	1
+ 402              		.global	main
+ 403              		.syntax unified
+ 404              		.thumb
+ 405              		.thumb_func
+ 407              	main:
+ 408              	.LFB150:
+ 105:../../CM7/Core/Src/main.c **** 
+ 106:../../CM7/Core/Src/main.c **** /* USER CODE END 0 */
+ 107:../../CM7/Core/Src/main.c **** 
+ 108:../../CM7/Core/Src/main.c **** /**
+ 109:../../CM7/Core/Src/main.c ****   * @brief  The application entry point.
+ 110:../../CM7/Core/Src/main.c ****   * @retval int
+ 111:../../CM7/Core/Src/main.c ****   */
+ 112:../../CM7/Core/Src/main.c **** int main(void)
+ 113:../../CM7/Core/Src/main.c **** {
+ 409              		.loc 1 113 1
+ 410              		.cfi_startproc
+ 411              		@ args = 0, pretend = 0, frame = 32
+ 412              		@ frame_needed = 1, uses_anonymous_args = 0
+ 413 0000 80B5     		push	{r7, lr}
+ 414              	.LCFI15:
+ 415              		.cfi_def_cfa_offset 8
+ 416              		.cfi_offset 7, -8
+ 417              		.cfi_offset 14, -4
+ 418 0002 88B0     		sub	sp, sp, #32
+ 419              	.LCFI16:
+ 420              		.cfi_def_cfa_offset 40
+ 421 0004 00AF     		add	r7, sp, #0
+ 422              	.LCFI17:
+ 423              		.cfi_def_cfa_register 7
+ 114:../../CM7/Core/Src/main.c **** 
+ 115:../../CM7/Core/Src/main.c ****   /* USER CODE BEGIN 1 */
+ 116:../../CM7/Core/Src/main.c **** 
+ 117:../../CM7/Core/Src/main.c ****   /* USER CODE END 1 */
+ 118:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN Boot_Mode_Sequence_0 */
+ 119:../../CM7/Core/Src/main.c ****   int32_t timeout;
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 11
+
+
+ 120:../../CM7/Core/Src/main.c **** /* USER CODE END Boot_Mode_Sequence_0 */
+ 121:../../CM7/Core/Src/main.c **** 
+ 122:../../CM7/Core/Src/main.c ****   /* MPU Configuration--------------------------------------------------------*/
+ 123:../../CM7/Core/Src/main.c ****   MPU_Config();
+ 424              		.loc 1 123 3
+ 425 0006 FFF7FEFF 		bl	MPU_Config
+ 124:../../CM7/Core/Src/main.c **** 
+ 125:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN Boot_Mode_Sequence_1 */
+ 126:../../CM7/Core/Src/main.c ****   /* Wait until CPU2 boots and enters in stop mode or timeout*/
+ 127:../../CM7/Core/Src/main.c ****   timeout = 0xFFFF;
+ 426              		.loc 1 127 11
+ 427 000a 4FF6FF73 		movw	r3, #65535
+ 428 000e FB61     		str	r3, [r7, #28]
+ 128:../../CM7/Core/Src/main.c ****   while((__HAL_RCC_GET_FLAG(RCC_FLAG_D2CKRDY) != RESET) && (timeout-- > 0));
+ 429              		.loc 1 128 8
+ 430 0010 00BF     		nop
+ 431              	.L21:
+ 432              		.loc 1 128 10 discriminator 2
+ 433 0012 5B4B     		ldr	r3, .L32
+ 434 0014 1B68     		ldr	r3, [r3]
+ 435 0016 03F40043 		and	r3, r3, #32768
+ 436              		.loc 1 128 57 discriminator 2
+ 437 001a 002B     		cmp	r3, #0
+ 438 001c 04D0     		beq	.L20
+ 439              		.loc 1 128 68 discriminator 1
+ 440 001e FB69     		ldr	r3, [r7, #28]
+ 441 0020 5A1E     		subs	r2, r3, #1
+ 442 0022 FA61     		str	r2, [r7, #28]
+ 443              		.loc 1 128 57 discriminator 1
+ 444 0024 002B     		cmp	r3, #0
+ 445 0026 F4DC     		bgt	.L21
+ 446              	.L20:
+ 129:../../CM7/Core/Src/main.c ****   if ( timeout < 0 )
+ 447              		.loc 1 129 6
+ 448 0028 FB69     		ldr	r3, [r7, #28]
+ 449 002a 002B     		cmp	r3, #0
+ 450 002c 01DA     		bge	.L22
+ 130:../../CM7/Core/Src/main.c ****   {
+ 131:../../CM7/Core/Src/main.c ****   Error_Handler();
+ 451              		.loc 1 131 3
+ 452 002e FFF7FEFF 		bl	Error_Handler
+ 453              	.L22:
+ 132:../../CM7/Core/Src/main.c ****   }
+ 133:../../CM7/Core/Src/main.c **** /* USER CODE END Boot_Mode_Sequence_1 */
+ 134:../../CM7/Core/Src/main.c ****   /* MCU Configuration--------------------------------------------------------*/
+ 135:../../CM7/Core/Src/main.c **** 
+ 136:../../CM7/Core/Src/main.c ****   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
+ 137:../../CM7/Core/Src/main.c ****   HAL_Init();
+ 454              		.loc 1 137 3
+ 455 0032 FFF7FEFF 		bl	HAL_Init
+ 138:../../CM7/Core/Src/main.c **** 
+ 139:../../CM7/Core/Src/main.c ****   /* USER CODE BEGIN Init */
+ 140:../../CM7/Core/Src/main.c **** 
+ 141:../../CM7/Core/Src/main.c ****   /* USER CODE END Init */
+ 142:../../CM7/Core/Src/main.c **** 
+ 143:../../CM7/Core/Src/main.c ****   /* Configure the system clock */
+ 144:../../CM7/Core/Src/main.c ****   SystemClock_Config();
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 12
+
+
+ 456              		.loc 1 144 3
+ 457 0036 FFF7FEFF 		bl	SystemClock_Config
+ 458              	.LBB4:
+ 145:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN Boot_Mode_Sequence_2 */
+ 146:../../CM7/Core/Src/main.c **** /* When system initialization is finished, Cortex-M7 will release Cortex-M4 by means of
+ 147:../../CM7/Core/Src/main.c **** HSEM notification */
+ 148:../../CM7/Core/Src/main.c **** /*HW semaphore Clock enable*/
+ 149:../../CM7/Core/Src/main.c **** __HAL_RCC_HSEM_CLK_ENABLE();
+ 459              		.loc 1 149 1
+ 460 003a 514B     		ldr	r3, .L32
+ 461 003c D3F8E030 		ldr	r3, [r3, #224]
+ 462 0040 4F4A     		ldr	r2, .L32
+ 463 0042 43F00073 		orr	r3, r3, #33554432
+ 464 0046 C2F8E030 		str	r3, [r2, #224]
+ 465 004a 4D4B     		ldr	r3, .L32
+ 466 004c D3F8E030 		ldr	r3, [r3, #224]
+ 467 0050 03F00073 		and	r3, r3, #33554432
+ 468 0054 7B60     		str	r3, [r7, #4]
+ 469 0056 7B68     		ldr	r3, [r7, #4]
+ 470              	.LBE4:
+ 150:../../CM7/Core/Src/main.c **** /*Take HSEM */
+ 151:../../CM7/Core/Src/main.c **** HAL_HSEM_FastTake(HSEM_ID_0);
+ 471              		.loc 1 151 1
+ 472 0058 0020     		movs	r0, #0
+ 473 005a FFF7FEFF 		bl	HAL_HSEM_FastTake
+ 152:../../CM7/Core/Src/main.c **** /*Release HSEM in order to notify the CPU2(CM4)*/
+ 153:../../CM7/Core/Src/main.c **** HAL_HSEM_Release(HSEM_ID_0,0);
+ 474              		.loc 1 153 1
+ 475 005e 0021     		movs	r1, #0
+ 476 0060 0020     		movs	r0, #0
+ 477 0062 FFF7FEFF 		bl	HAL_HSEM_Release
+ 154:../../CM7/Core/Src/main.c **** /* wait until CPU2 wakes up from stop mode */
+ 155:../../CM7/Core/Src/main.c **** timeout = 0xFFFF;
+ 478              		.loc 1 155 9
+ 479 0066 4FF6FF73 		movw	r3, #65535
+ 480 006a FB61     		str	r3, [r7, #28]
+ 156:../../CM7/Core/Src/main.c **** while((__HAL_RCC_GET_FLAG(RCC_FLAG_D2CKRDY) == RESET) && (timeout-- > 0));
+ 481              		.loc 1 156 6
+ 482 006c 00BF     		nop
+ 483              	.L24:
+ 484              		.loc 1 156 8 discriminator 2
+ 485 006e 444B     		ldr	r3, .L32
+ 486 0070 1B68     		ldr	r3, [r3]
+ 487 0072 03F40043 		and	r3, r3, #32768
+ 488              		.loc 1 156 55 discriminator 2
+ 489 0076 002B     		cmp	r3, #0
+ 490 0078 04D1     		bne	.L23
+ 491              		.loc 1 156 66 discriminator 1
+ 492 007a FB69     		ldr	r3, [r7, #28]
+ 493 007c 5A1E     		subs	r2, r3, #1
+ 494 007e FA61     		str	r2, [r7, #28]
+ 495              		.loc 1 156 55 discriminator 1
+ 496 0080 002B     		cmp	r3, #0
+ 497 0082 F4DC     		bgt	.L24
+ 498              	.L23:
+ 157:../../CM7/Core/Src/main.c **** if ( timeout < 0 )
+ 499              		.loc 1 157 4
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 13
+
+
+ 500 0084 FB69     		ldr	r3, [r7, #28]
+ 501 0086 002B     		cmp	r3, #0
+ 502 0088 01DA     		bge	.L25
+ 158:../../CM7/Core/Src/main.c **** {
+ 159:../../CM7/Core/Src/main.c **** Error_Handler();
+ 503              		.loc 1 159 1
+ 504 008a FFF7FEFF 		bl	Error_Handler
+ 505              	.L25:
+ 160:../../CM7/Core/Src/main.c **** }
+ 161:../../CM7/Core/Src/main.c **** /* USER CODE END Boot_Mode_Sequence_2 */
+ 162:../../CM7/Core/Src/main.c **** 
+ 163:../../CM7/Core/Src/main.c ****   /* USER CODE BEGIN SysInit */
+ 164:../../CM7/Core/Src/main.c **** 
+ 165:../../CM7/Core/Src/main.c ****   /* USER CODE END SysInit */
+ 166:../../CM7/Core/Src/main.c **** 
+ 167:../../CM7/Core/Src/main.c ****   /* Initialize all configured peripherals */
+ 168:../../CM7/Core/Src/main.c ****   MX_GPIO_Init();
+ 506              		.loc 1 168 3
+ 507 008e FFF7FEFF 		bl	MX_GPIO_Init
+ 169:../../CM7/Core/Src/main.c ****   MX_DMA_Init();
+ 508              		.loc 1 169 3
+ 509 0092 FFF7FEFF 		bl	MX_DMA_Init
+ 170:../../CM7/Core/Src/main.c ****   MX_USART1_UART_Init();
+ 510              		.loc 1 170 3
+ 511 0096 FFF7FEFF 		bl	MX_USART1_UART_Init
+ 171:../../CM7/Core/Src/main.c ****  // MX_IWDG1_Init();
+ 172:../../CM7/Core/Src/main.c ****   MX_RTC_Init();
+ 512              		.loc 1 172 3
+ 513 009a FFF7FEFF 		bl	MX_RTC_Init
+ 173:../../CM7/Core/Src/main.c ****   MX_I2C4_Init();
+ 514              		.loc 1 173 3
+ 515 009e FFF7FEFF 		bl	MX_I2C4_Init
+ 174:../../CM7/Core/Src/main.c ****   /* USER CODE BEGIN 2 */
+ 175:../../CM7/Core/Src/main.c ****   BL24C16F_HandleTypeDef eeprom;
+ 176:../../CM7/Core/Src/main.c ****   uint8_t write_buf[4] = {0x11, 0x22, 0x33, 0x44};
+ 516              		.loc 1 176 11
+ 517 00a2 384B     		ldr	r3, .L32+4
+ 518 00a4 FB60     		str	r3, [r7, #12]
+ 177:../../CM7/Core/Src/main.c ****   uint8_t read_buf[4] = {0};
+ 519              		.loc 1 177 11
+ 520 00a6 0023     		movs	r3, #0
+ 521 00a8 BB60     		str	r3, [r7, #8]
+ 178:../../CM7/Core/Src/main.c ****   HAL_StatusTypeDef eeprom_status;
+ 179:../../CM7/Core/Src/main.c **** 
+ 180:../../CM7/Core/Src/main.c ****   BL24C16F_Init(&eeprom, &hi2c4);
+ 522              		.loc 1 180 3
+ 523 00aa 07F11003 		add	r3, r7, #16
+ 524 00ae 3649     		ldr	r1, .L32+8
+ 525 00b0 1846     		mov	r0, r3
+ 526 00b2 FFF7FEFF 		bl	BL24C16F_Init
+ 181:../../CM7/Core/Src/main.c **** 
+ 182:../../CM7/Core/Src/main.c ****   printf("BL24C16F driver test start\r\n");
+ 527              		.loc 1 182 3
+ 528 00b6 3548     		ldr	r0, .L32+12
+ 529 00b8 FFF7FEFF 		bl	puts
+ 183:../../CM7/Core/Src/main.c **** 
+ 184:../../CM7/Core/Src/main.c ****   eeprom_status = BL24C16F_IsReady(&eeprom);
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 14
+
+
+ 530              		.loc 1 184 19
+ 531 00bc 07F11003 		add	r3, r7, #16
+ 532 00c0 1846     		mov	r0, r3
+ 533 00c2 FFF7FEFF 		bl	BL24C16F_IsReady
+ 534 00c6 0346     		mov	r3, r0
+ 535 00c8 FB76     		strb	r3, [r7, #27]
+ 185:../../CM7/Core/Src/main.c ****   if (eeprom_status != HAL_OK)
+ 536              		.loc 1 185 6
+ 537 00ca FB7E     		ldrb	r3, [r7, #27]	@ zero_extendqisi2
+ 538 00cc 002B     		cmp	r3, #0
+ 539 00ce 05D0     		beq	.L26
+ 186:../../CM7/Core/Src/main.c ****   {
+ 187:../../CM7/Core/Src/main.c ****     printf("EEPROM not ready, status=%d\r\n", eeprom_status);
+ 540              		.loc 1 187 5
+ 541 00d0 FB7E     		ldrb	r3, [r7, #27]	@ zero_extendqisi2
+ 542 00d2 1946     		mov	r1, r3
+ 543 00d4 2E48     		ldr	r0, .L32+16
+ 544 00d6 FFF7FEFF 		bl	printf
+ 545 00da 3AE0     		b	.L27
+ 546              	.L26:
+ 188:../../CM7/Core/Src/main.c ****   }
+ 189:../../CM7/Core/Src/main.c ****   else
+ 190:../../CM7/Core/Src/main.c ****   {
+ 191:../../CM7/Core/Src/main.c ****     printf("EEPROM ready\r\n");
+ 547              		.loc 1 191 5
+ 548 00dc 2D48     		ldr	r0, .L32+20
+ 549 00de FFF7FEFF 		bl	puts
+ 192:../../CM7/Core/Src/main.c **** 
+ 193:../../CM7/Core/Src/main.c ****     eeprom_status = BL24C16F_Write(&eeprom, 0x0000, write_buf, sizeof(write_buf));
+ 550              		.loc 1 193 21
+ 551 00e2 07F10C02 		add	r2, r7, #12
+ 552 00e6 07F11000 		add	r0, r7, #16
+ 553 00ea 0423     		movs	r3, #4
+ 554 00ec 0021     		movs	r1, #0
+ 555 00ee FFF7FEFF 		bl	BL24C16F_Write
+ 556 00f2 0346     		mov	r3, r0
+ 557 00f4 FB76     		strb	r3, [r7, #27]
+ 194:../../CM7/Core/Src/main.c ****     if (eeprom_status != HAL_OK)
+ 558              		.loc 1 194 8
+ 559 00f6 FB7E     		ldrb	r3, [r7, #27]	@ zero_extendqisi2
+ 560 00f8 002B     		cmp	r3, #0
+ 561 00fa 05D0     		beq	.L28
+ 195:../../CM7/Core/Src/main.c ****     {
+ 196:../../CM7/Core/Src/main.c ****       printf("EEPROM write failed, status=%d\r\n", eeprom_status);
+ 562              		.loc 1 196 7
+ 563 00fc FB7E     		ldrb	r3, [r7, #27]	@ zero_extendqisi2
+ 564 00fe 1946     		mov	r1, r3
+ 565 0100 2548     		ldr	r0, .L32+24
+ 566 0102 FFF7FEFF 		bl	printf
+ 567 0106 24E0     		b	.L27
+ 568              	.L28:
+ 197:../../CM7/Core/Src/main.c ****     }
+ 198:../../CM7/Core/Src/main.c ****     else
+ 199:../../CM7/Core/Src/main.c ****     {
+ 200:../../CM7/Core/Src/main.c ****       eeprom_status = BL24C16F_Read(&eeprom, 0x0000, read_buf, sizeof(read_buf));
+ 569              		.loc 1 200 23
+ 570 0108 07F10802 		add	r2, r7, #8
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 15
+
+
+ 571 010c 07F11000 		add	r0, r7, #16
+ 572 0110 0423     		movs	r3, #4
+ 573 0112 0021     		movs	r1, #0
+ 574 0114 FFF7FEFF 		bl	BL24C16F_Read
+ 575 0118 0346     		mov	r3, r0
+ 576 011a FB76     		strb	r3, [r7, #27]
+ 201:../../CM7/Core/Src/main.c ****       if (eeprom_status != HAL_OK)
+ 577              		.loc 1 201 10
+ 578 011c FB7E     		ldrb	r3, [r7, #27]	@ zero_extendqisi2
+ 579 011e 002B     		cmp	r3, #0
+ 580 0120 05D0     		beq	.L29
+ 202:../../CM7/Core/Src/main.c ****       {
+ 203:../../CM7/Core/Src/main.c ****         printf("EEPROM read failed, status=%d\r\n", eeprom_status);
+ 581              		.loc 1 203 9
+ 582 0122 FB7E     		ldrb	r3, [r7, #27]	@ zero_extendqisi2
+ 583 0124 1946     		mov	r1, r3
+ 584 0126 1D48     		ldr	r0, .L32+28
+ 585 0128 FFF7FEFF 		bl	printf
+ 586 012c 11E0     		b	.L27
+ 587              	.L29:
+ 588              	.LBB5:
+ 204:../../CM7/Core/Src/main.c ****       }
+ 205:../../CM7/Core/Src/main.c ****       else if (memcmp(write_buf, read_buf, sizeof(read_buf)) == 0)
+ 589              		.loc 1 205 16
+ 590 012e 07F10801 		add	r1, r7, #8
+ 591 0132 07F10C03 		add	r3, r7, #12
+ 592 0136 0422     		movs	r2, #4
+ 593 0138 1846     		mov	r0, r3
+ 594 013a FFF7FEFF 		bl	memcmp
+ 595 013e 0346     		mov	r3, r0
+ 596              		.loc 1 205 15 discriminator 1
+ 597 0140 002B     		cmp	r3, #0
+ 598 0142 03D1     		bne	.L30
+ 206:../../CM7/Core/Src/main.c ****       {
+ 207:../../CM7/Core/Src/main.c ****         printf("EEPROM read/write OK\r\n");
+ 599              		.loc 1 207 9
+ 600 0144 1648     		ldr	r0, .L32+32
+ 601 0146 FFF7FEFF 		bl	puts
+ 602 014a 02E0     		b	.L27
+ 603              	.L30:
+ 208:../../CM7/Core/Src/main.c ****       }
+ 209:../../CM7/Core/Src/main.c ****       else
+ 210:../../CM7/Core/Src/main.c ****       {
+ 211:../../CM7/Core/Src/main.c ****         printf("EEPROM data mismatch\r\n");
+ 604              		.loc 1 211 9
+ 605 014c 1548     		ldr	r0, .L32+36
+ 606 014e FFF7FEFF 		bl	puts
+ 607              	.L27:
+ 608              	.LBE5:
+ 212:../../CM7/Core/Src/main.c ****       }
+ 213:../../CM7/Core/Src/main.c ****     }
+ 214:../../CM7/Core/Src/main.c ****   }
+ 215:../../CM7/Core/Src/main.c **** 
+ 216:../../CM7/Core/Src/main.c ****   printf("BL24C16F driver test done\r\n");
+ 609              		.loc 1 216 3
+ 610 0152 1548     		ldr	r0, .L32+40
+ 611 0154 FFF7FEFF 		bl	puts
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 16
+
+
+ 612              	.L31:
+ 217:../../CM7/Core/Src/main.c **** 
+ 218:../../CM7/Core/Src/main.c ****   /* USER CODE END 2 */
+ 219:../../CM7/Core/Src/main.c **** 
+ 220:../../CM7/Core/Src/main.c ****   /* Infinite loop */
+ 221:../../CM7/Core/Src/main.c ****   /* USER CODE BEGIN WHILE */
+ 222:../../CM7/Core/Src/main.c ****   while (1)
+ 223:../../CM7/Core/Src/main.c ****   {
+ 224:../../CM7/Core/Src/main.c ****     /* USER CODE END WHILE */
+ 225:../../CM7/Core/Src/main.c **** 
+ 226:../../CM7/Core/Src/main.c ****     /* USER CODE BEGIN 3 */
+ 227:../../CM7/Core/Src/main.c ****     HAL_GPIO_WritePin(GPIOA,GPIO_PIN_3,GPIO_PIN_RESET);
+ 613              		.loc 1 227 5
+ 614 0158 0022     		movs	r2, #0
+ 615 015a 0821     		movs	r1, #8
+ 616 015c 1348     		ldr	r0, .L32+44
+ 617 015e FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 228:../../CM7/Core/Src/main.c ****     HAL_Delay(1000);
+ 618              		.loc 1 228 5
+ 619 0162 4FF47A70 		mov	r0, #1000
+ 620 0166 FFF7FEFF 		bl	HAL_Delay
+ 229:../../CM7/Core/Src/main.c ****     HAL_GPIO_WritePin(GPIOB,GPIO_PIN_1,GPIO_PIN_RESET);
+ 621              		.loc 1 229 5
+ 622 016a 0022     		movs	r2, #0
+ 623 016c 0221     		movs	r1, #2
+ 624 016e 1048     		ldr	r0, .L32+48
+ 625 0170 FFF7FEFF 		bl	HAL_GPIO_WritePin
+ 230:../../CM7/Core/Src/main.c ****     HAL_Delay(1000);
+ 626              		.loc 1 230 5 discriminator 1
+ 627 0174 4FF47A70 		mov	r0, #1000
+ 628 0178 FFF7FEFF 		bl	HAL_Delay
+ 227:../../CM7/Core/Src/main.c ****     HAL_Delay(1000);
+ 629              		.loc 1 227 5
+ 630 017c 00BF     		nop
+ 631 017e EBE7     		b	.L31
+ 632              	.L33:
+ 633              		.align	2
+ 634              	.L32:
+ 635 0180 00440258 		.word	1476543488
+ 636 0184 11223344 		.word	1144201745
+ 637 0188 00000000 		.word	hi2c4
+ 638 018c 30000000 		.word	.LC1
+ 639 0190 4C000000 		.word	.LC2
+ 640 0194 6C000000 		.word	.LC3
+ 641 0198 7C000000 		.word	.LC4
+ 642 019c A0000000 		.word	.LC5
+ 643 01a0 C0000000 		.word	.LC6
+ 644 01a4 D8000000 		.word	.LC7
+ 645 01a8 F0000000 		.word	.LC8
+ 646 01ac 00000258 		.word	1476526080
+ 647 01b0 00040258 		.word	1476527104
+ 648              		.cfi_endproc
+ 649              	.LFE150:
+ 651              		.section	.text.SystemClock_Config,"ax",%progbits
+ 652              		.align	1
+ 653              		.global	SystemClock_Config
+ 654              		.syntax unified
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 17
+
+
+ 655              		.thumb
+ 656              		.thumb_func
+ 658              	SystemClock_Config:
+ 659              	.LFB151:
+ 231:../../CM7/Core/Src/main.c ****    // HAL_UART_Transmit_DMA(&huart1,(uint8_t *)"hello dma\r\n",11);
+ 232:../../CM7/Core/Src/main.c ****    // HAL_Delay(1000);
+ 233:../../CM7/Core/Src/main.c ****     /*printf("runing\r\n");
+ 234:../../CM7/Core/Src/main.c ****     HAL_IWDG_Refresh(&hiwdg1);
+ 235:../../CM7/Core/Src/main.c ****     HAL_Delay(1000);*/
+ 236:../../CM7/Core/Src/main.c **** 
+ 237:../../CM7/Core/Src/main.c ****     //RTC_PrintExample();
+ 238:../../CM7/Core/Src/main.c ****   }
+ 239:../../CM7/Core/Src/main.c ****   /* USER CODE END 3 */
+ 240:../../CM7/Core/Src/main.c **** }
+ 241:../../CM7/Core/Src/main.c **** 
+ 242:../../CM7/Core/Src/main.c **** /**
+ 243:../../CM7/Core/Src/main.c ****   * @brief System Clock Configuration
+ 244:../../CM7/Core/Src/main.c ****   * @retval None
+ 245:../../CM7/Core/Src/main.c ****   */
+ 246:../../CM7/Core/Src/main.c **** void SystemClock_Config(void)
+ 247:../../CM7/Core/Src/main.c **** {
+ 660              		.loc 1 247 1
+ 661              		.cfi_startproc
+ 662              		@ args = 0, pretend = 0, frame = 120
+ 663              		@ frame_needed = 1, uses_anonymous_args = 0
+ 664 0000 80B5     		push	{r7, lr}
+ 665              	.LCFI18:
+ 666              		.cfi_def_cfa_offset 8
+ 667              		.cfi_offset 7, -8
+ 668              		.cfi_offset 14, -4
+ 669 0002 9EB0     		sub	sp, sp, #120
+ 670              	.LCFI19:
+ 671              		.cfi_def_cfa_offset 128
+ 672 0004 00AF     		add	r7, sp, #0
+ 673              	.LCFI20:
+ 674              		.cfi_def_cfa_register 7
+ 248:../../CM7/Core/Src/main.c ****   RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+ 675              		.loc 1 248 22
+ 676 0006 07F12C03 		add	r3, r7, #44
+ 677 000a 4C22     		movs	r2, #76
+ 678 000c 0021     		movs	r1, #0
+ 679 000e 1846     		mov	r0, r3
+ 680 0010 FFF7FEFF 		bl	memset
+ 249:../../CM7/Core/Src/main.c ****   RCC_ClkInitTypeDef RCC_ClkInitStruct = {0};
+ 681              		.loc 1 249 22
+ 682 0014 07F10C03 		add	r3, r7, #12
+ 683 0018 2022     		movs	r2, #32
+ 684 001a 0021     		movs	r1, #0
+ 685 001c 1846     		mov	r0, r3
+ 686 001e FFF7FEFF 		bl	memset
+ 250:../../CM7/Core/Src/main.c **** 
+ 251:../../CM7/Core/Src/main.c ****   /** Supply configuration update enable
+ 252:../../CM7/Core/Src/main.c ****   */
+ 253:../../CM7/Core/Src/main.c ****   HAL_PWREx_ConfigSupply(PWR_LDO_SUPPLY);
+ 687              		.loc 1 253 3
+ 688 0022 0220     		movs	r0, #2
+ 689 0024 FFF7FEFF 		bl	HAL_PWREx_ConfigSupply
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 18
+
+
+ 690              	.LBB6:
+ 254:../../CM7/Core/Src/main.c **** 
+ 255:../../CM7/Core/Src/main.c ****   /** Configure the main internal regulator output voltage
+ 256:../../CM7/Core/Src/main.c ****   */
+ 257:../../CM7/Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE1);
+ 691              		.loc 1 257 3
+ 692 0028 0023     		movs	r3, #0
+ 693 002a BB60     		str	r3, [r7, #8]
+ 694              		.loc 1 257 3 is_stmt 0 discriminator 2
+ 695 002c 4A4B     		ldr	r3, .L40
+ 696 002e DB6A     		ldr	r3, [r3, #44]
+ 697 0030 494A     		ldr	r2, .L40
+ 698 0032 23F00103 		bic	r3, r3, #1
+ 699 0036 D362     		str	r3, [r2, #44]
+ 700 0038 474B     		ldr	r3, .L40
+ 701 003a DB6A     		ldr	r3, [r3, #44]
+ 702 003c 03F00103 		and	r3, r3, #1
+ 703 0040 BB60     		str	r3, [r7, #8]
+ 704 0042 464B     		ldr	r3, .L40+4
+ 705 0044 9B69     		ldr	r3, [r3, #24]
+ 706 0046 454A     		ldr	r2, .L40+4
+ 707 0048 43F44043 		orr	r3, r3, #49152
+ 708 004c 9361     		str	r3, [r2, #24]
+ 709 004e 434B     		ldr	r3, .L40+4
+ 710 0050 9B69     		ldr	r3, [r3, #24]
+ 711 0052 03F44043 		and	r3, r3, #49152
+ 712 0056 BB60     		str	r3, [r7, #8]
+ 713              		.loc 1 257 3 discriminator 4
+ 714 0058 BB68     		ldr	r3, [r7, #8]
+ 715              	.LBE6:
+ 258:../../CM7/Core/Src/main.c **** 
+ 259:../../CM7/Core/Src/main.c ****   while(!__HAL_PWR_GET_FLAG(PWR_FLAG_VOSRDY)) {}
+ 716              		.loc 1 259 8 is_stmt 1
+ 717 005a 00BF     		nop
+ 718              	.L35:
+ 719              		.loc 1 259 10 discriminator 1
+ 720 005c 3F4B     		ldr	r3, .L40+4
+ 721 005e 9B69     		ldr	r3, [r3, #24]
+ 722 0060 03F40053 		and	r3, r3, #8192
+ 723              		.loc 1 259 9 discriminator 1
+ 724 0064 B3F5005F 		cmp	r3, #8192
+ 725 0068 F8D1     		bne	.L35
+ 726              	.LBB7:
+ 260:../../CM7/Core/Src/main.c **** 
+ 261:../../CM7/Core/Src/main.c ****   __HAL_RCC_SYSCFG_CLK_ENABLE();
+ 727              		.loc 1 261 3
+ 728 006a 3D4B     		ldr	r3, .L40+8
+ 729 006c D3F8F430 		ldr	r3, [r3, #244]
+ 730 0070 3B4A     		ldr	r2, .L40+8
+ 731 0072 43F00203 		orr	r3, r3, #2
+ 732 0076 C2F8F430 		str	r3, [r2, #244]
+ 733 007a 394B     		ldr	r3, .L40+8
+ 734 007c D3F8F430 		ldr	r3, [r3, #244]
+ 735 0080 03F00203 		and	r3, r3, #2
+ 736 0084 7B60     		str	r3, [r7, #4]
+ 737 0086 7B68     		ldr	r3, [r7, #4]
+ 738              	.LBE7:
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 19
+
+
+ 739              	.LBB8:
+ 262:../../CM7/Core/Src/main.c ****   __HAL_PWR_VOLTAGESCALING_CONFIG(PWR_REGULATOR_VOLTAGE_SCALE0);
+ 740              		.loc 1 262 3
+ 741 0088 0023     		movs	r3, #0
+ 742 008a 3B60     		str	r3, [r7]
+ 743              		.loc 1 262 3 is_stmt 0 discriminator 1
+ 744 008c 334B     		ldr	r3, .L40+4
+ 745 008e 9B69     		ldr	r3, [r3, #24]
+ 746 0090 324A     		ldr	r2, .L40+4
+ 747 0092 43F44043 		orr	r3, r3, #49152
+ 748 0096 9361     		str	r3, [r2, #24]
+ 749 0098 304B     		ldr	r3, .L40+4
+ 750 009a 9B69     		ldr	r3, [r3, #24]
+ 751 009c 03F44043 		and	r3, r3, #49152
+ 752 00a0 3B60     		str	r3, [r7]
+ 753 00a2 2D4B     		ldr	r3, .L40
+ 754 00a4 DB6A     		ldr	r3, [r3, #44]
+ 755 00a6 2C4A     		ldr	r2, .L40
+ 756 00a8 43F00103 		orr	r3, r3, #1
+ 757 00ac D362     		str	r3, [r2, #44]
+ 758 00ae 2A4B     		ldr	r3, .L40
+ 759 00b0 DB6A     		ldr	r3, [r3, #44]
+ 760 00b2 03F00103 		and	r3, r3, #1
+ 761 00b6 3B60     		str	r3, [r7]
+ 762              		.loc 1 262 3 discriminator 4
+ 763 00b8 3B68     		ldr	r3, [r7]
+ 764              	.LBE8:
+ 263:../../CM7/Core/Src/main.c **** 
+ 264:../../CM7/Core/Src/main.c ****   while(!__HAL_PWR_GET_FLAG(PWR_FLAG_VOSRDY)) {}
+ 765              		.loc 1 264 8 is_stmt 1
+ 766 00ba 00BF     		nop
+ 767              	.L36:
+ 768              		.loc 1 264 10 discriminator 1
+ 769 00bc 274B     		ldr	r3, .L40+4
+ 770 00be 9B69     		ldr	r3, [r3, #24]
+ 771 00c0 03F40053 		and	r3, r3, #8192
+ 772              		.loc 1 264 9 discriminator 1
+ 773 00c4 B3F5005F 		cmp	r3, #8192
+ 774 00c8 F8D1     		bne	.L36
+ 265:../../CM7/Core/Src/main.c **** 
+ 266:../../CM7/Core/Src/main.c ****   /** Initializes the RCC Oscillators according to the specified parameters
+ 267:../../CM7/Core/Src/main.c ****   * in the RCC_OscInitTypeDef structure.
+ 268:../../CM7/Core/Src/main.c ****   */
+ 269:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.OscillatorType = RCC_OSCILLATORTYPE_HSI|RCC_OSCILLATORTYPE_LSI;
+ 775              		.loc 1 269 36
+ 776 00ca 0A23     		movs	r3, #10
+ 777 00cc FB62     		str	r3, [r7, #44]
+ 270:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.HSIState = RCC_HSI_DIV1;
+ 778              		.loc 1 270 30
+ 779 00ce 0123     		movs	r3, #1
+ 780 00d0 BB63     		str	r3, [r7, #56]
+ 271:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.HSICalibrationValue = RCC_HSICALIBRATION_DEFAULT;
+ 781              		.loc 1 271 41
+ 782 00d2 4023     		movs	r3, #64
+ 783 00d4 FB63     		str	r3, [r7, #60]
+ 272:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.LSIState = RCC_LSI_ON;
+ 784              		.loc 1 272 30
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 20
+
+
+ 785 00d6 0123     		movs	r3, #1
+ 786 00d8 3B64     		str	r3, [r7, #64]
+ 273:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLState = RCC_PLL_ON;
+ 787              		.loc 1 273 34
+ 788 00da 0223     		movs	r3, #2
+ 789 00dc 3B65     		str	r3, [r7, #80]
+ 274:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLSource = RCC_PLLSOURCE_HSI;
+ 790              		.loc 1 274 35
+ 791 00de 0023     		movs	r3, #0
+ 792 00e0 7B65     		str	r3, [r7, #84]
+ 275:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLM = 4;
+ 793              		.loc 1 275 30
+ 794 00e2 0423     		movs	r3, #4
+ 795 00e4 BB65     		str	r3, [r7, #88]
+ 276:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLN = 60;
+ 796              		.loc 1 276 30
+ 797 00e6 3C23     		movs	r3, #60
+ 798 00e8 FB65     		str	r3, [r7, #92]
+ 277:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLP = 2;
+ 799              		.loc 1 277 30
+ 800 00ea 0223     		movs	r3, #2
+ 801 00ec 3B66     		str	r3, [r7, #96]
+ 278:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLQ = 2;
+ 802              		.loc 1 278 30
+ 803 00ee 0223     		movs	r3, #2
+ 804 00f0 7B66     		str	r3, [r7, #100]
+ 279:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLR = 2;
+ 805              		.loc 1 279 30
+ 806 00f2 0223     		movs	r3, #2
+ 807 00f4 BB66     		str	r3, [r7, #104]
+ 280:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLRGE = RCC_PLL1VCIRANGE_3;
+ 808              		.loc 1 280 32
+ 809 00f6 0C23     		movs	r3, #12
+ 810 00f8 FB66     		str	r3, [r7, #108]
+ 281:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLVCOSEL = RCC_PLL1VCOWIDE;
+ 811              		.loc 1 281 35
+ 812 00fa 0023     		movs	r3, #0
+ 813 00fc 3B67     		str	r3, [r7, #112]
+ 282:../../CM7/Core/Src/main.c ****   RCC_OscInitStruct.PLL.PLLFRACN = 0;
+ 814              		.loc 1 282 34
+ 815 00fe 0023     		movs	r3, #0
+ 816 0100 7B67     		str	r3, [r7, #116]
+ 283:../../CM7/Core/Src/main.c ****   if (HAL_RCC_OscConfig(&RCC_OscInitStruct) != HAL_OK)
+ 817              		.loc 1 283 7
+ 818 0102 07F12C03 		add	r3, r7, #44
+ 819 0106 1846     		mov	r0, r3
+ 820 0108 FFF7FEFF 		bl	HAL_RCC_OscConfig
+ 821 010c 0346     		mov	r3, r0
+ 822              		.loc 1 283 6 discriminator 1
+ 823 010e 002B     		cmp	r3, #0
+ 824 0110 01D0     		beq	.L37
+ 284:../../CM7/Core/Src/main.c ****   {
+ 285:../../CM7/Core/Src/main.c ****     Error_Handler();
+ 825              		.loc 1 285 5
+ 826 0112 FFF7FEFF 		bl	Error_Handler
+ 827              	.L37:
+ 286:../../CM7/Core/Src/main.c ****   }
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 21
+
+
+ 287:../../CM7/Core/Src/main.c **** 
+ 288:../../CM7/Core/Src/main.c ****   /** Initializes the CPU, AHB and APB buses clocks
+ 289:../../CM7/Core/Src/main.c ****   */
+ 290:../../CM7/Core/Src/main.c ****   RCC_ClkInitStruct.ClockType = RCC_CLOCKTYPE_HCLK|RCC_CLOCKTYPE_SYSCLK
+ 828              		.loc 1 290 31
+ 829 0116 3F23     		movs	r3, #63
+ 830 0118 FB60     		str	r3, [r7, #12]
+ 291:../../CM7/Core/Src/main.c ****                               |RCC_CLOCKTYPE_PCLK1|RCC_CLOCKTYPE_PCLK2
+ 292:../../CM7/Core/Src/main.c ****                               |RCC_CLOCKTYPE_D3PCLK1|RCC_CLOCKTYPE_D1PCLK1;
+ 293:../../CM7/Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKSource = RCC_SYSCLKSOURCE_PLLCLK;
+ 831              		.loc 1 293 34
+ 832 011a 0323     		movs	r3, #3
+ 833 011c 3B61     		str	r3, [r7, #16]
+ 294:../../CM7/Core/Src/main.c ****   RCC_ClkInitStruct.SYSCLKDivider = RCC_SYSCLK_DIV1;
+ 834              		.loc 1 294 35
+ 835 011e 0023     		movs	r3, #0
+ 836 0120 7B61     		str	r3, [r7, #20]
+ 295:../../CM7/Core/Src/main.c ****   RCC_ClkInitStruct.AHBCLKDivider = RCC_HCLK_DIV2;
+ 837              		.loc 1 295 35
+ 838 0122 0823     		movs	r3, #8
+ 839 0124 BB61     		str	r3, [r7, #24]
+ 296:../../CM7/Core/Src/main.c ****   RCC_ClkInitStruct.APB3CLKDivider = RCC_APB3_DIV2;
+ 840              		.loc 1 296 36
+ 841 0126 4023     		movs	r3, #64
+ 842 0128 FB61     		str	r3, [r7, #28]
+ 297:../../CM7/Core/Src/main.c ****   RCC_ClkInitStruct.APB1CLKDivider = RCC_APB1_DIV2;
+ 843              		.loc 1 297 36
+ 844 012a 4023     		movs	r3, #64
+ 845 012c 3B62     		str	r3, [r7, #32]
+ 298:../../CM7/Core/Src/main.c ****   RCC_ClkInitStruct.APB2CLKDivider = RCC_APB2_DIV2;
+ 846              		.loc 1 298 36
+ 847 012e 4FF48063 		mov	r3, #1024
+ 848 0132 7B62     		str	r3, [r7, #36]
+ 299:../../CM7/Core/Src/main.c ****   RCC_ClkInitStruct.APB4CLKDivider = RCC_APB4_DIV2;
+ 849              		.loc 1 299 36
+ 850 0134 4023     		movs	r3, #64
+ 851 0136 BB62     		str	r3, [r7, #40]
+ 300:../../CM7/Core/Src/main.c **** 
+ 301:../../CM7/Core/Src/main.c ****   if (HAL_RCC_ClockConfig(&RCC_ClkInitStruct, FLASH_LATENCY_4) != HAL_OK)
+ 852              		.loc 1 301 7
+ 853 0138 07F10C03 		add	r3, r7, #12
+ 854 013c 0421     		movs	r1, #4
+ 855 013e 1846     		mov	r0, r3
+ 856 0140 FFF7FEFF 		bl	HAL_RCC_ClockConfig
+ 857 0144 0346     		mov	r3, r0
+ 858              		.loc 1 301 6 discriminator 1
+ 859 0146 002B     		cmp	r3, #0
+ 860 0148 01D0     		beq	.L39
+ 302:../../CM7/Core/Src/main.c ****   {
+ 303:../../CM7/Core/Src/main.c ****     Error_Handler();
+ 861              		.loc 1 303 5
+ 862 014a FFF7FEFF 		bl	Error_Handler
+ 863              	.L39:
+ 304:../../CM7/Core/Src/main.c ****   }
+ 305:../../CM7/Core/Src/main.c **** }
+ 864              		.loc 1 305 1
+ 865 014e 00BF     		nop
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 22
+
+
+ 866 0150 7837     		adds	r7, r7, #120
+ 867              	.LCFI21:
+ 868              		.cfi_def_cfa_offset 8
+ 869 0152 BD46     		mov	sp, r7
+ 870              	.LCFI22:
+ 871              		.cfi_def_cfa_register 13
+ 872              		@ sp needed
+ 873 0154 80BD     		pop	{r7, pc}
+ 874              	.L41:
+ 875 0156 00BF     		.align	2
+ 876              	.L40:
+ 877 0158 00040058 		.word	1476396032
+ 878 015c 00480258 		.word	1476544512
+ 879 0160 00440258 		.word	1476543488
+ 880              		.cfi_endproc
+ 881              	.LFE151:
+ 883              		.section	.text.MPU_Config,"ax",%progbits
+ 884              		.align	1
+ 885              		.syntax unified
+ 886              		.thumb
+ 887              		.thumb_func
+ 889              	MPU_Config:
+ 890              	.LFB152:
+ 306:../../CM7/Core/Src/main.c **** 
+ 307:../../CM7/Core/Src/main.c **** /* USER CODE BEGIN 4 */
+ 308:../../CM7/Core/Src/main.c **** 
+ 309:../../CM7/Core/Src/main.c **** /* USER CODE END 4 */
+ 310:../../CM7/Core/Src/main.c **** 
+ 311:../../CM7/Core/Src/main.c ****  /* MPU Configuration */
+ 312:../../CM7/Core/Src/main.c **** 
+ 313:../../CM7/Core/Src/main.c **** void MPU_Config(void)
+ 314:../../CM7/Core/Src/main.c **** {
+ 891              		.loc 1 314 1
+ 892              		.cfi_startproc
+ 893              		@ args = 0, pretend = 0, frame = 16
+ 894              		@ frame_needed = 1, uses_anonymous_args = 0
+ 895 0000 80B5     		push	{r7, lr}
+ 896              	.LCFI23:
+ 897              		.cfi_def_cfa_offset 8
+ 898              		.cfi_offset 7, -8
+ 899              		.cfi_offset 14, -4
+ 900 0002 84B0     		sub	sp, sp, #16
+ 901              	.LCFI24:
+ 902              		.cfi_def_cfa_offset 24
+ 903 0004 00AF     		add	r7, sp, #0
+ 904              	.LCFI25:
+ 905              		.cfi_def_cfa_register 7
+ 315:../../CM7/Core/Src/main.c ****   MPU_Region_InitTypeDef MPU_InitStruct = {0};
+ 906              		.loc 1 315 26
+ 907 0006 3B46     		mov	r3, r7
+ 908 0008 0022     		movs	r2, #0
+ 909 000a 1A60     		str	r2, [r3]
+ 910 000c 5A60     		str	r2, [r3, #4]
+ 911 000e 9A60     		str	r2, [r3, #8]
+ 912 0010 DA60     		str	r2, [r3, #12]
+ 316:../../CM7/Core/Src/main.c **** 
+ 317:../../CM7/Core/Src/main.c ****   /* Disables the MPU */
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 23
+
+
+ 318:../../CM7/Core/Src/main.c ****   HAL_MPU_Disable();
+ 913              		.loc 1 318 3
+ 914 0012 FFF7FEFF 		bl	HAL_MPU_Disable
+ 319:../../CM7/Core/Src/main.c **** 
+ 320:../../CM7/Core/Src/main.c ****   /** Initializes and configures the Region and the memory to be protected
+ 321:../../CM7/Core/Src/main.c ****   */
+ 322:../../CM7/Core/Src/main.c ****   MPU_InitStruct.Enable = MPU_REGION_ENABLE;
+ 915              		.loc 1 322 25
+ 916 0016 0123     		movs	r3, #1
+ 917 0018 3B70     		strb	r3, [r7]
+ 323:../../CM7/Core/Src/main.c ****   MPU_InitStruct.Number = MPU_REGION_NUMBER0;
+ 918              		.loc 1 323 25
+ 919 001a 0023     		movs	r3, #0
+ 920 001c 7B70     		strb	r3, [r7, #1]
+ 324:../../CM7/Core/Src/main.c ****   MPU_InitStruct.BaseAddress = 0x0;
+ 921              		.loc 1 324 30
+ 922 001e 0023     		movs	r3, #0
+ 923 0020 7B60     		str	r3, [r7, #4]
+ 325:../../CM7/Core/Src/main.c ****   MPU_InitStruct.Size = MPU_REGION_SIZE_4GB;
+ 924              		.loc 1 325 23
+ 925 0022 1F23     		movs	r3, #31
+ 926 0024 3B72     		strb	r3, [r7, #8]
+ 326:../../CM7/Core/Src/main.c ****   MPU_InitStruct.SubRegionDisable = 0x87;
+ 927              		.loc 1 326 35
+ 928 0026 8723     		movs	r3, #135
+ 929 0028 7B72     		strb	r3, [r7, #9]
+ 327:../../CM7/Core/Src/main.c ****   MPU_InitStruct.TypeExtField = MPU_TEX_LEVEL0;
+ 930              		.loc 1 327 31
+ 931 002a 0023     		movs	r3, #0
+ 932 002c BB72     		strb	r3, [r7, #10]
+ 328:../../CM7/Core/Src/main.c ****   MPU_InitStruct.AccessPermission = MPU_REGION_NO_ACCESS;
+ 933              		.loc 1 328 35
+ 934 002e 0023     		movs	r3, #0
+ 935 0030 FB72     		strb	r3, [r7, #11]
+ 329:../../CM7/Core/Src/main.c ****   MPU_InitStruct.DisableExec = MPU_INSTRUCTION_ACCESS_DISABLE;
+ 936              		.loc 1 329 30
+ 937 0032 0123     		movs	r3, #1
+ 938 0034 3B73     		strb	r3, [r7, #12]
+ 330:../../CM7/Core/Src/main.c ****   MPU_InitStruct.IsShareable = MPU_ACCESS_SHAREABLE;
+ 939              		.loc 1 330 30
+ 940 0036 0123     		movs	r3, #1
+ 941 0038 7B73     		strb	r3, [r7, #13]
+ 331:../../CM7/Core/Src/main.c ****   MPU_InitStruct.IsCacheable = MPU_ACCESS_NOT_CACHEABLE;
+ 942              		.loc 1 331 30
+ 943 003a 0023     		movs	r3, #0
+ 944 003c BB73     		strb	r3, [r7, #14]
+ 332:../../CM7/Core/Src/main.c ****   MPU_InitStruct.IsBufferable = MPU_ACCESS_NOT_BUFFERABLE;
+ 945              		.loc 1 332 31
+ 946 003e 0023     		movs	r3, #0
+ 947 0040 FB73     		strb	r3, [r7, #15]
+ 333:../../CM7/Core/Src/main.c **** 
+ 334:../../CM7/Core/Src/main.c ****   HAL_MPU_ConfigRegion(&MPU_InitStruct);
+ 948              		.loc 1 334 3
+ 949 0042 3B46     		mov	r3, r7
+ 950 0044 1846     		mov	r0, r3
+ 951 0046 FFF7FEFF 		bl	HAL_MPU_ConfigRegion
+ 335:../../CM7/Core/Src/main.c ****   /* Enables the MPU */
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 24
+
+
+ 336:../../CM7/Core/Src/main.c ****   HAL_MPU_Enable(MPU_PRIVILEGED_DEFAULT);
+ 952              		.loc 1 336 3
+ 953 004a 0420     		movs	r0, #4
+ 954 004c FFF7FEFF 		bl	HAL_MPU_Enable
+ 337:../../CM7/Core/Src/main.c **** 
+ 338:../../CM7/Core/Src/main.c **** }
+ 955              		.loc 1 338 1
+ 956 0050 00BF     		nop
+ 957 0052 1037     		adds	r7, r7, #16
+ 958              	.LCFI26:
+ 959              		.cfi_def_cfa_offset 8
+ 960 0054 BD46     		mov	sp, r7
+ 961              	.LCFI27:
+ 962              		.cfi_def_cfa_register 13
+ 963              		@ sp needed
+ 964 0056 80BD     		pop	{r7, pc}
+ 965              		.cfi_endproc
+ 966              	.LFE152:
+ 968              		.section	.text.Error_Handler,"ax",%progbits
+ 969              		.align	1
+ 970              		.global	Error_Handler
+ 971              		.syntax unified
+ 972              		.thumb
+ 973              		.thumb_func
+ 975              	Error_Handler:
+ 976              	.LFB153:
+ 339:../../CM7/Core/Src/main.c **** 
+ 340:../../CM7/Core/Src/main.c **** /**
+ 341:../../CM7/Core/Src/main.c ****   * @brief  This function is executed in case of error occurrence.
+ 342:../../CM7/Core/Src/main.c ****   * @retval None
+ 343:../../CM7/Core/Src/main.c ****   */
+ 344:../../CM7/Core/Src/main.c **** void Error_Handler(void)
+ 345:../../CM7/Core/Src/main.c **** {
+ 977              		.loc 1 345 1
+ 978              		.cfi_startproc
+ 979              		@ args = 0, pretend = 0, frame = 0
+ 980              		@ frame_needed = 1, uses_anonymous_args = 0
+ 981              		@ link register save eliminated.
+ 982 0000 80B4     		push	{r7}
+ 983              	.LCFI28:
+ 984              		.cfi_def_cfa_offset 4
+ 985              		.cfi_offset 7, -4
+ 986 0002 00AF     		add	r7, sp, #0
+ 987              	.LCFI29:
+ 988              		.cfi_def_cfa_register 7
+ 989              	.LBB9:
+ 990              	.LBB10:
+ 991              		.file 2 "../../Drivers/CMSIS/Include/cmsis_gcc.h"
+   1:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**************************************************************************//**
+   2:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @file     cmsis_gcc.h
+   3:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @brief    CMSIS compiler GCC header file
+   4:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @version  V5.2.0
+   5:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * @date     08. May 2019
+   6:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  ******************************************************************************/
+   7:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /*
+   8:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * Copyright (c) 2009-2019 Arm Limited. All rights reserved.
+   9:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  *
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 25
+
+
+  10:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * SPDX-License-Identifier: Apache-2.0
+  11:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  *
+  12:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * Licensed under the Apache License, Version 2.0 (the License); you may
+  13:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * not use this file except in compliance with the License.
+  14:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * You may obtain a copy of the License at
+  15:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  *
+  16:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * www.apache.org/licenses/LICENSE-2.0
+  17:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  *
+  18:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * Unless required by applicable law or agreed to in writing, software
+  19:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * distributed under the License is distributed on an AS IS BASIS, WITHOUT
+  20:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+  21:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * See the License for the specific language governing permissions and
+  22:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  * limitations under the License.
+  23:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+  24:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+  25:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __CMSIS_GCC_H
+  26:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __CMSIS_GCC_H
+  27:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+  28:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* ignore some GCC warnings */
+  29:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic push
+  30:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wsign-conversion"
+  31:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wconversion"
+  32:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #pragma GCC diagnostic ignored "-Wunused-parameter"
+  33:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+  34:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* Fallback for __has_builtin */
+  35:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __has_builtin
+  36:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __has_builtin(x) (0)
+  37:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  38:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+  39:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* CMSIS compiler specific defines */
+  40:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __ASM
+  41:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __ASM                                  __asm
+  42:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  43:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __INLINE
+  44:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __INLINE                               inline
+  45:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  46:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __STATIC_INLINE
+  47:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __STATIC_INLINE                        static inline
+  48:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  49:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __STATIC_FORCEINLINE                 
+  50:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __STATIC_FORCEINLINE                   __attribute__((always_inline)) static inline
+  51:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif                                           
+  52:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __NO_RETURN
+  53:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __NO_RETURN                            __attribute__((__noreturn__))
+  54:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  55:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __USED
+  56:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __USED                                 __attribute__((used))
+  57:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  58:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __WEAK
+  59:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __WEAK                                 __attribute__((weak))
+  60:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  61:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __PACKED
+  62:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __PACKED                               __attribute__((packed, aligned(1)))
+  63:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  64:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __PACKED_STRUCT
+  65:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __PACKED_STRUCT                        struct __attribute__((packed, aligned(1)))
+  66:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 26
+
+
+  67:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __PACKED_UNION
+  68:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __PACKED_UNION                         union __attribute__((packed, aligned(1)))
+  69:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  70:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32        /* deprecated */
+  71:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+  72:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+  73:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+  74:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   struct __attribute__((packed)) T_UINT32 { uint32_t v; };
+  75:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+  76:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32(x)                  (((struct T_UINT32 *)(x))->v)
+  77:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  78:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT16_WRITE
+  79:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+  80:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+  81:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+  82:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT16_WRITE { uint16_t v; };
+  83:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+  84:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT16_WRITE(addr, val)    (void)((((struct T_UINT16_WRITE *)(void *)(addr))-
+  85:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  86:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT16_READ
+  87:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+  88:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+  89:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+  90:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT16_READ { uint16_t v; };
+  91:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+  92:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT16_READ(addr)          (((const struct T_UINT16_READ *)(const void *)(add
+  93:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+  94:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32_WRITE
+  95:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+  96:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+  97:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+  98:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT32_WRITE { uint32_t v; };
+  99:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+ 100:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32_WRITE(addr, val)    (void)((((struct T_UINT32_WRITE *)(void *)(addr))-
+ 101:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 102:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __UNALIGNED_UINT32_READ
+ 103:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic push
+ 104:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wpacked"
+ 105:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic ignored "-Wattributes"
+ 106:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __PACKED_STRUCT T_UINT32_READ { uint32_t v; };
+ 107:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #pragma GCC diagnostic pop
+ 108:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __UNALIGNED_UINT32_READ(addr)          (((const struct T_UINT32_READ *)(const void *)(add
+ 109:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 110:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __ALIGNED
+ 111:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __ALIGNED(x)                           __attribute__((aligned(x)))
+ 112:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 113:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __RESTRICT
+ 114:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __RESTRICT                             __restrict
+ 115:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 116:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef   __COMPILER_BARRIER
+ 117:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   #define __COMPILER_BARRIER()                   __ASM volatile("":::"memory")
+ 118:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 119:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 120:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* #########################  Startup and Lowlevel Init  ######################## */
+ 121:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 122:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __PROGRAM_START
+ 123:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 27
+
+
+ 124:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
+ 125:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Initializes data and bss sections
+ 126:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details This default implementations initialized all data and additional bss
+ 127:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            sections relying on .copy.table and .zero.table specified properly
+ 128:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            in the used linker script.
+ 129:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 130:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+ 131:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE __NO_RETURN void __cmsis_start(void)
+ 132:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
+ 133:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern void _start(void) __NO_RETURN;
+ 134:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 135:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   typedef struct {
+ 136:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t const* src;
+ 137:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t* dest;
+ 138:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t  wlen;
+ 139:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   } __copy_table_t;
+ 140:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 141:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   typedef struct {
+ 142:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t* dest;
+ 143:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     uint32_t  wlen;
+ 144:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   } __zero_table_t;
+ 145:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 146:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __copy_table_t __copy_table_start__;
+ 147:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __copy_table_t __copy_table_end__;
+ 148:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __zero_table_t __zero_table_start__;
+ 149:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   extern const __zero_table_t __zero_table_end__;
+ 150:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 151:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   for (__copy_table_t const* pTable = &__copy_table_start__; pTable < &__copy_table_end__; ++pTable
+ 152:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     for(uint32_t i=0u; i<pTable->wlen; ++i) {
+ 153:../../Drivers/CMSIS/Include/cmsis_gcc.h ****       pTable->dest[i] = pTable->src[i];
+ 154:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     }
+ 155:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   }
+ 156:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  
+ 157:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   for (__zero_table_t const* pTable = &__zero_table_start__; pTable < &__zero_table_end__; ++pTable
+ 158:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     for(uint32_t i=0u; i<pTable->wlen; ++i) {
+ 159:../../Drivers/CMSIS/Include/cmsis_gcc.h ****       pTable->dest[i] = 0u;
+ 160:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     }
+ 161:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   }
+ 162:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  
+ 163:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   _start();
+ 164:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
+ 165:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   
+ 166:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __PROGRAM_START           __cmsis_start
+ 167:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 168:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 169:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __INITIAL_SP
+ 170:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __INITIAL_SP              __StackTop
+ 171:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 172:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 173:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __STACK_LIMIT
+ 174:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __STACK_LIMIT             __StackLimit
+ 175:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 176:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 177:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __VECTOR_TABLE
+ 178:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __VECTOR_TABLE            __Vectors
+ 179:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 180:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 28
+
+
+ 181:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #ifndef __VECTOR_TABLE_ATTRIBUTE
+ 182:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #define __VECTOR_TABLE_ATTRIBUTE  __attribute((used, section(".vectors")))
+ 183:../../Drivers/CMSIS/Include/cmsis_gcc.h **** #endif
+ 184:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 185:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /* ###########################  Core Function Access  ########################### */
+ 186:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /** \ingroup  CMSIS_Core_FunctionInterface
+ 187:../../Drivers/CMSIS/Include/cmsis_gcc.h ****     \defgroup CMSIS_Core_RegAccFunctions CMSIS Core Register Access Functions
+ 188:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   @{
+ 189:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+ 190:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 191:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
+ 192:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Enable IRQ Interrupts
+ 193:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Enables IRQ interrupts by clearing the I-bit in the CPSR.
+ 194:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            Can only be executed in Privileged modes.
+ 195:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+ 196:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __enable_irq(void)
+ 197:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
+ 198:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("cpsie i" : : : "memory");
+ 199:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
+ 200:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 201:../../Drivers/CMSIS/Include/cmsis_gcc.h **** 
+ 202:../../Drivers/CMSIS/Include/cmsis_gcc.h **** /**
+ 203:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \brief   Disable IRQ Interrupts
+ 204:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   \details Disables IRQ interrupts by setting the I-bit in the CPSR.
+ 205:../../Drivers/CMSIS/Include/cmsis_gcc.h ****            Can only be executed in Privileged modes.
+ 206:../../Drivers/CMSIS/Include/cmsis_gcc.h ****  */
+ 207:../../Drivers/CMSIS/Include/cmsis_gcc.h **** __STATIC_FORCEINLINE void __disable_irq(void)
+ 208:../../Drivers/CMSIS/Include/cmsis_gcc.h **** {
+ 209:../../Drivers/CMSIS/Include/cmsis_gcc.h ****   __ASM volatile ("cpsid i" : : : "memory");
+ 992              		.loc 2 209 3
+ 993              		.syntax unified
+ 994              	@ 209 "../../Drivers/CMSIS/Include/cmsis_gcc.h" 1
+ 995 0004 72B6     		cpsid i
+ 996              	@ 0 "" 2
+ 210:../../Drivers/CMSIS/Include/cmsis_gcc.h **** }
+ 997              		.loc 2 210 1
+ 998              		.thumb
+ 999              		.syntax unified
+ 1000 0006 00BF     		nop
+ 1001              	.L44:
+ 1002              	.LBE10:
+ 1003              	.LBE9:
+ 346:../../CM7/Core/Src/main.c ****   /* USER CODE BEGIN Error_Handler_Debug */
+ 347:../../CM7/Core/Src/main.c ****   /* User can add his own implementation to report the HAL error return state */
+ 348:../../CM7/Core/Src/main.c ****   __disable_irq();
+ 349:../../CM7/Core/Src/main.c ****   while (1)
+ 1004              		.loc 1 349 9
+ 1005 0008 00BF     		nop
+ 1006 000a FDE7     		b	.L44
+ 1007              		.cfi_endproc
+ 1008              	.LFE153:
+ 1010              		.text
+ 1011              	.Letext0:
+ 1012              		.file 3 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 1013              		.file 4 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 1014              		.file 5 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h757xx.h"
+ 1015              		.file 6 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h7xx.h"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 29
+
+
+ 1016              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 1017              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc.h"
+ 1018              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
+ 1019              		.file 10 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 1020              		.file 11 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ 1021              		.file 12 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_i2c.h"
+ 1022              		.file 13 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rtc.h"
+ 1023              		.file 14 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 1024              		.file 15 "../../CM7/Core/Inc/i2c.h"
+ 1025              		.file 16 "../../CM7/Core/Inc/rtc.h"
+ 1026              		.file 17 "../../CM7/Core/Inc/usart.h"
+ 1027              		.file 18 "../../BSP/BL24C16F/Inc/bl24c16f.h"
+ 1028              		.file 19 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_pwr_ex.h"
+ 1029              		.file 20 "../../CM7/Core/Inc/dma.h"
+ 1030              		.file 21 "../../CM7/Core/Inc/gpio.h"
+ 1031              		.file 22 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_hsem.h"
+ 1032              		.file 23 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal.h"
+ 1033              		.file 24 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1
+ 1034              		.file 25 "<built-in>"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 30
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 main.c
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:20     .text.__io_putchar:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:26     .text.__io_putchar:00000000 __io_putchar
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:65     .text.__io_putchar:00000020 $d
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:70     .text.RTC_ReadDateTime:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:76     .text.RTC_ReadDateTime:00000000 RTC_ReadDateTime
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:287    .text.RTC_ReadDateTime:00000150 $d
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:292    .rodata:00000000 $d
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:296    .text.RTC_PrintExample:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:302    .text.RTC_PrintExample:00000000 RTC_PrintExample
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:371    .text.RTC_PrintExample:00000058 $d
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:401    .text.main:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:407    .text.main:00000000 main
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:889    .text.MPU_Config:00000000 MPU_Config
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:975    .text.Error_Handler:00000000 Error_Handler
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:658    .text.SystemClock_Config:00000000 SystemClock_Config
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:635    .text.main:00000180 $d
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:652    .text.SystemClock_Config:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:877    .text.SystemClock_Config:00000158 $d
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:884    .text.MPU_Config:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s:969    .text.Error_Handler:00000000 $t
+                           .group:00000000 wm4.0.ab5cd57aebd7dd3d3278f5d43f692f1a
+                           .group:00000000 wm4.stm32h7xx_hal_conf.h.22.53f3f34eab747f4ccbd9f58fb6f4e021
+                           .group:00000000 wm4.stm32h7xx.h.38.cfe617b26acb02dc97a671f3c665bec5
+                           .group:00000000 wm4.stm32h757xx.h.34.7ec167a5b8bc72850c8c0f3ddc790ff5
+                           .group:00000000 wm4._newlib_version.h.4.411db44ea2338a62eca2f0777f81481b
+                           .group:00000000 wm4.features.h.33.e0c9f337c65cb9f22ed5f23d082bc78b
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.46e8eccfa2cfeaae11d008bb2823a3ed
+                           .group:00000000 wm4.core_cm7.h.66.8ab2de36917d6fcae18019067fda13e0
+                           .group:00000000 wm4.cmsis_gcc.h.26.78077cef1206e937f7b56043ffca496a
+                           .group:00000000 wm4.core_cm7.h.174.02a80883c1ff25b4568a88a048c782a3
+                           .group:00000000 wm4.mpu_armv7.h.32.4049752bb5792d4e15357775e9506cfc
+                           .group:00000000 wm4.core_cm7.h.2231.809291ef2056251a6ed54066fbb9e33a
+                           .group:00000000 wm4.stm32h757xx.h.2290.a5a1dd18ac40831a5aa77ea4ca8c1fab
+                           .group:00000000 wm4.stm32h7xx.h.190.aa297ab55c0fe48b15956804ebd132fc
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.31e8d30d8807b21e2dde89557b17e2a6
+                           .group:00000000 wm4.stddef.h.39.0dc9006b34572d4d9cae4c8b422c4971
+                           .group:00000000 wm4.newlib.h.7.591ac1bd65c1f5b34864757667a05252
+                           .group:00000000 wm4.ieeefp.h.77.bd5feb87d9990dd328793ced294f6a87
+                           .group:00000000 wm4.config.h.224.10ee1ad185d877c6e334e6581faab44d
+                           .group:00000000 wm4._ansi.h.31.de524f58584151836e90d8620a16f8e8
+                           .group:00000000 wm4.cdefs.h.49.70fc7af612f78ddcace70fdd90b5623b
+                           .group:00000000 wm4._types.h.20.dd0d04dca3800a0d2a6129b87f3adbb2
+                           .group:00000000 wm4.stddef.h.158.6f8e08a347b1cff664332fa350bfceb3
+                           .group:00000000 wm4._types.h.127.3bdfe3ff8ea2d0985b03d9cbe93480e3
+                           .group:00000000 wm4.reent.h.18.25503cdc8b7e55dd0d6ea7b3e5af7a03
+                           .group:00000000 wm4.lock.h.2.1461d1fff82dffe8bfddc23307f6484f
+                           .group:00000000 wm4.reent.h.78.6b87466b04591b1f1cb88c14fdf2ba9e
+                           .group:00000000 wm4.math.h.13.47cfc34cae8a1153323939c4d32cf7c2
+                           .group:00000000 wm4.stm32h7xx_hal_def.h.58.246e70b8ca32075e5a7680656f3dd391
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.160.25a6e79d8d3529de32d4cc1140034920
+                           .group:00000000 wm4.stm32h7xx_hal_rcc_ex.h.20.a7011f7f82ac930e26e036e2e4c50d03
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 31
+
+
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.8010.e8648894e395dd843acfc757437b65dd
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.21.e8121f84b3c05cf77b8e100e315905ae
+                           .group:00000000 wm4.stm32h7xx_hal_gpio_ex.h.21.114e9a5d213fbf4f1cb6a4f3f8ea8f46
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.285.acc09c5dca6a72353f644d3a0ae42f15
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.21.6c04f2f227799c33115ac8be969a3516
+                           .group:00000000 wm4.stm32h7xx_hal_dma_ex.h.21.0f7af4efcf04485c9e276f591b448508
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.1248.af60d367382babd91f3d3597e45c4d59
+                           .group:00000000 wm4.stm32h7xx_hal_mdma.h.21.52407c2a07d0bd91b3f58af330738a2f
+                           .group:00000000 wm4.stm32h7xx_hal_exti.h.21.66c278d03a90de57cefb92dc860f2b25
+                           .group:00000000 wm4.stm32h7xx_hal_cortex.h.21.483ba331530fdde8d7aeb5569f8eb7fb
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.20.9b5956b6e95ad1741eee2ca781eb8bdd
+                           .group:00000000 wm4.stm32h7xx_hal_flash_ex.h.20.227f1354fb7439059ff29eeaa9d512be
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.781.c65c1311f205c00faf723a323c5fcef5
+                           .group:00000000 wm4.stm32h7xx_hal_hsem.h.21.ee2a461f0f67bc70a9be34606a08c7eb
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.21.22c47d9a264b98c72f263f4cc0e5928b
+                           .group:00000000 wm4.stm32h7xx_hal_i2c_ex.h.21.67fe8ef7310447bda4c992ce47f23db7
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.737.fa3908c81294cf0f9894ae336466002c
+                           .group:00000000 wm4.stm32h7xx_hal_iwdg.h.21.5a7f7e72361d54183cb8206f0932079b
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.21.a4178ec6ec7b284746a52bbe63989a0d
+                           .group:00000000 wm4.stm32h7xx_hal_pwr_ex.h.21.1f9a66a1dba1c8f8dfccadc5d71e3794
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.735.9e8523f151b62fb8072d11f14ef7e7c9
+                           .group:00000000 wm4.stm32h7xx_hal_rtc.h.21.b47489c589b4a84d5e147fc9b4152b36
+                           .group:00000000 wm4.stm32h7xx_hal_rtc_ex.h.21.ffab9cce498dc5f9d39fbb505abb1672
+                           .group:00000000 wm4.stm32h7xx_hal_rtc.h.989.36bba0e7e76599a40d7229a83f3e8ddf
+                           .group:00000000 wm4.stm32h7xx_hal_uart.h.21.668183027278f13626fc63eeb82f9f68
+                           .group:00000000 wm4.stm32h7xx_hal_uart_ex.h.21.222b31db78704f8d56eceb676b1e0371
+                           .group:00000000 wm4.stm32h7xx_hal.h.61.4aaec8c5d5afd61e65c3a77a8c8cd79f
+                           .group:00000000 wm4.stdio.h.27.3fc80220048df77954e38daec3bb9670
+                           .group:00000000 wm4.stddef.h.158.eec8bf00b5213f43d095cb984c5f22e3
+                           .group:00000000 wm4.stdarg.h.34.3a23a216c0c293b3d2ea2e89281481e6
+                           .group:00000000 wm4.stdio.h.47.dc31ec4674d7bcb103c9f08809549f45
+                           .group:00000000 wm4.stdio.h.2.4aa87247282eca6c8f36f9de33d8df1a
+                           .group:00000000 wm4.stdio.h.87.a1e20d2651f9bfb66e51bfbe849db00a
+                           .group:00000000 wm4.bl24c16f.h.24.606632a66019f9869a81a1866ffc8712
+
+UNDEFINED SYMBOLS
+HAL_UART_Transmit
+huart1
+HAL_RTC_GetTime
+HAL_RTC_GetDate
+hrtc
+printf
+HAL_Delay
+HAL_Init
+HAL_HSEM_FastTake
+HAL_HSEM_Release
+MX_GPIO_Init
+MX_DMA_Init
+MX_USART1_UART_Init
+MX_RTC_Init
+MX_I2C4_Init
+BL24C16F_Init
+puts
+BL24C16F_IsReady
+BL24C16F_Write
+BL24C16F_Read
+memcmp
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccUWXJoH.s 			page 32
+
+
+HAL_GPIO_WritePin
+hi2c4
+memset
+HAL_PWREx_ConfigSupply
+HAL_RCC_OscConfig
+HAL_RCC_ClockConfig
+HAL_MPU_Disable
+HAL_MPU_ConfigRegion
+HAL_MPU_Enable

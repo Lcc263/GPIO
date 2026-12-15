@@ -1,0 +1,826 @@
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 1
+
+
+   1              		.cpu cortex-m7
+   2              		.arch armv7e-m
+   3              		.fpu fpv5-d16
+   4              		.eabi_attribute 28, 1
+   5              		.eabi_attribute 20, 1
+   6              		.eabi_attribute 21, 1
+   7              		.eabi_attribute 23, 3
+   8              		.eabi_attribute 24, 1
+   9              		.eabi_attribute 25, 1
+  10              		.eabi_attribute 26, 1
+  11              		.eabi_attribute 30, 6
+  12              		.eabi_attribute 34, 1
+  13              		.eabi_attribute 18, 4
+  14              		.file	"usart.c"
+  15              		.text
+  16              	.Ltext0:
+  17              		.cfi_sections	.debug_frame
+  18              		.file 1 "../../CM7/Core/Src/usart.c"
+  19              		.global	huart1
+  20              		.section	.bss.huart1,"aw",%nobits
+  21              		.align	2
+  24              	huart1:
+  25 0000 00000000 		.space	148
+  25      00000000 
+  25      00000000 
+  25      00000000 
+  25      00000000 
+  26              		.global	hdma_usart1_tx
+  27              		.section	.bss.hdma_usart1_tx,"aw",%nobits
+  28              		.align	2
+  31              	hdma_usart1_tx:
+  32 0000 00000000 		.space	120
+  32      00000000 
+  32      00000000 
+  32      00000000 
+  32      00000000 
+  33              		.global	hdma_usart1_rx
+  34              		.section	.bss.hdma_usart1_rx,"aw",%nobits
+  35              		.align	2
+  38              	hdma_usart1_rx:
+  39 0000 00000000 		.space	120
+  39      00000000 
+  39      00000000 
+  39      00000000 
+  39      00000000 
+  40              		.section	.text.MX_USART1_UART_Init,"ax",%progbits
+  41              		.align	1
+  42              		.global	MX_USART1_UART_Init
+  43              		.syntax unified
+  44              		.thumb
+  45              		.thumb_func
+  47              	MX_USART1_UART_Init:
+  48              	.LFB144:
+   1:../../CM7/Core/Src/usart.c **** /* USER CODE BEGIN Header */
+   2:../../CM7/Core/Src/usart.c **** /**
+   3:../../CM7/Core/Src/usart.c ****   ******************************************************************************
+   4:../../CM7/Core/Src/usart.c ****   * @file    usart.c
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 2
+
+
+   5:../../CM7/Core/Src/usart.c ****   * @brief   This file provides code for the configuration
+   6:../../CM7/Core/Src/usart.c ****   *          of the USART instances.
+   7:../../CM7/Core/Src/usart.c ****   ******************************************************************************
+   8:../../CM7/Core/Src/usart.c ****   * @attention
+   9:../../CM7/Core/Src/usart.c ****   *
+  10:../../CM7/Core/Src/usart.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:../../CM7/Core/Src/usart.c ****   * All rights reserved.
+  12:../../CM7/Core/Src/usart.c ****   *
+  13:../../CM7/Core/Src/usart.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:../../CM7/Core/Src/usart.c ****   * in the root directory of this software component.
+  15:../../CM7/Core/Src/usart.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:../../CM7/Core/Src/usart.c ****   *
+  17:../../CM7/Core/Src/usart.c ****   ******************************************************************************
+  18:../../CM7/Core/Src/usart.c ****   */
+  19:../../CM7/Core/Src/usart.c **** /* USER CODE END Header */
+  20:../../CM7/Core/Src/usart.c **** /* Includes ------------------------------------------------------------------*/
+  21:../../CM7/Core/Src/usart.c **** #include "usart.h"
+  22:../../CM7/Core/Src/usart.c **** 
+  23:../../CM7/Core/Src/usart.c **** /* USER CODE BEGIN 0 */
+  24:../../CM7/Core/Src/usart.c **** 
+  25:../../CM7/Core/Src/usart.c **** /* USER CODE END 0 */
+  26:../../CM7/Core/Src/usart.c **** 
+  27:../../CM7/Core/Src/usart.c **** UART_HandleTypeDef huart1;
+  28:../../CM7/Core/Src/usart.c **** DMA_HandleTypeDef hdma_usart1_tx;
+  29:../../CM7/Core/Src/usart.c **** DMA_HandleTypeDef hdma_usart1_rx;
+  30:../../CM7/Core/Src/usart.c **** 
+  31:../../CM7/Core/Src/usart.c **** /* USART1 init function */
+  32:../../CM7/Core/Src/usart.c **** 
+  33:../../CM7/Core/Src/usart.c **** void MX_USART1_UART_Init(void)
+  34:../../CM7/Core/Src/usart.c **** {
+  49              		.loc 1 34 1
+  50              		.cfi_startproc
+  51              		@ args = 0, pretend = 0, frame = 0
+  52              		@ frame_needed = 1, uses_anonymous_args = 0
+  53 0000 80B5     		push	{r7, lr}
+  54              	.LCFI0:
+  55              		.cfi_def_cfa_offset 8
+  56              		.cfi_offset 7, -8
+  57              		.cfi_offset 14, -4
+  58 0002 00AF     		add	r7, sp, #0
+  59              	.LCFI1:
+  60              		.cfi_def_cfa_register 7
+  35:../../CM7/Core/Src/usart.c **** 
+  36:../../CM7/Core/Src/usart.c ****   /* USER CODE BEGIN USART1_Init 0 */
+  37:../../CM7/Core/Src/usart.c **** 
+  38:../../CM7/Core/Src/usart.c ****   /* USER CODE END USART1_Init 0 */
+  39:../../CM7/Core/Src/usart.c **** 
+  40:../../CM7/Core/Src/usart.c ****   /* USER CODE BEGIN USART1_Init 1 */
+  41:../../CM7/Core/Src/usart.c **** 
+  42:../../CM7/Core/Src/usart.c ****   /* USER CODE END USART1_Init 1 */
+  43:../../CM7/Core/Src/usart.c ****   huart1.Instance = USART1;
+  61              		.loc 1 43 19
+  62 0004 224B     		ldr	r3, .L7
+  63 0006 234A     		ldr	r2, .L7+4
+  64 0008 1A60     		str	r2, [r3]
+  44:../../CM7/Core/Src/usart.c ****   huart1.Init.BaudRate = 115200;
+  65              		.loc 1 44 24
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 3
+
+
+  66 000a 214B     		ldr	r3, .L7
+  67 000c 4FF4E132 		mov	r2, #115200
+  68 0010 5A60     		str	r2, [r3, #4]
+  45:../../CM7/Core/Src/usart.c ****   huart1.Init.WordLength = UART_WORDLENGTH_8B;
+  69              		.loc 1 45 26
+  70 0012 1F4B     		ldr	r3, .L7
+  71 0014 0022     		movs	r2, #0
+  72 0016 9A60     		str	r2, [r3, #8]
+  46:../../CM7/Core/Src/usart.c ****   huart1.Init.StopBits = UART_STOPBITS_1;
+  73              		.loc 1 46 24
+  74 0018 1D4B     		ldr	r3, .L7
+  75 001a 0022     		movs	r2, #0
+  76 001c DA60     		str	r2, [r3, #12]
+  47:../../CM7/Core/Src/usart.c ****   huart1.Init.Parity = UART_PARITY_NONE;
+  77              		.loc 1 47 22
+  78 001e 1C4B     		ldr	r3, .L7
+  79 0020 0022     		movs	r2, #0
+  80 0022 1A61     		str	r2, [r3, #16]
+  48:../../CM7/Core/Src/usart.c ****   huart1.Init.Mode = UART_MODE_TX_RX;
+  81              		.loc 1 48 20
+  82 0024 1A4B     		ldr	r3, .L7
+  83 0026 0C22     		movs	r2, #12
+  84 0028 5A61     		str	r2, [r3, #20]
+  49:../../CM7/Core/Src/usart.c ****   huart1.Init.HwFlowCtl = UART_HWCONTROL_NONE;
+  85              		.loc 1 49 25
+  86 002a 194B     		ldr	r3, .L7
+  87 002c 0022     		movs	r2, #0
+  88 002e 9A61     		str	r2, [r3, #24]
+  50:../../CM7/Core/Src/usart.c ****   huart1.Init.OverSampling = UART_OVERSAMPLING_16;
+  89              		.loc 1 50 28
+  90 0030 174B     		ldr	r3, .L7
+  91 0032 0022     		movs	r2, #0
+  92 0034 DA61     		str	r2, [r3, #28]
+  51:../../CM7/Core/Src/usart.c ****   huart1.Init.OneBitSampling = UART_ONE_BIT_SAMPLE_DISABLE;
+  93              		.loc 1 51 30
+  94 0036 164B     		ldr	r3, .L7
+  95 0038 0022     		movs	r2, #0
+  96 003a 1A62     		str	r2, [r3, #32]
+  52:../../CM7/Core/Src/usart.c ****   huart1.Init.ClockPrescaler = UART_PRESCALER_DIV1;
+  97              		.loc 1 52 30
+  98 003c 144B     		ldr	r3, .L7
+  99 003e 0022     		movs	r2, #0
+ 100 0040 5A62     		str	r2, [r3, #36]
+  53:../../CM7/Core/Src/usart.c ****   huart1.AdvancedInit.AdvFeatureInit = UART_ADVFEATURE_NO_INIT;
+ 101              		.loc 1 53 38
+ 102 0042 134B     		ldr	r3, .L7
+ 103 0044 0022     		movs	r2, #0
+ 104 0046 9A62     		str	r2, [r3, #40]
+  54:../../CM7/Core/Src/usart.c ****   if (HAL_UART_Init(&huart1) != HAL_OK)
+ 105              		.loc 1 54 7
+ 106 0048 1148     		ldr	r0, .L7
+ 107 004a FFF7FEFF 		bl	HAL_UART_Init
+ 108 004e 0346     		mov	r3, r0
+ 109              		.loc 1 54 6 discriminator 1
+ 110 0050 002B     		cmp	r3, #0
+ 111 0052 01D0     		beq	.L2
+  55:../../CM7/Core/Src/usart.c ****   {
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 4
+
+
+  56:../../CM7/Core/Src/usart.c ****     Error_Handler();
+ 112              		.loc 1 56 5
+ 113 0054 FFF7FEFF 		bl	Error_Handler
+ 114              	.L2:
+  57:../../CM7/Core/Src/usart.c ****   }
+  58:../../CM7/Core/Src/usart.c ****   if (HAL_UARTEx_SetTxFifoThreshold(&huart1, UART_TXFIFO_THRESHOLD_1_8) != HAL_OK)
+ 115              		.loc 1 58 7
+ 116 0058 0021     		movs	r1, #0
+ 117 005a 0D48     		ldr	r0, .L7
+ 118 005c FFF7FEFF 		bl	HAL_UARTEx_SetTxFifoThreshold
+ 119 0060 0346     		mov	r3, r0
+ 120              		.loc 1 58 6 discriminator 1
+ 121 0062 002B     		cmp	r3, #0
+ 122 0064 01D0     		beq	.L3
+  59:../../CM7/Core/Src/usart.c ****   {
+  60:../../CM7/Core/Src/usart.c ****     Error_Handler();
+ 123              		.loc 1 60 5
+ 124 0066 FFF7FEFF 		bl	Error_Handler
+ 125              	.L3:
+  61:../../CM7/Core/Src/usart.c ****   }
+  62:../../CM7/Core/Src/usart.c ****   if (HAL_UARTEx_SetRxFifoThreshold(&huart1, UART_RXFIFO_THRESHOLD_1_8) != HAL_OK)
+ 126              		.loc 1 62 7
+ 127 006a 0021     		movs	r1, #0
+ 128 006c 0848     		ldr	r0, .L7
+ 129 006e FFF7FEFF 		bl	HAL_UARTEx_SetRxFifoThreshold
+ 130 0072 0346     		mov	r3, r0
+ 131              		.loc 1 62 6 discriminator 1
+ 132 0074 002B     		cmp	r3, #0
+ 133 0076 01D0     		beq	.L4
+  63:../../CM7/Core/Src/usart.c ****   {
+  64:../../CM7/Core/Src/usart.c ****     Error_Handler();
+ 134              		.loc 1 64 5
+ 135 0078 FFF7FEFF 		bl	Error_Handler
+ 136              	.L4:
+  65:../../CM7/Core/Src/usart.c ****   }
+  66:../../CM7/Core/Src/usart.c ****   if (HAL_UARTEx_DisableFifoMode(&huart1) != HAL_OK)
+ 137              		.loc 1 66 7
+ 138 007c 0448     		ldr	r0, .L7
+ 139 007e FFF7FEFF 		bl	HAL_UARTEx_DisableFifoMode
+ 140 0082 0346     		mov	r3, r0
+ 141              		.loc 1 66 6 discriminator 1
+ 142 0084 002B     		cmp	r3, #0
+ 143 0086 01D0     		beq	.L6
+  67:../../CM7/Core/Src/usart.c ****   {
+  68:../../CM7/Core/Src/usart.c ****     Error_Handler();
+ 144              		.loc 1 68 5
+ 145 0088 FFF7FEFF 		bl	Error_Handler
+ 146              	.L6:
+  69:../../CM7/Core/Src/usart.c ****   }
+  70:../../CM7/Core/Src/usart.c ****   /* USER CODE BEGIN USART1_Init 2 */
+  71:../../CM7/Core/Src/usart.c **** 
+  72:../../CM7/Core/Src/usart.c ****   /* USER CODE END USART1_Init 2 */
+  73:../../CM7/Core/Src/usart.c **** 
+  74:../../CM7/Core/Src/usart.c **** }
+ 147              		.loc 1 74 1
+ 148 008c 00BF     		nop
+ 149 008e 80BD     		pop	{r7, pc}
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 5
+
+
+ 150              	.L8:
+ 151              		.align	2
+ 152              	.L7:
+ 153 0090 00000000 		.word	huart1
+ 154 0094 00100140 		.word	1073811456
+ 155              		.cfi_endproc
+ 156              	.LFE144:
+ 158              		.section	.text.HAL_UART_MspInit,"ax",%progbits
+ 159              		.align	1
+ 160              		.global	HAL_UART_MspInit
+ 161              		.syntax unified
+ 162              		.thumb
+ 163              		.thumb_func
+ 165              	HAL_UART_MspInit:
+ 166              	.LFB145:
+  75:../../CM7/Core/Src/usart.c **** 
+  76:../../CM7/Core/Src/usart.c **** void HAL_UART_MspInit(UART_HandleTypeDef* uartHandle)
+  77:../../CM7/Core/Src/usart.c **** {
+ 167              		.loc 1 77 1
+ 168              		.cfi_startproc
+ 169              		@ args = 0, pretend = 0, frame = 240
+ 170              		@ frame_needed = 1, uses_anonymous_args = 0
+ 171 0000 80B5     		push	{r7, lr}
+ 172              	.LCFI2:
+ 173              		.cfi_def_cfa_offset 8
+ 174              		.cfi_offset 7, -8
+ 175              		.cfi_offset 14, -4
+ 176 0002 BCB0     		sub	sp, sp, #240
+ 177              	.LCFI3:
+ 178              		.cfi_def_cfa_offset 248
+ 179 0004 00AF     		add	r7, sp, #0
+ 180              	.LCFI4:
+ 181              		.cfi_def_cfa_register 7
+ 182 0006 7860     		str	r0, [r7, #4]
+  78:../../CM7/Core/Src/usart.c **** 
+  79:../../CM7/Core/Src/usart.c ****   GPIO_InitTypeDef GPIO_InitStruct = {0};
+ 183              		.loc 1 79 20
+ 184 0008 07F1DC03 		add	r3, r7, #220
+ 185 000c 0022     		movs	r2, #0
+ 186 000e 1A60     		str	r2, [r3]
+ 187 0010 5A60     		str	r2, [r3, #4]
+ 188 0012 9A60     		str	r2, [r3, #8]
+ 189 0014 DA60     		str	r2, [r3, #12]
+ 190 0016 1A61     		str	r2, [r3, #16]
+  80:../../CM7/Core/Src/usart.c ****   RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
+ 191              		.loc 1 80 28
+ 192 0018 07F11003 		add	r3, r7, #16
+ 193 001c C822     		movs	r2, #200
+ 194 001e 0021     		movs	r1, #0
+ 195 0020 1846     		mov	r0, r3
+ 196 0022 FFF7FEFF 		bl	memset
+  81:../../CM7/Core/Src/usart.c ****   if(uartHandle->Instance==USART1)
+ 197              		.loc 1 81 16
+ 198 0026 7B68     		ldr	r3, [r7, #4]
+ 199 0028 1B68     		ldr	r3, [r3]
+ 200              		.loc 1 81 5
+ 201 002a 594A     		ldr	r2, .L15
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 6
+
+
+ 202 002c 9342     		cmp	r3, r2
+ 203 002e 40F0AA80 		bne	.L14
+  82:../../CM7/Core/Src/usart.c ****   {
+  83:../../CM7/Core/Src/usart.c ****   /* USER CODE BEGIN USART1_MspInit 0 */
+  84:../../CM7/Core/Src/usart.c **** 
+  85:../../CM7/Core/Src/usart.c ****   /* USER CODE END USART1_MspInit 0 */
+  86:../../CM7/Core/Src/usart.c **** 
+  87:../../CM7/Core/Src/usart.c ****   /** Initializes the peripherals clock
+  88:../../CM7/Core/Src/usart.c ****   */
+  89:../../CM7/Core/Src/usart.c ****     PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USART1;
+ 204              		.loc 1 89 46
+ 205 0032 4FF00102 		mov	r2, #1
+ 206 0036 4FF00003 		mov	r3, #0
+ 207 003a C7E90423 		strd	r2, [r7, #16]
+  90:../../CM7/Core/Src/usart.c ****     PeriphClkInitStruct.Usart16ClockSelection = RCC_USART16CLKSOURCE_D2PCLK2;
+ 208              		.loc 1 90 47
+ 209 003e 0023     		movs	r3, #0
+ 210 0040 C7F89030 		str	r3, [r7, #144]
+  91:../../CM7/Core/Src/usart.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+ 211              		.loc 1 91 9
+ 212 0044 07F11003 		add	r3, r7, #16
+ 213 0048 1846     		mov	r0, r3
+ 214 004a FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
+ 215 004e 0346     		mov	r3, r0
+ 216              		.loc 1 91 8 discriminator 1
+ 217 0050 002B     		cmp	r3, #0
+ 218 0052 01D0     		beq	.L11
+  92:../../CM7/Core/Src/usart.c ****     {
+  93:../../CM7/Core/Src/usart.c ****       Error_Handler();
+ 219              		.loc 1 93 7
+ 220 0054 FFF7FEFF 		bl	Error_Handler
+ 221              	.L11:
+ 222              	.LBB2:
+  94:../../CM7/Core/Src/usart.c ****     }
+  95:../../CM7/Core/Src/usart.c **** 
+  96:../../CM7/Core/Src/usart.c ****     /* USART1 clock enable */
+  97:../../CM7/Core/Src/usart.c ****     __HAL_RCC_USART1_CLK_ENABLE();
+ 223              		.loc 1 97 5
+ 224 0058 4E4B     		ldr	r3, .L15+4
+ 225 005a D3F8F030 		ldr	r3, [r3, #240]
+ 226 005e 4D4A     		ldr	r2, .L15+4
+ 227 0060 43F01003 		orr	r3, r3, #16
+ 228 0064 C2F8F030 		str	r3, [r2, #240]
+ 229 0068 4A4B     		ldr	r3, .L15+4
+ 230 006a D3F8F030 		ldr	r3, [r3, #240]
+ 231 006e 03F01003 		and	r3, r3, #16
+ 232 0072 FB60     		str	r3, [r7, #12]
+ 233 0074 FB68     		ldr	r3, [r7, #12]
+ 234              	.LBE2:
+ 235              	.LBB3:
+  98:../../CM7/Core/Src/usart.c **** 
+  99:../../CM7/Core/Src/usart.c ****     __HAL_RCC_GPIOA_CLK_ENABLE();
+ 236              		.loc 1 99 5
+ 237 0076 474B     		ldr	r3, .L15+4
+ 238 0078 D3F8E030 		ldr	r3, [r3, #224]
+ 239 007c 454A     		ldr	r2, .L15+4
+ 240 007e 43F00103 		orr	r3, r3, #1
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 7
+
+
+ 241 0082 C2F8E030 		str	r3, [r2, #224]
+ 242 0086 434B     		ldr	r3, .L15+4
+ 243 0088 D3F8E030 		ldr	r3, [r3, #224]
+ 244 008c 03F00103 		and	r3, r3, #1
+ 245 0090 BB60     		str	r3, [r7, #8]
+ 246 0092 BB68     		ldr	r3, [r7, #8]
+ 247              	.LBE3:
+ 100:../../CM7/Core/Src/usart.c ****     /**USART1 GPIO Configuration
+ 101:../../CM7/Core/Src/usart.c ****     PA10     ------> USART1_RX
+ 102:../../CM7/Core/Src/usart.c ****     PA9     ------> USART1_TX
+ 103:../../CM7/Core/Src/usart.c ****     */
+ 104:../../CM7/Core/Src/usart.c ****     GPIO_InitStruct.Pin = GPIO_PIN_10|GPIO_PIN_9;
+ 248              		.loc 1 104 25
+ 249 0094 4FF4C063 		mov	r3, #1536
+ 250 0098 C7F8DC30 		str	r3, [r7, #220]
+ 105:../../CM7/Core/Src/usart.c ****     GPIO_InitStruct.Mode = GPIO_MODE_AF_PP;
+ 251              		.loc 1 105 26
+ 252 009c 0223     		movs	r3, #2
+ 253 009e C7F8E030 		str	r3, [r7, #224]
+ 106:../../CM7/Core/Src/usart.c ****     GPIO_InitStruct.Pull = GPIO_NOPULL;
+ 254              		.loc 1 106 26
+ 255 00a2 0023     		movs	r3, #0
+ 256 00a4 C7F8E430 		str	r3, [r7, #228]
+ 107:../../CM7/Core/Src/usart.c ****     GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+ 257              		.loc 1 107 27
+ 258 00a8 0023     		movs	r3, #0
+ 259 00aa C7F8E830 		str	r3, [r7, #232]
+ 108:../../CM7/Core/Src/usart.c ****     GPIO_InitStruct.Alternate = GPIO_AF7_USART1;
+ 260              		.loc 1 108 31
+ 261 00ae 0723     		movs	r3, #7
+ 262 00b0 C7F8EC30 		str	r3, [r7, #236]
+ 109:../../CM7/Core/Src/usart.c ****     HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+ 263              		.loc 1 109 5
+ 264 00b4 07F1DC03 		add	r3, r7, #220
+ 265 00b8 1946     		mov	r1, r3
+ 266 00ba 3748     		ldr	r0, .L15+8
+ 267 00bc FFF7FEFF 		bl	HAL_GPIO_Init
+ 110:../../CM7/Core/Src/usart.c **** 
+ 111:../../CM7/Core/Src/usart.c ****     /* USART1 DMA Init */
+ 112:../../CM7/Core/Src/usart.c ****     /* USART1_TX Init */
+ 113:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Instance = DMA1_Stream0;
+ 268              		.loc 1 113 29
+ 269 00c0 364B     		ldr	r3, .L15+12
+ 270 00c2 374A     		ldr	r2, .L15+16
+ 271 00c4 1A60     		str	r2, [r3]
+ 114:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Init.Request = DMA_REQUEST_USART1_TX;
+ 272              		.loc 1 114 33
+ 273 00c6 354B     		ldr	r3, .L15+12
+ 274 00c8 2A22     		movs	r2, #42
+ 275 00ca 5A60     		str	r2, [r3, #4]
+ 115:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Init.Direction = DMA_MEMORY_TO_PERIPH;
+ 276              		.loc 1 115 35
+ 277 00cc 334B     		ldr	r3, .L15+12
+ 278 00ce 4022     		movs	r2, #64
+ 279 00d0 9A60     		str	r2, [r3, #8]
+ 116:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Init.PeriphInc = DMA_PINC_DISABLE;
+ 280              		.loc 1 116 35
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 8
+
+
+ 281 00d2 324B     		ldr	r3, .L15+12
+ 282 00d4 0022     		movs	r2, #0
+ 283 00d6 DA60     		str	r2, [r3, #12]
+ 117:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Init.MemInc = DMA_MINC_ENABLE;
+ 284              		.loc 1 117 32
+ 285 00d8 304B     		ldr	r3, .L15+12
+ 286 00da 4FF48062 		mov	r2, #1024
+ 287 00de 1A61     		str	r2, [r3, #16]
+ 118:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+ 288              		.loc 1 118 45
+ 289 00e0 2E4B     		ldr	r3, .L15+12
+ 290 00e2 0022     		movs	r2, #0
+ 291 00e4 5A61     		str	r2, [r3, #20]
+ 119:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+ 292              		.loc 1 119 42
+ 293 00e6 2D4B     		ldr	r3, .L15+12
+ 294 00e8 0022     		movs	r2, #0
+ 295 00ea 9A61     		str	r2, [r3, #24]
+ 120:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Init.Mode = DMA_NORMAL;
+ 296              		.loc 1 120 30
+ 297 00ec 2B4B     		ldr	r3, .L15+12
+ 298 00ee 0022     		movs	r2, #0
+ 299 00f0 DA61     		str	r2, [r3, #28]
+ 121:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Init.Priority = DMA_PRIORITY_LOW;
+ 300              		.loc 1 121 34
+ 301 00f2 2A4B     		ldr	r3, .L15+12
+ 302 00f4 0022     		movs	r2, #0
+ 303 00f6 1A62     		str	r2, [r3, #32]
+ 122:../../CM7/Core/Src/usart.c ****     hdma_usart1_tx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+ 304              		.loc 1 122 34
+ 305 00f8 284B     		ldr	r3, .L15+12
+ 306 00fa 0022     		movs	r2, #0
+ 307 00fc 5A62     		str	r2, [r3, #36]
+ 123:../../CM7/Core/Src/usart.c ****     if (HAL_DMA_Init(&hdma_usart1_tx) != HAL_OK)
+ 308              		.loc 1 123 9
+ 309 00fe 2748     		ldr	r0, .L15+12
+ 310 0100 FFF7FEFF 		bl	HAL_DMA_Init
+ 311 0104 0346     		mov	r3, r0
+ 312              		.loc 1 123 8 discriminator 1
+ 313 0106 002B     		cmp	r3, #0
+ 314 0108 01D0     		beq	.L12
+ 124:../../CM7/Core/Src/usart.c ****     {
+ 125:../../CM7/Core/Src/usart.c ****       Error_Handler();
+ 315              		.loc 1 125 7
+ 316 010a FFF7FEFF 		bl	Error_Handler
+ 317              	.L12:
+ 126:../../CM7/Core/Src/usart.c ****     }
+ 127:../../CM7/Core/Src/usart.c **** 
+ 128:../../CM7/Core/Src/usart.c ****     __HAL_LINKDMA(uartHandle,hdmatx,hdma_usart1_tx);
+ 318              		.loc 1 128 5
+ 319 010e 7B68     		ldr	r3, [r7, #4]
+ 320 0110 224A     		ldr	r2, .L15+12
+ 321 0112 DA67     		str	r2, [r3, #124]
+ 322 0114 214A     		ldr	r2, .L15+12
+ 323 0116 7B68     		ldr	r3, [r7, #4]
+ 324 0118 9363     		str	r3, [r2, #56]
+ 129:../../CM7/Core/Src/usart.c **** 
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 9
+
+
+ 130:../../CM7/Core/Src/usart.c ****     /* USART1_RX Init */
+ 131:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Instance = DMA1_Stream1;
+ 325              		.loc 1 131 29
+ 326 011a 224B     		ldr	r3, .L15+20
+ 327 011c 224A     		ldr	r2, .L15+24
+ 328 011e 1A60     		str	r2, [r3]
+ 132:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Init.Request = DMA_REQUEST_USART1_RX;
+ 329              		.loc 1 132 33
+ 330 0120 204B     		ldr	r3, .L15+20
+ 331 0122 2922     		movs	r2, #41
+ 332 0124 5A60     		str	r2, [r3, #4]
+ 133:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Init.Direction = DMA_PERIPH_TO_MEMORY;
+ 333              		.loc 1 133 35
+ 334 0126 1F4B     		ldr	r3, .L15+20
+ 335 0128 0022     		movs	r2, #0
+ 336 012a 9A60     		str	r2, [r3, #8]
+ 134:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Init.PeriphInc = DMA_PINC_DISABLE;
+ 337              		.loc 1 134 35
+ 338 012c 1D4B     		ldr	r3, .L15+20
+ 339 012e 0022     		movs	r2, #0
+ 340 0130 DA60     		str	r2, [r3, #12]
+ 135:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Init.MemInc = DMA_MINC_ENABLE;
+ 341              		.loc 1 135 32
+ 342 0132 1C4B     		ldr	r3, .L15+20
+ 343 0134 4FF48062 		mov	r2, #1024
+ 344 0138 1A61     		str	r2, [r3, #16]
+ 136:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Init.PeriphDataAlignment = DMA_PDATAALIGN_BYTE;
+ 345              		.loc 1 136 45
+ 346 013a 1A4B     		ldr	r3, .L15+20
+ 347 013c 0022     		movs	r2, #0
+ 348 013e 5A61     		str	r2, [r3, #20]
+ 137:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Init.MemDataAlignment = DMA_MDATAALIGN_BYTE;
+ 349              		.loc 1 137 42
+ 350 0140 184B     		ldr	r3, .L15+20
+ 351 0142 0022     		movs	r2, #0
+ 352 0144 9A61     		str	r2, [r3, #24]
+ 138:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Init.Mode = DMA_NORMAL;
+ 353              		.loc 1 138 30
+ 354 0146 174B     		ldr	r3, .L15+20
+ 355 0148 0022     		movs	r2, #0
+ 356 014a DA61     		str	r2, [r3, #28]
+ 139:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Init.Priority = DMA_PRIORITY_LOW;
+ 357              		.loc 1 139 34
+ 358 014c 154B     		ldr	r3, .L15+20
+ 359 014e 0022     		movs	r2, #0
+ 360 0150 1A62     		str	r2, [r3, #32]
+ 140:../../CM7/Core/Src/usart.c ****     hdma_usart1_rx.Init.FIFOMode = DMA_FIFOMODE_DISABLE;
+ 361              		.loc 1 140 34
+ 362 0152 144B     		ldr	r3, .L15+20
+ 363 0154 0022     		movs	r2, #0
+ 364 0156 5A62     		str	r2, [r3, #36]
+ 141:../../CM7/Core/Src/usart.c ****     if (HAL_DMA_Init(&hdma_usart1_rx) != HAL_OK)
+ 365              		.loc 1 141 9
+ 366 0158 1248     		ldr	r0, .L15+20
+ 367 015a FFF7FEFF 		bl	HAL_DMA_Init
+ 368 015e 0346     		mov	r3, r0
+ 369              		.loc 1 141 8 discriminator 1
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 10
+
+
+ 370 0160 002B     		cmp	r3, #0
+ 371 0162 01D0     		beq	.L13
+ 142:../../CM7/Core/Src/usart.c ****     {
+ 143:../../CM7/Core/Src/usart.c ****       Error_Handler();
+ 372              		.loc 1 143 7
+ 373 0164 FFF7FEFF 		bl	Error_Handler
+ 374              	.L13:
+ 144:../../CM7/Core/Src/usart.c ****     }
+ 145:../../CM7/Core/Src/usart.c **** 
+ 146:../../CM7/Core/Src/usart.c ****     __HAL_LINKDMA(uartHandle,hdmarx,hdma_usart1_rx);
+ 375              		.loc 1 146 5
+ 376 0168 7B68     		ldr	r3, [r7, #4]
+ 377 016a 0E4A     		ldr	r2, .L15+20
+ 378 016c C3F88020 		str	r2, [r3, #128]
+ 379 0170 0C4A     		ldr	r2, .L15+20
+ 380 0172 7B68     		ldr	r3, [r7, #4]
+ 381 0174 9363     		str	r3, [r2, #56]
+ 147:../../CM7/Core/Src/usart.c **** 
+ 148:../../CM7/Core/Src/usart.c ****     /* USART1 interrupt Init */
+ 149:../../CM7/Core/Src/usart.c ****     HAL_NVIC_SetPriority(USART1_IRQn, 0, 0);
+ 382              		.loc 1 149 5
+ 383 0176 0022     		movs	r2, #0
+ 384 0178 0021     		movs	r1, #0
+ 385 017a 2520     		movs	r0, #37
+ 386 017c FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 150:../../CM7/Core/Src/usart.c ****     HAL_NVIC_EnableIRQ(USART1_IRQn);
+ 387              		.loc 1 150 5
+ 388 0180 2520     		movs	r0, #37
+ 389 0182 FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 390              	.L14:
+ 151:../../CM7/Core/Src/usart.c ****   /* USER CODE BEGIN USART1_MspInit 1 */
+ 152:../../CM7/Core/Src/usart.c **** 
+ 153:../../CM7/Core/Src/usart.c ****   /* USER CODE END USART1_MspInit 1 */
+ 154:../../CM7/Core/Src/usart.c ****   }
+ 155:../../CM7/Core/Src/usart.c **** }
+ 391              		.loc 1 155 1
+ 392 0186 00BF     		nop
+ 393 0188 F037     		adds	r7, r7, #240
+ 394              	.LCFI5:
+ 395              		.cfi_def_cfa_offset 8
+ 396 018a BD46     		mov	sp, r7
+ 397              	.LCFI6:
+ 398              		.cfi_def_cfa_register 13
+ 399              		@ sp needed
+ 400 018c 80BD     		pop	{r7, pc}
+ 401              	.L16:
+ 402 018e 00BF     		.align	2
+ 403              	.L15:
+ 404 0190 00100140 		.word	1073811456
+ 405 0194 00440258 		.word	1476543488
+ 406 0198 00000258 		.word	1476526080
+ 407 019c 00000000 		.word	hdma_usart1_tx
+ 408 01a0 10000240 		.word	1073872912
+ 409 01a4 00000000 		.word	hdma_usart1_rx
+ 410 01a8 28000240 		.word	1073872936
+ 411              		.cfi_endproc
+ 412              	.LFE145:
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 11
+
+
+ 414              		.section	.text.HAL_UART_MspDeInit,"ax",%progbits
+ 415              		.align	1
+ 416              		.global	HAL_UART_MspDeInit
+ 417              		.syntax unified
+ 418              		.thumb
+ 419              		.thumb_func
+ 421              	HAL_UART_MspDeInit:
+ 422              	.LFB146:
+ 156:../../CM7/Core/Src/usart.c **** 
+ 157:../../CM7/Core/Src/usart.c **** void HAL_UART_MspDeInit(UART_HandleTypeDef* uartHandle)
+ 158:../../CM7/Core/Src/usart.c **** {
+ 423              		.loc 1 158 1
+ 424              		.cfi_startproc
+ 425              		@ args = 0, pretend = 0, frame = 8
+ 426              		@ frame_needed = 1, uses_anonymous_args = 0
+ 427 0000 80B5     		push	{r7, lr}
+ 428              	.LCFI7:
+ 429              		.cfi_def_cfa_offset 8
+ 430              		.cfi_offset 7, -8
+ 431              		.cfi_offset 14, -4
+ 432 0002 82B0     		sub	sp, sp, #8
+ 433              	.LCFI8:
+ 434              		.cfi_def_cfa_offset 16
+ 435 0004 00AF     		add	r7, sp, #0
+ 436              	.LCFI9:
+ 437              		.cfi_def_cfa_register 7
+ 438 0006 7860     		str	r0, [r7, #4]
+ 159:../../CM7/Core/Src/usart.c **** 
+ 160:../../CM7/Core/Src/usart.c ****   if(uartHandle->Instance==USART1)
+ 439              		.loc 1 160 16
+ 440 0008 7B68     		ldr	r3, [r7, #4]
+ 441 000a 1B68     		ldr	r3, [r3]
+ 442              		.loc 1 160 5
+ 443 000c 104A     		ldr	r2, .L20
+ 444 000e 9342     		cmp	r3, r2
+ 445 0010 1AD1     		bne	.L19
+ 161:../../CM7/Core/Src/usart.c ****   {
+ 162:../../CM7/Core/Src/usart.c ****   /* USER CODE BEGIN USART1_MspDeInit 0 */
+ 163:../../CM7/Core/Src/usart.c **** 
+ 164:../../CM7/Core/Src/usart.c ****   /* USER CODE END USART1_MspDeInit 0 */
+ 165:../../CM7/Core/Src/usart.c ****     /* Peripheral clock disable */
+ 166:../../CM7/Core/Src/usart.c ****     __HAL_RCC_USART1_CLK_DISABLE();
+ 446              		.loc 1 166 5
+ 447 0012 104B     		ldr	r3, .L20+4
+ 448 0014 D3F8F030 		ldr	r3, [r3, #240]
+ 449 0018 0E4A     		ldr	r2, .L20+4
+ 450 001a 23F01003 		bic	r3, r3, #16
+ 451 001e C2F8F030 		str	r3, [r2, #240]
+ 167:../../CM7/Core/Src/usart.c **** 
+ 168:../../CM7/Core/Src/usart.c ****     /**USART1 GPIO Configuration
+ 169:../../CM7/Core/Src/usart.c ****     PA10     ------> USART1_RX
+ 170:../../CM7/Core/Src/usart.c ****     PA9     ------> USART1_TX
+ 171:../../CM7/Core/Src/usart.c ****     */
+ 172:../../CM7/Core/Src/usart.c ****     HAL_GPIO_DeInit(GPIOA, GPIO_PIN_10|GPIO_PIN_9);
+ 452              		.loc 1 172 5
+ 453 0022 4FF4C061 		mov	r1, #1536
+ 454 0026 0C48     		ldr	r0, .L20+8
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 12
+
+
+ 455 0028 FFF7FEFF 		bl	HAL_GPIO_DeInit
+ 173:../../CM7/Core/Src/usart.c **** 
+ 174:../../CM7/Core/Src/usart.c ****     /* USART1 DMA DeInit */
+ 175:../../CM7/Core/Src/usart.c ****     HAL_DMA_DeInit(uartHandle->hdmatx);
+ 456              		.loc 1 175 5
+ 457 002c 7B68     		ldr	r3, [r7, #4]
+ 458 002e DB6F     		ldr	r3, [r3, #124]
+ 459 0030 1846     		mov	r0, r3
+ 460 0032 FFF7FEFF 		bl	HAL_DMA_DeInit
+ 176:../../CM7/Core/Src/usart.c ****     HAL_DMA_DeInit(uartHandle->hdmarx);
+ 461              		.loc 1 176 5
+ 462 0036 7B68     		ldr	r3, [r7, #4]
+ 463 0038 D3F88030 		ldr	r3, [r3, #128]
+ 464 003c 1846     		mov	r0, r3
+ 465 003e FFF7FEFF 		bl	HAL_DMA_DeInit
+ 177:../../CM7/Core/Src/usart.c **** 
+ 178:../../CM7/Core/Src/usart.c ****     /* USART1 interrupt Deinit */
+ 179:../../CM7/Core/Src/usart.c ****     HAL_NVIC_DisableIRQ(USART1_IRQn);
+ 466              		.loc 1 179 5
+ 467 0042 2520     		movs	r0, #37
+ 468 0044 FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 469              	.L19:
+ 180:../../CM7/Core/Src/usart.c ****   /* USER CODE BEGIN USART1_MspDeInit 1 */
+ 181:../../CM7/Core/Src/usart.c **** 
+ 182:../../CM7/Core/Src/usart.c ****   /* USER CODE END USART1_MspDeInit 1 */
+ 183:../../CM7/Core/Src/usart.c ****   }
+ 184:../../CM7/Core/Src/usart.c **** }
+ 470              		.loc 1 184 1
+ 471 0048 00BF     		nop
+ 472 004a 0837     		adds	r7, r7, #8
+ 473              	.LCFI10:
+ 474              		.cfi_def_cfa_offset 8
+ 475 004c BD46     		mov	sp, r7
+ 476              	.LCFI11:
+ 477              		.cfi_def_cfa_register 13
+ 478              		@ sp needed
+ 479 004e 80BD     		pop	{r7, pc}
+ 480              	.L21:
+ 481              		.align	2
+ 482              	.L20:
+ 483 0050 00100140 		.word	1073811456
+ 484 0054 00440258 		.word	1476543488
+ 485 0058 00000258 		.word	1476526080
+ 486              		.cfi_endproc
+ 487              	.LFE146:
+ 489              		.text
+ 490              	.Letext0:
+ 491              		.file 2 "../../Drivers/CMSIS/Device/ST/STM32H7xx/Include/stm32h757xx.h"
+ 492              		.file 3 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 493              		.file 4 "D:/ARM-GCC/xpack-arm-none-eabi-gcc-13.3.1-1.1-win32-x64/xpack-arm-none-eabi-gcc-13.3.1-1.
+ 494              		.file 5 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_def.h"
+ 495              		.file 6 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_rcc_ex.h"
+ 496              		.file 7 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_gpio.h"
+ 497              		.file 8 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_dma.h"
+ 498              		.file 9 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart.h"
+ 499              		.file 10 "../../CM7/Core/Inc/usart.h"
+ 500              		.file 11 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_cortex.h"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 13
+
+
+ 501              		.file 12 "../../Drivers/STM32H7xx_HAL_Driver/Inc/stm32h7xx_hal_uart_ex.h"
+ 502              		.file 13 "../../CM7/Core/Inc/main.h"
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 14
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 usart.c
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:24     .bss.huart1:00000000 huart1
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:21     .bss.huart1:00000000 $d
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:31     .bss.hdma_usart1_tx:00000000 hdma_usart1_tx
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:28     .bss.hdma_usart1_tx:00000000 $d
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:38     .bss.hdma_usart1_rx:00000000 hdma_usart1_rx
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:35     .bss.hdma_usart1_rx:00000000 $d
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:41     .text.MX_USART1_UART_Init:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:47     .text.MX_USART1_UART_Init:00000000 MX_USART1_UART_Init
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:153    .text.MX_USART1_UART_Init:00000090 $d
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:159    .text.HAL_UART_MspInit:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:165    .text.HAL_UART_MspInit:00000000 HAL_UART_MspInit
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:404    .text.HAL_UART_MspInit:00000190 $d
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:415    .text.HAL_UART_MspDeInit:00000000 $t
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:421    .text.HAL_UART_MspDeInit:00000000 HAL_UART_MspDeInit
+C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s:483    .text.HAL_UART_MspDeInit:00000050 $d
+                           .group:00000000 wm4.0.ab5cd57aebd7dd3d3278f5d43f692f1a
+                           .group:00000000 wm4.stm32h7xx_hal_conf.h.22.53f3f34eab747f4ccbd9f58fb6f4e021
+                           .group:00000000 wm4.stm32h7xx.h.38.cfe617b26acb02dc97a671f3c665bec5
+                           .group:00000000 wm4.stm32h757xx.h.34.7ec167a5b8bc72850c8c0f3ddc790ff5
+                           .group:00000000 wm4._newlib_version.h.4.411db44ea2338a62eca2f0777f81481b
+                           .group:00000000 wm4.features.h.33.e0c9f337c65cb9f22ed5f23d082bc78b
+                           .group:00000000 wm4._default_types.h.15.247e5cd201eca3442cbf5404108c4935
+                           .group:00000000 wm4._intsup.h.10.48bafbb683905c4daa4565a85aeeb264
+                           .group:00000000 wm4._stdint.h.10.c24fa3af3bc1706662bb5593a907e841
+                           .group:00000000 wm4.stdint.h.23.d53047a68f4a85177f80b422d52785ed
+                           .group:00000000 wm4.cmsis_version.h.32.46e8eccfa2cfeaae11d008bb2823a3ed
+                           .group:00000000 wm4.core_cm7.h.66.8ab2de36917d6fcae18019067fda13e0
+                           .group:00000000 wm4.cmsis_gcc.h.26.78077cef1206e937f7b56043ffca496a
+                           .group:00000000 wm4.core_cm7.h.174.02a80883c1ff25b4568a88a048c782a3
+                           .group:00000000 wm4.mpu_armv7.h.32.4049752bb5792d4e15357775e9506cfc
+                           .group:00000000 wm4.core_cm7.h.2231.809291ef2056251a6ed54066fbb9e33a
+                           .group:00000000 wm4.stm32h757xx.h.2290.a5a1dd18ac40831a5aa77ea4ca8c1fab
+                           .group:00000000 wm4.stm32h7xx.h.190.aa297ab55c0fe48b15956804ebd132fc
+                           .group:00000000 wm4.stm32_hal_legacy.h.22.31e8d30d8807b21e2dde89557b17e2a6
+                           .group:00000000 wm4.stddef.h.39.0dc9006b34572d4d9cae4c8b422c4971
+                           .group:00000000 wm4.newlib.h.7.591ac1bd65c1f5b34864757667a05252
+                           .group:00000000 wm4.ieeefp.h.77.bd5feb87d9990dd328793ced294f6a87
+                           .group:00000000 wm4.config.h.224.10ee1ad185d877c6e334e6581faab44d
+                           .group:00000000 wm4._ansi.h.31.de524f58584151836e90d8620a16f8e8
+                           .group:00000000 wm4.cdefs.h.49.70fc7af612f78ddcace70fdd90b5623b
+                           .group:00000000 wm4._types.h.20.dd0d04dca3800a0d2a6129b87f3adbb2
+                           .group:00000000 wm4.stddef.h.158.6f8e08a347b1cff664332fa350bfceb3
+                           .group:00000000 wm4._types.h.127.3bdfe3ff8ea2d0985b03d9cbe93480e3
+                           .group:00000000 wm4.reent.h.18.25503cdc8b7e55dd0d6ea7b3e5af7a03
+                           .group:00000000 wm4.lock.h.2.1461d1fff82dffe8bfddc23307f6484f
+                           .group:00000000 wm4.reent.h.78.6b87466b04591b1f1cb88c14fdf2ba9e
+                           .group:00000000 wm4.math.h.13.47cfc34cae8a1153323939c4d32cf7c2
+                           .group:00000000 wm4.stm32h7xx_hal_def.h.58.246e70b8ca32075e5a7680656f3dd391
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.160.25a6e79d8d3529de32d4cc1140034920
+                           .group:00000000 wm4.stm32h7xx_hal_rcc_ex.h.20.a7011f7f82ac930e26e036e2e4c50d03
+                           .group:00000000 wm4.stm32h7xx_hal_rcc.h.8010.e8648894e395dd843acfc757437b65dd
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.21.e8121f84b3c05cf77b8e100e315905ae
+                           .group:00000000 wm4.stm32h7xx_hal_gpio_ex.h.21.114e9a5d213fbf4f1cb6a4f3f8ea8f46
+                           .group:00000000 wm4.stm32h7xx_hal_gpio.h.285.acc09c5dca6a72353f644d3a0ae42f15
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.21.6c04f2f227799c33115ac8be969a3516
+ARM GAS  C:\Users\asus\AppData\Local\Temp\ccZBUjnL.s 			page 15
+
+
+                           .group:00000000 wm4.stm32h7xx_hal_dma_ex.h.21.0f7af4efcf04485c9e276f591b448508
+                           .group:00000000 wm4.stm32h7xx_hal_dma.h.1248.af60d367382babd91f3d3597e45c4d59
+                           .group:00000000 wm4.stm32h7xx_hal_mdma.h.21.52407c2a07d0bd91b3f58af330738a2f
+                           .group:00000000 wm4.stm32h7xx_hal_exti.h.21.66c278d03a90de57cefb92dc860f2b25
+                           .group:00000000 wm4.stm32h7xx_hal_cortex.h.21.483ba331530fdde8d7aeb5569f8eb7fb
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.20.9b5956b6e95ad1741eee2ca781eb8bdd
+                           .group:00000000 wm4.stm32h7xx_hal_flash_ex.h.20.227f1354fb7439059ff29eeaa9d512be
+                           .group:00000000 wm4.stm32h7xx_hal_flash.h.781.c65c1311f205c00faf723a323c5fcef5
+                           .group:00000000 wm4.stm32h7xx_hal_hsem.h.21.ee2a461f0f67bc70a9be34606a08c7eb
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.21.22c47d9a264b98c72f263f4cc0e5928b
+                           .group:00000000 wm4.stm32h7xx_hal_i2c_ex.h.21.67fe8ef7310447bda4c992ce47f23db7
+                           .group:00000000 wm4.stm32h7xx_hal_i2c.h.737.fa3908c81294cf0f9894ae336466002c
+                           .group:00000000 wm4.stm32h7xx_hal_iwdg.h.21.5a7f7e72361d54183cb8206f0932079b
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.21.a4178ec6ec7b284746a52bbe63989a0d
+                           .group:00000000 wm4.stm32h7xx_hal_pwr_ex.h.21.1f9a66a1dba1c8f8dfccadc5d71e3794
+                           .group:00000000 wm4.stm32h7xx_hal_pwr.h.735.9e8523f151b62fb8072d11f14ef7e7c9
+                           .group:00000000 wm4.stm32h7xx_hal_rtc.h.21.b47489c589b4a84d5e147fc9b4152b36
+                           .group:00000000 wm4.stm32h7xx_hal_rtc_ex.h.21.ffab9cce498dc5f9d39fbb505abb1672
+                           .group:00000000 wm4.stm32h7xx_hal_rtc.h.989.36bba0e7e76599a40d7229a83f3e8ddf
+                           .group:00000000 wm4.stm32h7xx_hal_uart.h.21.668183027278f13626fc63eeb82f9f68
+                           .group:00000000 wm4.stm32h7xx_hal_uart_ex.h.21.222b31db78704f8d56eceb676b1e0371
+                           .group:00000000 wm4.stm32h7xx_hal.h.61.4aaec8c5d5afd61e65c3a77a8c8cd79f
+
+UNDEFINED SYMBOLS
+HAL_UART_Init
+Error_Handler
+HAL_UARTEx_SetTxFifoThreshold
+HAL_UARTEx_SetRxFifoThreshold
+HAL_UARTEx_DisableFifoMode
+memset
+HAL_RCCEx_PeriphCLKConfig
+HAL_GPIO_Init
+HAL_DMA_Init
+HAL_NVIC_SetPriority
+HAL_NVIC_EnableIRQ
+HAL_GPIO_DeInit
+HAL_DMA_DeInit
+HAL_NVIC_DisableIRQ
